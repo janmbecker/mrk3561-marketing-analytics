@@ -14,11 +14,11 @@
 
   /* ---------- site header & footer ---------- */
   const TOPICS = [
-    { n: 1, slug: "market-response", short: "Market response" },
-    { n: 2, slug: "predictive-modelling", short: "Predictive modelling" },
-    { n: 3, slug: "segmentation", short: "Segmentation" },
-    { n: 4, slug: "perceptual-mapping", short: "Perceptual mapping" },
-    { n: 5, slug: "clv", short: "Customer lifetime value" },
+    { n: 1, slug: "market-response", short: "Market response", long: "Market response models" },
+    { n: 2, slug: "predictive-modelling", short: "Predictive", long: "Predictive modelling" },
+    { n: 3, slug: "segmentation", short: "Segmentation", long: "Segmentation" },
+    { n: 4, slug: "perceptual-mapping", short: "Perceptual maps", long: "Perceptual mapping" },
+    { n: 5, slug: "clv", short: "CLV", long: "Customer lifetime value" },
   ];
   function layout() {
     const root = document.body.dataset.root || "";
@@ -30,7 +30,7 @@
         <span>Marketing Analytics<small>MRK 3561 · BI Norwegian Business School</small></span></a>
       <nav class="site-nav" aria-label="Topics">
         <a href="${root}index.html" class="${page === "home" ? "active" : ""}">Home</a>
-        ${TOPICS.map((t) => `<a href="${root}topics/${t.slug}.html" class="${page === t.slug ? "active" : ""}">${t.n} · ${t.short}</a>`).join("")}
+        ${TOPICS.map((t) => `<a href="${root}topics/${t.slug}.html" class="${page === t.slug ? "active" : ""}" title="${t.long}"${page === t.slug ? ' aria-current="page"' : ""}>${t.n} · ${t.short}</a>`).join("")}
       </nav></div>`;
     const main = document.createElement("main");
     main.id = "main";
@@ -53,12 +53,128 @@
       <span>Kaffebua is a fictitious café chain used as the running example. Slides, data and work requirements are on Canvas.</span>
     </div>`;
     document.body.append(footer);
+    stepRail();
   }
+
+  /* slim sticky rail that shows the four steps of a topic page and highlights the current one */
+  function stepRail() {
+    const links = $$(".topic-hero .steps a.step");
+    if (!links.length) return;
+    const rail = document.createElement("nav");
+    rail.className = "step-rail";
+    rail.setAttribute("aria-label", "Steps on this page");
+    rail.innerHTML = `<div class="wrap">${links.map((a) => `<a href="${a.getAttribute("href")}"><span class="n">${$(".n", a).textContent}</span>${$("b", a).textContent}</a>`).join("")}</div>`;
+    $(".topic-hero").after(rail);
+    document.body.classList.add("has-rail");
+    const items = $$("a", rail);
+    const secs = items.map((a) => document.querySelector(a.getAttribute("href")));
+    const setTop = () => document.documentElement.style.setProperty("--hdr", $(".site-header").offsetHeight + "px");
+    setTop();
+    window.addEventListener("resize", setTop);
+    const upd = () => {
+      const y = rail.getBoundingClientRect().bottom + 40;
+      let cur = -1;
+      secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= y) cur = i; });
+      const last = secs[secs.length - 1];
+      if (cur === secs.length - 1 && last.getBoundingClientRect().bottom < y) cur = -1;
+      items.forEach((a, i) => { a.classList.toggle("on", i === cur); if (i === cur) a.setAttribute("aria-current", "step"); else a.removeAttribute("aria-current"); });
+
+    };
+    let raf;
+    window.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(upd); }, { passive: true });
+    upd();
+  }
+
+  /* ---------- glossary: <span class="term" data-t="r2">R²</span> becomes a small toggletip ---------- */
+  const GLOSSARY = {
+    b: "Coefficient (estimate): the change in the outcome when this predictor rises by one unit, holding the other predictors constant.",
+    ols: "Ordinary least squares: the standard way to fit a regression line – it picks the coefficients that make the squared prediction errors as small as possible.",
+    se: "Standard error: how much the estimate would vary from sample to sample. Enginius calls it “standard deviation”.",
+    t: "t value = estimate / standard error. Far from 0 (roughly beyond ±2) means significant at 5%.",
+    p: "p value: how likely an estimate this far from 0 would be if the true effect were 0. Below 0.05 → “significant at 5%”.",
+    ci: "95% confidence interval: the range of effect sizes that are compatible with the data. If it includes 0, the effect is not significant.",
+    r2: "R²: the share of the variation in the outcome that the model explains (0 to 1). A relative measure of fit.",
+    sd: "Residual standard deviation: the typical size of a prediction error, in the outcome’s own units (here cups).",
+    eps: "Elasticity ε: the % change in the outcome for a 1% change in the driver. Unit-free, so drivers can be compared.",
+    u: "Utility (log-odds): the linear part of the logistic model, b₀ + b₁x₁ + … . It can be any number; the S-curve turns it into a probability.",
+    hit: "Hit rate: the share of members whose response the model predicted correctly (true positives + true negatives) / all.",
+    prec: "Precision: of the members predicted to come back, the share that actually came back.",
+    rec: "Recall: of the members who actually came back, the share the model predicted correctly.",
+    cutoff: "Cut-off: members with a predicted probability at or above it are classified as “will come back” (1).",
+  };
+  let tipN = 0;
+  function initTerms(root = document) {
+    $$(".term[data-t]", root).forEach((t) => {
+      const def = GLOSSARY[t.dataset.t];
+      if (!def || t.dataset.ready) return;
+      t.dataset.ready = "1";
+      const id = "tip" + ++tipN;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = t.textContent.trim().length <= 2 ? "term sym" : "term";
+      btn.innerHTML = t.innerHTML;
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-controls", id);
+      const tip = document.createElement("span");
+      tip.className = "tip";
+      tip.id = id;
+      tip.setAttribute("role", "tooltip");
+      tip.textContent = def;
+      tip.hidden = true;
+      const wrap = document.createElement("span");
+      wrap.className = "term-wrap";
+      wrap.append(btn, tip);
+      t.replaceWith(wrap);
+      const show = (on) => {
+        tip.hidden = !on;
+        btn.setAttribute("aria-expanded", String(on));
+        if (on) {
+          tip.style.left = ""; tip.classList.remove("flip");
+          const r = tip.getBoundingClientRect();
+          if (r.right > window.innerWidth - 8) tip.style.left = `${Math.min(0, window.innerWidth - 8 - r.right)}px`;
+          if (r.left < 8) tip.style.left = `${8 - r.left + (parseFloat(tip.style.left) || 0)}px`;
+        }
+      };
+      btn.addEventListener("click", (e) => { e.stopPropagation(); show(tip.hidden); });
+      btn.addEventListener("mouseenter", () => show(true));
+      wrap.addEventListener("mouseleave", () => show(false));
+      btn.addEventListener("blur", () => show(false));
+      btn.addEventListener("keydown", (e) => { if (e.key === "Escape") show(false); });
+    });
+  }
+  document.addEventListener("click", () => $$(".tip").forEach((t) => { t.hidden = true; t.previousElementSibling.setAttribute("aria-expanded", "false"); }));
+
+  /* ---------- preset buttons behave as a toggle group ----------
+     presetGroup(buttons, inputs): the clicked preset becomes the filled, pressed button;
+     any manual change of the watched inputs (a user event) clears the selection. */
+  function presetGroup(buttons, inputs = []) {
+    const set = (b) => buttons.forEach((x) => {
+      const on = x === b;
+      x.classList.toggle("ghost", !on);
+      x.setAttribute("aria-pressed", String(on));
+    });
+    buttons.forEach((b) => { b.type = "button"; b.addEventListener("click", () => set(b)); });
+    set(buttons.find((b) => !b.classList.contains("ghost")) || null);
+    inputs.forEach((i) => {
+      if (!i) return;
+      const ev = i.tagName === "INPUT" && i.type !== "checkbox" ? "input" : "click";
+      i.addEventListener(i.type === "checkbox" ? "change" : ev, (e) => { if (e.isTrusted) set(null); });
+    });
+    return { set, clear: () => set(null) };
+  }
+
+  /* ---------- progress kept between visits (quizzes and sorters) ---------- */
+  const store = {
+    key: (k) => `mrk3561:${document.body.dataset.page}:${k}`,
+    get(k) { try { return JSON.parse(localStorage.getItem(this.key(k))); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(this.key(k), JSON.stringify(v)); } catch (e) { /* private mode */ } },
+    del(k) { try { localStorage.removeItem(this.key(k)); } catch (e) { /* ignore */ } },
+  };
 
   /* ---------- quizzes ----------
      <div class="quiz" data-mode="single|multi"> <button class="opt" data-correct data-why="…">…</button> … </div> */
   function initQuizzes() {
-    $$(".quiz").forEach((q) => {
+    $$(".quiz").forEach((q, qi) => {
       const mode = q.dataset.mode || "single";
       const opts = $$(".opt", q);
       opts.forEach((o, i) => {
@@ -69,6 +185,7 @@
       if (!fb) { fb = document.createElement("div"); fb.className = "feedback"; q.append(fb); }
       fb.setAttribute("role", "status");
       opts.forEach((o) => { o.type = "button"; o.setAttribute("aria-pressed", "false"); });
+      const save = () => store.set(`quiz${qi}`, { sel: opts.map((o) => o.classList.contains("sel")), checked: q.classList.contains("checked") || mode === "single" });
       const reveal = () => {
         let allRight = true;
         opts.forEach((o) => {
@@ -89,6 +206,7 @@
           opts.forEach((x) => x.classList.remove("sel"));
           o.classList.add("sel");
           reveal();
+          save();
         }));
       } else {
         opts.forEach((o) => o.addEventListener("click", () => {
@@ -101,19 +219,26 @@
         row.innerHTML = `<button class="btn small">Check answer</button><button class="btn ghost small">Reset</button>`;
         fb.before(row);
         const [chk, rst] = $$("button", row);
-        chk.addEventListener("click", () => { q.classList.add("checked"); reveal(); });
+        chk.addEventListener("click", () => { q.classList.add("checked"); reveal(); save(); });
         rst.addEventListener("click", () => {
           q.classList.remove("checked");
           opts.forEach((o) => { o.classList.remove("sel", "right", "wrong", "revealed"); o.setAttribute("aria-pressed", "false"); });
           fb.textContent = "";
+          fb.className = "feedback";
+          store.del(`quiz${qi}`);
         });
+      }
+      const saved = store.get(`quiz${qi}`);
+      if (saved && saved.sel && saved.sel.length === opts.length && saved.sel.some(Boolean)) {
+        opts.forEach((o, i) => { o.classList.toggle("sel", saved.sel[i]); o.setAttribute("aria-pressed", String(saved.sel[i])); });
+        if (saved.checked) { q.classList.add("checked"); reveal(); }
       }
     });
   }
 
   /* sorter: <div class="sorter" data-choices="A|B"> <div class="item" data-answer="A" data-why="…">text</div> */
   function initSorters() {
-    $$(".sorter").forEach((s) => {
+    $$(".sorter").forEach((s, si) => {
       const choices = s.dataset.choices.split("|");
       const items = $$(".item", s);
       const score = document.createElement("div");
@@ -121,7 +246,10 @@
       score.setAttribute("role", "status");
       items.forEach((it) => {
         const txt = it.innerHTML;
-        it.innerHTML = `<div class="text">${txt}</div><div class="choices">${choices.map((c) => `<button type="button">${c}</button>`).join("")}</div>${`<div class="why"><b class="verdict"></b> ${it.dataset.why || ""}</div>`}`;
+        it.innerHTML = `<div class="text">${txt}</div><div class="choices" role="group">${choices.map((c) => `<button type="button" data-c="${c}">${c}</button>`).join("")}</div><div class="why"><div><b class="verdict"></b> ${it.dataset.why || ""}</div></div>`;
+        const label = $(".text", it).textContent.trim().replace(/\s+/g, " ");
+        $(".choices", it).setAttribute("aria-label", label);
+        $$(".choices button", it).forEach((b) => b.setAttribute("aria-label", `${b.dataset.c}: ${label}`));
         $$(".choices button", it).forEach((b) => b.addEventListener("click", () => {
           if (it.classList.contains("done")) return;
           const ok = b.textContent === it.dataset.answer;
@@ -131,6 +259,7 @@
           $(".verdict", it).textContent = ok ? "Correct." : `Not quite – the answer is “${it.dataset.answer}”.`;
           if (!ok) $$(".choices button", it).find((x) => x.textContent === it.dataset.answer).classList.add("answer");
           update();
+          store.set(`sorter${si}`, items.map((x) => { const pb = $(".picked", x); return pb ? pb.dataset.c : null; }));
         }));
       });
       const reset = document.createElement("button");
@@ -139,6 +268,7 @@
       reset.addEventListener("click", () => {
         items.forEach((it) => { it.classList.remove("done", "right", "wrong"); $$(".choices button", it).forEach((b) => { b.className = ""; b.removeAttribute("aria-pressed"); }); $(".verdict", it).textContent = ""; });
         update();
+        store.del(`sorter${si}`);
       });
       const row = document.createElement("div");
       row.className = "btn-row";
@@ -148,6 +278,12 @@
         const done = items.filter((i) => i.classList.contains("done")).length;
         const right = items.filter((i) => i.classList.contains("right")).length;
         score.textContent = done ? `${right} of ${done} correct${done === items.length ? (right === items.length ? " – well done!" : "") : ` · ${items.length - done} to go`}` : "";
+      }
+      const saved = store.get(`sorter${si}`);
+      if (Array.isArray(saved) && saved.length === items.length) {
+        s.classList.add("restoring");
+        saved.forEach((c, i) => { if (c) { const b = $$(".choices button", items[i]).find((x) => x.dataset.c === c); if (b) b.click(); } });
+        requestAnimationFrame(() => requestAnimationFrame(() => s.classList.remove("restoring")));
       }
     });
   }
@@ -330,12 +466,13 @@
     return () => s.dataset.value;
   }
 
-  window.MA = { $, $$, fmt, pct, signed, ols, tPvalue, logistic, chart, el, path, text, niceTicks, bindRange, bindSeg };
+  window.MA = { $, $$, fmt, pct, signed, ols, tPvalue, logistic, chart, el, path, text, niceTicks, bindRange, bindSeg, presetGroup, initTerms, store };
 
   document.addEventListener("DOMContentLoaded", () => {
     layout();
     initQuizzes();
     initSorters();
+    initTerms();
     let lastW = window.innerWidth, t;
     window.addEventListener("resize", () => {
       clearTimeout(t);

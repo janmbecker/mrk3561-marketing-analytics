@@ -1,6 +1,6 @@
 /* Topic 2 – Predictive modelling: interactive elements */
 document.addEventListener("DOMContentLoaded", () => {
-  const { $, $$, fmt, pct, signed, logistic, chart, el, path, text, bindRange, bindSeg } = MA;
+  const { $, $$, fmt, pct, signed, logistic, chart, el, path, text, bindRange, bindSeg, presetGroup } = MA;
   const B = { b0: -1.0025, days: -0.0196, visits: 0.0201, spend: 0.0021, campus: -0.1062, opens: 0.2065, letter: 0.9161 };
   const utility = (m) => B.b0 + B.days * m.days + B.visits * m.visits + B.spend * m.spend + B.campus * m.campus + B.opens * m.opens + B.letter * m.letter;
   const setRange = (id, v) => { const i = $("#" + id); i.value = v; i.dispatchEvent(new Event("input")); };
@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
     $("#mU").textContent = fmt(U, 3);
     $("#mP").textContent = pct(p);
     $("#mP30").textContent = pct(p30);
-    $("#mD30").textContent = `${fmt(100 * (p30 - p), 1)} pp`;
+    $("#mD30").textContent = `${fmt(100 * (p30 - p), 1)} percentage points`;
     $("#mTable").innerHTML = `<thead><tr><th>Term</th><th class="num">Contribution to U</th></tr></thead><tbody>` +
       [["Intercept", B.b0], [`days: −0.0196 × ${m.days}`, B.days * m.days], [`visits: +0.0201 × ${m.visits}`, B.visits * m.visits],
        [`avg_spend: +0.0021 × ${m.spend}`, B.spend * m.spend], [`campus: −0.1062 × ${m.campus}`, B.campus * m.campus],
@@ -25,7 +25,8 @@ document.addEventListener("DOMContentLoaded", () => {
         .map((r) => `<tr><td class="mono" style="font-size:.82rem">${r[0]}</td><td class="num">${signed(r[1], 3)}</td></tr>`).join("") +
       `<tr class="total"><td>Utility U</td><td class="num">${fmt(U, 3)}</td></tr><tr><td>p = 1 / (1 + exp(−U))</td><td class="num"><b>${pct(p)}</b></td></tr></tbody>`;
     // S-curve
-    const c = chart($("#sChart"), { width: 560, height: 290, x: [-5, 5], y: [0, 1], xLabel: "utility U (log-odds)", yLabel: "probability of coming back", yFmt: (v) => fmt(100 * v, 0) + "%" });
+    const c = chart($("#sChart"), { width: 560, height: 290, x: [-5, 5], y: [0, 1], xLabel: "utility U (log-odds)", yLabel: "probability of coming back", yFmt: (v) => fmt(100 * v, 0) + "%",
+      aria: `S-curve from utility to probability. This member: utility ${fmt(U, 2)}, probability ${pct(p)}; 30 days later ${pct(p30)}.` });
     const pts = [];
     for (let u = -5; u <= 5.001; u += 0.1) pts.push([c.x(u), c.y(logistic(u))]);
     el("path", { d: path(pts), fill: "none", stroke: "var(--teal)", "stroke-width": 3 }, c.g);
@@ -38,6 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
     text(c.g, c.x(cu(U30)) - 8, c.y(p30) + (p30 > 0.5 ? 18 : -10), `+30 days: ${pct(p30)}`, { class: "label", "text-anchor": "end", fill: "var(--bad)" });
   }
   const MEMBERS = { ida: [35, 90, 60, 5, 1, 1], jonas: [70, 35, 75, 2, 0, 1] };
+  presetGroup($$("[data-m]"), [$("#mDays"), $("#mVisits"), $("#mSpend"), $("#mOpens"), ...$$("#mCampus button"), ...$$("#mLetter button")]);
   $$("[data-m]").forEach((b) => b.addEventListener("click", () => {
     const v = MEMBERS[b.dataset.m];
     setRange("mDays", v[0]); setRange("mVisits", v[1]); setRange("mSpend", v[2]); setRange("mOpens", v[3]); setSeg("mCampus", v[4]); setSeg("mLetter", v[5]);
@@ -72,7 +74,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const bins = 20, h1 = Array(bins).fill(0), h0 = Array(bins).fill(0);
     scored.forEach((s) => { const b = Math.min(bins - 1, Math.floor(s.p * bins)); (s.y ? h1 : h0)[b]++; });
     const maxH = Math.max(...h1.map((v, i) => v + h0[i]));
-    const c = chart($("#hist"), { width: 560, height: 290, x: [0, 1], y: [0, maxH * 1.08], xLabel: "predicted probability of coming back", yLabel: "members", xFmt: (v) => fmt(100 * v, 0) + "%" });
+    const c = chart($("#hist"), { width: 560, height: 290, x: [0, 1], y: [0, maxH * 1.08], xLabel: "predicted probability of coming back", yLabel: "members", xFmt: (v) => fmt(100 * v, 0) + "%",
+      aria: `Histogram of the 999 members by predicted probability, split into came back and did not come back. Cut-off at ${fmt(100 * t, 0)}%: ${tp + fp} members predicted to come back.` });
     const bw = c.x(1 / bins) - c.x(0);
     for (let i = 0; i < bins; i++) {
       const x = c.x(i / bins) + 1;
@@ -113,7 +116,8 @@ document.addEventListener("DOMContentLoaded", () => {
     $("#eNet").textContent = signed(net, 1);
     $("#eNetBox").className = "kpi " + (net > 0 ? "good" : "bad");
     $("#eDec").textContent = net > 0 ? "→ contact" : "→ do not contact";
-    const c = chart($("#beChart"), { width: 560, height: 260, x: [0, 300], y: [0, 1], xLabel: "predicted spend Ŝ (NOK)", yLabel: "probability P", yFmt: (x) => fmt(100 * x, 0) + "%" });
+    const c = chart($("#beChart"), { width: 560, height: 260, x: [0, 300], y: [0, 1], xLabel: "predicted spend Ŝ (NOK)", yLabel: "probability P", yFmt: (x) => fmt(100 * x, 0) + "%",
+      aria: `Break-even curve: members above it are worth contacting. This member (P ${fmt(P, 2)}, Ŝ ${fmt(S, 0)} NOK) is ${net > 0 ? "above" : "below"} it.` });
     const pts = [];
     for (let s = 0; s <= 300; s += 2) { const vv = m * s - v; if (vv > 0) { const pb = cost / vv; if (pb <= 1) pts.push([c.x(s), c.y(pb)]); } }
     if (pts.length) {
@@ -156,9 +160,24 @@ document.addEventListener("DOMContentLoaded", () => {
     m.innerHTML = inc > 0 ? "The letter creates value for this member – contact." : (withL > 0 ? "<b>Careful:</b> the expected net contribution <em>with</em> the letter is positive, but the member would come back anyway – the letter destroys value. The member most likely to come back may not be the best target." : "The letter does not pay off for this member.");
   }
   const INC = { ida: [0.89, 0.7, 150], jonas: [0.45, 0.15, 140] };
+  presetGroup($$("[data-inc]"), [$("#iPo"), $("#iPn"), $("#iS")]);
   $$("[data-inc]").forEach((b) => b.addEventListener("click", () => {
     const v = INC[b.dataset.inc];
     setRange("iPo", v[0]); setRange("iPn", v[1]); setRange("iS", v[2]);
   }));
   updI();
+
+  /* ---------- letter or push: guess first ---------- */
+  const chBtns = $$("[data-ch]");
+  presetGroup(chBtns);
+  chBtns.forEach((b) => b.addEventListener("click", () => {
+    if (!$("#chRes").hidden) return;
+    const right = b.dataset.ch === "push";
+    $("#chVerdict").innerHTML = right
+      ? "<b>Right – push earns 1 524 NOK more.</b> Each push costs so little that almost every member is worth one."
+      : "<b>Push earns 1 524 NOK more.</b> The letter works better per member, but at 12 NOK only about half the members are worth one.";
+    $("#chRes").hidden = false;
+    $("#chGuess").classList.add("done");
+    chBtns.forEach((x) => (x.disabled = x !== b));
+  }));
 });

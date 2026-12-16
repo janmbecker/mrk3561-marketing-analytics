@@ -92,7 +92,7 @@
             </label>
           </div>
           <div id="scatter"></div>
-          <div class="legend"><span><i style="background:var(--hl)"></i>campus café</span><span><i style="background:var(--espresso)"></i>off campus</span></div>
+          <div class="legend"><span><i class="diamond"></i>campus café (◆)</span><span><i class="dot" style="background:var(--espresso)"></i>off campus (●)</span></div>
           <p id="scNote" class="muted" style="font-size:.88rem;margin:.4rem 0 0"></p>
         </div>
       </div>
@@ -132,21 +132,23 @@
     <div class="widget w-explore" id="lab">
       <div class="widget-head"><span class="tag">Regression lab</span><h3>Estimate the model yourself – live on the real data</h3></div>
       <div class="widget-body">
-        <p>Tick the predictors and the model re-estimates instantly with OLS. Try adding the variables you excluded – and see what happens with the ad channels or with last year’s historical data.</p>
+        <p>Tick the predictors and the model re-estimates instantly with <span class="term" data-t="ols">OLS</span>. Try adding the variables you excluded – and see what happens with the ad channels or with last year’s historical data.</p>
         <div class="toggle-row" style="margin-bottom:.8rem;align-items:center">
           <span style="font-size:.9rem;font-weight:500">Data:</span>
           <div class="seg" id="labData"><button data-v="test_2026" class="on">test_2026 (randomized)</button><button data-v="history_2025">history_2025 (managers chose)</button></div>
         </div>
         <div class="checks" id="labVars"></div>
+        <p class="lab-sum" id="labSum" aria-hidden="true"></p>
         <div class="btn-row">
           <button class="btn small" data-preset="slide">Lecture model</button>
           <button class="btn ghost small" data-preset="channels">Separate ad channels</button>
           <button class="btn ghost small" data-preset="all">Everything</button>
+          <button class="btn ghost small" data-preset="history">Last year’s data</button>
         </div>
         <div class="msg" id="labMsg" role="status"></div>
         <div class="table-scroll"><table class="t" id="labTable"></table></div>
         <div class="kpis" id="labKpis" style="margin-top:1rem" aria-live="polite"></div>
-        <p class="muted" style="font-size:.85rem">Significant at 5% shown in green with ★. Numbers match Enginius (n = 120).</p>
+        <p class="muted" style="font-size:.85rem"><span aria-hidden="true">★</span> = predictor significant at 5% (<span class="term" data-t="p">p</span> &lt; 0.05). <span id="labNote">Numbers match Enginius (n = 120).</span></p>
       </div>
     </div>
     <details class="reveal">
@@ -160,22 +162,23 @@
 <section class="block" id="explain">
   <div class="wrap">
     <div class="step-head"><span class="big">2</span><div><h2><span class="step-name">Explain:</span> What drives sales, and by how much?</h2></div></div>
+    <h3 class="sub-head" style="border-top:0;padding-top:0;margin-top:1.2rem"><span class="step-name">2a</span> Read the coefficients</h3>
     <div class="grid grid-2">
       <div>
         <div class="table-scroll">
         <table class="t">
-          <thead><tr><th>Predictor</th><th class="num">b</th><th class="num">95% CI</th><th class="num">p</th></tr></thead>
+          <thead><tr><th>Predictor</th><th class="num"><span class="term" data-t="b">b</span></th><th class="num"><span class="term" data-t="ci">95% CI</span></th><th class="num"><span class="term" data-t="p">p</span></th></tr></thead>
           <tbody>
-            <tr><td>(Intercept)</td><td class="num">2 506.58</td><td class="num">2 112 – 2 901</td><td class="num">&lt; 0.001</td></tr>
-            <tr><td>price (NOK)</td><td class="num neg">−39.35</td><td class="num">−45.4 – −33.3</td><td class="num">&lt; 0.001</td></tr>
-            <tr><td>seats</td><td class="num">28.17</td><td class="num">24.4 – 31.9</td><td class="num">&lt; 0.001</td></tr>
-            <tr><td>campus (0/1)</td><td class="num">246.88</td><td class="num">159 – 334</td><td class="num">&lt; 0.001</td></tr>
-            <tr><td>outdoor_seating (0/1)</td><td class="num">71.48</td><td class="num">−18 – 161</td><td class="num">0.118</td></tr>
-            <tr><td>ad_total (1 000 NOK)</td><td class="num">32.15</td><td class="num">22.2 – 42.1</td><td class="num">&lt; 0.001</td></tr>
+            <tr><td>(Intercept)</td><td class="num">2 506.58</td><td class="num">2 112 to 2 901</td><td class="num">&lt; 0.001</td></tr>
+            <tr><td>price (NOK)</td><td class="num">−39.35</td><td class="num">−45.4 to −33.3</td><td class="num">&lt; 0.001</td></tr>
+            <tr><td>seats</td><td class="num">28.17</td><td class="num">24.4 to 31.9</td><td class="num">&lt; 0.001</td></tr>
+            <tr><td>campus (0/1)</td><td class="num">246.88</td><td class="num">159 to 334</td><td class="num">&lt; 0.001</td></tr>
+            <tr><td>outdoor_seating (0/1)</td><td class="num">71.48</td><td class="num">−18 to 161</td><td class="num">0.118</td></tr>
+            <tr><td>ad_total (1 000 NOK)</td><td class="num">32.15</td><td class="num">22.2 to 42.1</td><td class="num">&lt; 0.001</td></tr>
           </tbody>
         </table>
         </div>
-        <p class="muted" style="font-size:.88rem">n = 120, R² = 0.812. Read a coefficient by its <b>direction</b> (sign), <b>size</b> (change in cups per one-unit increase, holding the others constant) and <b>significance</b>.</p>
+        <p class="muted" style="font-size:.88rem">n = 120, <span class="term" data-t="r2">R²</span> = 0.812. Read a coefficient by its <b>direction</b> (sign), <b>size</b> (change in cups per one-unit increase, holding the others constant) and <b>significance</b>.</p>
       </div>
       <div class="widget w-explore" style="margin-top:0">
         <div class="widget-head"><span class="tag">See it</span><h3>“Not significant” ≠ “no effect”</h3></div>
@@ -197,8 +200,9 @@
       </div>
     </div>
 
-    <h3 style="margin-top:2rem">Comparing drivers: realistic changes or elasticities</h3>
-    <p>Coefficients are in different units, so compare <b>realistic changes</b> (a 5 NOK price cut ≈ +197 cups; 5 000 NOK more ads ≈ +161 cups; 5 more seats ≈ +141 cups) – or use a unit-free measure, the <b>elasticity</b>: the % change in sales for a 1% change in the driver.</p>
+    <h3 class="sub-head"><span class="step-name">2b</span> Compare and trust</h3>
+    <h4 style="margin-top:0">Comparing drivers: realistic changes or elasticities</h4>
+    <p>Coefficients are in different units, so compare <b>realistic changes</b> (a 5 NOK price cut ≈ +197 cups; 5 000 NOK more ads ≈ +161 cups; 5 more seats ≈ +141 cups) – or use a unit-free measure, the <b><span class="term" data-t="eps">elasticity</span></b>: the % change in sales for a 1% change in the driver.</p>
     <div class="formula">ε = b · <span style="font-size:.9em">x̄</span> / <span style="font-size:.9em">ȳ</span> &nbsp;&nbsp;<span class="muted" style="font-size:.85rem;font-family:var(--sans)">(in a linear model the elasticity changes along the line – evaluate it at the means or at current levels)</span></div>
 
     <div class="widget w-explore">
@@ -213,8 +217,8 @@
           </div>
           <button class="btn ghost small" id="elMean">Reset to sample mean</button>
           <div class="kpis" style="margin-top:1rem" aria-live="polite">
-            <div class="kpi hl"><div class="l">Elasticity ε</div><div class="v" id="elOut">–</div></div>
-            <div class="kpi"><div class="l">Predicted cups</div><div class="v" id="elY">–</div></div>
+            <div class="kpi hl"><div class="l">Elasticity ε</div><div class="v" id="elOut">–</div><div class="s">% change in cups per 1%</div></div>
+            <div class="kpi"><div class="l">Predicted sales</div><div class="v" id="elY">–</div><div class="s">cups (six weeks)</div></div>
           </div>
           <p id="elText" style="font-size:.9rem"></p>
         </div>
@@ -225,26 +229,26 @@
       </div>
     </div>
 
-    <h3 style="margin-top:2rem">When can we read a coefficient as a causal effect?</h3>
+    <h4>When can we read a coefficient as a causal effect?</h4>
     <div class="grid grid-2">
       <div class="card">
-        <h3>Which number would you trust?</h3>
-        <p>Last year (<code>history_2025</code>) regional managers chose each café’s ad budget: <b>+65 cups</b> per 1 000 NOK. This year’s test randomized the budgets: <b>+32 cups</b>. Try both in the <a href="#lab">regression lab</a>.</p>
+        <h4>Which number would you trust?</h4>
+        <p>Last year (<code>history_2025</code>) regional managers chose each café’s ad budget: <b>+65 cups</b> per 1 000 NOK. This year’s test randomized the budgets: <b>+32 cups</b>. Try both in the <a href="#lab" id="toHistory">regression lab</a> (opens last year’s data).</p>
         <details class="reveal"><summary>Why do they differ so much?</summary>
           <p>In 2025 managers gave bigger budgets to cafés they expected to be busy. Busy cafés have high budgets <em>and</em> high sales, so the model credits the ads with part of the location effect. In the test, budgets were drawn at random – unrelated to location – so the coefficient measures what the ads do. This is the central problem of MMMs built on historical data; firms should calibrate them with experiments.</p>
         </details>
       </div>
       <div class="card">
-        <h3>Ask: who decided the values?</h3>
+        <h4>Ask: who decided the values?</h4>
         <p><b>Randomized</b> (price, ad_total): cafés with high and low values are alike in everything else → the coefficient is the effect of changing the variable (within the tested range).</p>
         <p><b>Not randomized</b> (seats, campus, outdoor_seating): bigger cafés also tend to be in busier spots → the seats coefficient mixes size and location; adding 10 seats will probably add fewer than 282 cups.</p>
       </div>
     </div>
 
-    <h3 style="margin-top:2rem">Model fit: R² vs. prediction error</h3>
+    <h4>Model fit: R² vs. prediction error</h4>
     <div class="grid grid-2">
-      <div class="card tinted"><b>R² = 0.81</b> – a relative measure: the model explains 81% of the variation in cups across cafés. A good <em>explanatory</em> model needs precise (ideally randomized) coefficients, not necessarily a high R².</div>
-      <div class="card tinted"><b>Residual SD ≈ 235 cups</b> – an absolute measure: a single café’s prediction is typically a few hundred cups off (about 95% within ±2 SD). Whether that is good enough depends on the cost of a wrong prediction.</div>
+      <div class="card tinted"><b><span class="term" data-t="r2">R²</span> = 0.81</b> – a relative measure: the model explains 81% of the variation in cups across cafés. A good <em>explanatory</em> model needs precise (ideally randomized) coefficients, not necessarily a high R².</div>
+      <div class="card tinted"><b><span class="term" data-t="sd">Residual SD</span> ≈ 235 cups</b> – an absolute measure: a single café’s prediction is typically a few hundred cups off (about 95% within ±2 SD). Whether that is good enough depends on the cost of a wrong prediction.</div>
     </div>
   </div>
 </section>
@@ -266,7 +270,7 @@
           </div>
           <div class="control"><label for="pPrice">Price (NOK)<output for="pPrice"></output></label><input type="range" id="pPrice" min="30" max="80" step="1" value="59"><div class="hint">Tested range: 45 – 65 NOK</div></div>
           <div class="control"><label for="pSeats">Seats<output for="pSeats"></output></label><input type="range" id="pSeats" min="10" max="100" step="1" value="40"><div class="hint">Observed range: 20 – 80</div></div>
-          <div class="control"><label for="pAd">Local ads (1 000 NOK)<output for="pAd"></output></label><input type="range" id="pAd" min="0" max="30" step="0.5" value="15"><div class="hint">Tested range: 5 – 20 (enter 15, not 15 000!)</div></div>
+          <div class="control"><label for="pAd">Local ads (1 000 NOK)<output for="pAd"></output></label><input type="range" id="pAd" min="0" max="30" step="0.5" value="15"><div class="hint">In 1 000 NOK, as in the data: 15 = 15 000 NOK. Tested range: 5 – 20</div></div>
           <div class="toggle-row">
             <div class="seg" id="pCampus"><button data-v="0">Off campus</button><button data-v="1" class="on">Campus</button></div>
             <div class="seg" id="pOutdoor"><button data-v="0" class="on">No outdoor</button><button data-v="1">Outdoor</button></div>
@@ -298,9 +302,19 @@
       <div class="widget-head"><span class="tag">Simulator</span><h3>Cut the price or spend more on ads?</h3></div>
       <div class="widget-body widget-cols">
         <div>
-          <p style="font-size:.9rem;margin-top:0">Typical café: 50 seats, off campus, no outdoor seating. First make a guess, then compare the options.</p>
-          <div class="btn-row" style="margin-top:0">
-            <button class="btn small" data-opt="A">A: keep plan</button>
+          <p style="font-size:.9rem;margin-top:0">Typical café: 50 seats, off campus, no outdoor seating. Today’s plan: 55 NOK and 12 500 NOK of local ads.</p>
+          <div class="guess" id="dGuess">
+            <b id="dGuessQ">Your guess: which option earns the most contribution?</b>
+            <div class="btn-row" role="group" aria-labelledby="dGuessQ">
+              <button class="btn ghost small" data-guess="A">A: keep the plan</button>
+              <button class="btn ghost small" data-guess="B">B: cut price to 50 NOK</button>
+              <button class="btn ghost small" data-guess="C">C: ads up to 17 500 NOK</button>
+            </div>
+            <p class="guess-result" id="dGuessRes" role="status"></p>
+            <button type="button" class="linkish" id="dGuessReset" hidden>Guess again</button>
+          </div>
+          <div class="btn-row" id="dOpts" style="margin-top:0" hidden>
+            <button class="btn ghost small" data-opt="A">A: keep plan</button>
             <button class="btn ghost small" data-opt="B">B: cut price</button>
             <button class="btn ghost small" data-opt="C">C: more ads</button>
             <button class="btn ghost small" data-opt="opt">Optimal price</button>
@@ -308,16 +322,16 @@
           <div class="control"><label for="dPrice">Price (NOK)<output for="dPrice"></output></label><input type="range" id="dPrice" min="40" max="75" step="0.1" value="55"></div>
           <div class="control"><label for="dAd">Local ads (NOK)<output for="dAd"></output></label><input type="range" id="dAd" min="0" max="30000" step="500" value="12500"></div>
           <div class="kpis" aria-live="polite">
-            <div class="kpi"><div class="l">Cups</div><div class="v" id="dCups">–</div></div>
-            <div class="kpi"><div class="l">Revenue</div><div class="v" id="dRev">–</div></div>
-            <div class="kpi hl"><div class="l">Contribution</div><div class="v" id="dCon">–</div></div>
+            <div class="kpi"><div class="l">Sales</div><div class="v" id="dCups">–</div><div class="s">cups</div></div>
+            <div class="kpi"><div class="l">Revenue</div><div class="v" id="dRev">–</div><div class="s">NOK</div></div>
+            <div class="kpi hl"><div class="l">Contribution</div><div class="v" id="dCon">–</div><div class="s">NOK</div></div>
           </div>
           <div class="msg" id="dMsg" role="status"></div>
         </div>
         <div>
           <div id="dChart"></div>
-          <div class="legend"><span><i style="background:var(--accent)"></i>contribution at this ad budget</span><span><i style="background:var(--line)"></i>tested price range</span></div>
-          <table class="t" id="optTable" style="margin-top:.8rem"></table>
+          <div class="legend"><span><i style="background:var(--accent)"></i>contribution at this ad budget</span><span><i style="background:var(--line)"></i>tested price range</span><span id="dLegOpt" hidden><i style="background:var(--good)"></i>optimal price</span></div>
+          <div class="table-scroll"><table class="t" id="optTable" style="margin-top:.8rem"></table></div>
         </div>
       </div>
     </div>
@@ -355,12 +369,10 @@
       <div>
         <h2>Key takeaways</h2>
         <ol class="takeaways">
-          <li>Market response models link marketing inputs to outcomes – the basis for price, budget and allocation decisions.</li>
-          <li>Prepare: choose variables by logic; they need variation and must not duplicate information.</li>
-          <li>Explain: read direction, size and significance; compare realistic changes or elasticities; “not significant” means “no evidence”.</li>
-          <li>Causality comes from the design: randomized tests beat historical data.</li>
-          <li>Predict only within the range and context of the data.</li>
-          <li>Decide on contribution, not on sales: marginal value, optimal price, Wright’s theorem.</li>
+          <li><span><b>Prepare.</b> Choose variables by logic, not p-values; each needs variation and must not duplicate another.</span></li>
+          <li><span><b>Explain.</b> Read direction, size and significance (“not significant” means “no evidence”); compare realistic changes or elasticities. Trust a coefficient as causal only if the values were randomized.</span></li>
+          <li><span><b>Predict.</b> Put a value in for every variable, keep all decimals, and stay within the range and context of the data.</span></li>
+          <li><span><b>Decide.</b> Decide on contribution, not on sales: check the marginal value, the optimal price and Wright’s theorem.</span></li>
         </ol>
       </div>
     </div>

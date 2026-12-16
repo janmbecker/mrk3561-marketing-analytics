@@ -92,7 +92,7 @@
     <div class="grid grid-2">
       <div>
         <h3>The logistic regression in two steps</h3>
-        <p>1. Compute a linear <b>utility</b> (log-odds) from the coefficients and predictors:</p>
+        <p>1. Compute a linear <b><span class="term" data-t="u">utility</span></b> (log-odds) from the coefficients and predictors:</p>
         <div class="formula">U = b<sub>0</sub> + b<sub>1</sub>x<sub>1</sub> + b<sub>2</sub>x<sub>2</sub> + …</div>
         <p>2. Transform the utility into a <b>probability</b> between 0 and 1:</p>
         <div class="formula">p = exp(U) / (1 + exp(U)) = 1 / (1 + exp(−U))</div>
@@ -101,19 +101,19 @@
       <div>
         <div class="table-scroll">
         <table class="t">
-          <thead><tr><th>Predictor</th><th class="num">b</th><th class="num">p</th></tr></thead>
+          <thead><tr><th>Predictor</th><th class="num"><span class="term" data-t="b">b</span></th><th class="num"><span class="term" data-t="p">p</span></th></tr></thead>
           <tbody>
             <tr><td>(Intercept)</td><td class="num">−1.0025</td><td class="num">0.060</td></tr>
-            <tr><td>days_since_visit</td><td class="num neg">−0.0196</td><td class="num sig">&lt; 0.001</td></tr>
+            <tr><td>days_since_visit</td><td class="num">−0.0196</td><td class="num sig">&lt; 0.001</td></tr>
             <tr><td>visits_last_year</td><td class="num">0.0201</td><td class="num sig">&lt; 0.001</td></tr>
             <tr><td>avg_spend (NOK)</td><td class="num">0.0021</td><td class="num nsig">0.710</td></tr>
-            <tr><td>campus (0/1)</td><td class="num neg">−0.1062</td><td class="num nsig">0.517</td></tr>
+            <tr><td>campus (0/1)</td><td class="num">−0.1062</td><td class="num nsig">0.517</td></tr>
             <tr><td>app_opens_4w</td><td class="num">0.2065</td><td class="num sig">&lt; 0.001</td></tr>
             <tr><td>letter (0/1)</td><td class="num">0.9161</td><td class="num sig">&lt; 0.001</td></tr>
           </tbody>
         </table>
         </div>
-        <p class="muted" style="font-size:.86rem">Discrete model, n = 999 (296 came back, 30%). Enginius calls the standard error “standard deviation”.</p>
+        <p class="muted" style="font-size:.86rem">Discrete model, n = 999 (296 came back, 30%). Significant at 5% in bold green. Enginius calls the standard error “standard deviation”.</p>
       </div>
     </div>
 
@@ -121,7 +121,7 @@
       <div class="widget-head"><span class="tag">Calculator</span><h3>How likely is it that this member comes back?</h3></div>
       <div class="widget-body widget-cols">
         <div>
-          <div class="btn-row" style="margin-top:0">
+          <div class="btn-row" style="margin-top:0" role="group" aria-label="Example members">
             <button class="btn small" data-m="ida">Ida</button>
             <button class="btn ghost small" data-m="jonas">Jonas</button>
           </div>
@@ -136,8 +136,8 @@
         </div>
         <div>
           <div class="kpis" aria-live="polite">
-            <div class="kpi"><div class="l">Utility U</div><div class="v" id="mU">–</div></div>
-            <div class="kpi hl"><div class="l">Probability p</div><div class="v" id="mP">–</div></div>
+            <div class="kpi"><div class="l"><span class="term" data-t="u">Utility U</span></div><div class="v" id="mU">–</div><div class="s">log-odds</div></div>
+            <div class="kpi hl"><div class="l">Probability p</div><div class="v" id="mP">–</div><div class="s">of coming back</div></div>
             <div class="kpi"><div class="l">If 30 days later</div><div class="v" id="mP30">–</div><div class="s" id="mD30"></div></div>
           </div>
           <div id="sChart"></div>
@@ -172,15 +172,15 @@
       <div class="widget-body widget-cols">
         <div>
           <div class="control">
-            <label for="thr">Cut-off for “predicted to come back”<output for="thr"></output></label>
+            <label for="thr"><span><span class="term" data-t="cutoff">Cut-off</span> for “predicted to come back”</span><output for="thr"></output></label>
             <input type="range" id="thr" min="0.05" max="0.95" step="0.01" value="0.5">
             <div class="hint">Enginius uses 50%. All 999 calibration members, scored with the model above.</div>
           </div>
           <table class="t" id="cm" style="text-align:center"></table>
           <div class="kpis" style="margin-top:1rem" aria-live="polite">
-            <div class="kpi hl"><div class="l">Hit rate</div><div class="v" id="hit">–</div></div>
-            <div class="kpi"><div class="l">Precision</div><div class="v" id="prec">–</div><div class="s">of predicted 1s, share that came back</div></div>
-            <div class="kpi"><div class="l">Recall</div><div class="v" id="rec">–</div><div class="s">of actual 1s, share the model found</div></div>
+            <div class="kpi hl"><div class="l"><span class="term" data-t="hit">Hit rate</span></div><div class="v" id="hit">–</div><div class="s">share classified correctly</div></div>
+            <div class="kpi"><div class="l"><span class="term" data-t="prec">Precision</span></div><div class="v" id="prec">–</div><div class="s">of predicted 1s, share that came back</div></div>
+            <div class="kpi"><div class="l"><span class="term" data-t="rec">Recall</span></div><div class="v" id="rec">–</div><div class="s">of actual 1s, share the model found</div></div>
           </div>
         </div>
         <div>
@@ -241,9 +241,9 @@
         </div>
         <div>
           <div class="kpis" aria-live="polite">
-            <div class="kpi"><div class="l">Value if back</div><div class="v" id="eVal">–</div><div class="s">margin × Ŝ − voucher</div></div>
-            <div class="kpi"><div class="l">Expected value</div><div class="v" id="eEV">–</div><div class="s">× P</div></div>
-            <div class="kpi" id="eNetBox"><div class="l">Net contribution</div><div class="v" id="eNet">–</div><div class="s" id="eDec"></div></div>
+            <div class="kpi"><div class="l">Value if back</div><div class="v" id="eVal">–</div><div class="s">NOK · margin × Ŝ − voucher</div></div>
+            <div class="kpi"><div class="l">Expected value</div><div class="v" id="eEV">–</div><div class="s">NOK · value × P</div></div>
+            <div class="kpi" id="eNetBox"><div class="l">Net contribution (NOK)</div><div class="v" id="eNet">–</div><div class="s" id="eDec"></div></div>
           </div>
           <div id="beChart"></div>
           <p class="muted" style="font-size:.86rem">Curve: the break-even probability for each predicted spend. Members above the curve are worth contacting.</p>
@@ -267,8 +267,19 @@
     <div class="grid grid-2">
       <div class="card">
         <h3>Letter or push message?</h3>
-        <p><b>Letter</b> (12 NOK): +9 563 NOK, 515 members contacted – a letter raises the chance of coming back, but fewer members are worth the cost.</p>
-        <p><b>Push</b> (0.50 NOK): +11 087 NOK, 949 members contacted – fewer come back, but almost everyone is worth a message.</p>
+        <p>Score this year’s 1 000 members twice – once as if they got a letter, once as if they got a push – and contact everyone with a positive expected net contribution.</p>
+        <div class="guess" id="chGuess">
+          <b id="chGuessQ">Your guess: which channel earns more in total?</b>
+          <div class="btn-row" role="group" aria-labelledby="chGuessQ">
+            <button class="btn ghost small" data-ch="letter">Letter · 12 NOK, more come back</button>
+            <button class="btn ghost small" data-ch="push">Push · 0.50 NOK, fewer come back</button>
+          </div>
+          <div class="channel-res" id="chRes" role="status" hidden>
+            <p id="chVerdict"></p>
+            <p><b>Letter</b> (12 NOK): +9 563 NOK, 515 members contacted – a letter raises the chance of coming back, but fewer members are worth the cost.</p>
+            <p><b>Push</b> (0.50 NOK): +11 087 NOK, 949 members contacted – fewer come back, but almost everyone is worth a message.</p>
+          </div>
+        </div>
         <details class="reveal"><summary>What else would you consider?</summary><p>Push requires notifications switched on and may annoy members; letters may build the brand. You could also pick the best channel per member – and the biggest question: would these members have come back anyway?</p></details>
       </div>
       <div class="card">
@@ -291,7 +302,7 @@
       <div class="widget-head"><span class="tag">Calculator</span><h3>Incremental value: is the letter worth it for this member?</h3></div>
       <div class="widget-body widget-cols">
         <div>
-          <div class="btn-row" style="margin-top:0">
+          <div class="btn-row" style="margin-top:0" role="group" aria-label="Example members">
             <button class="btn small" data-inc="ida">Ida</button>
             <button class="btn ghost small" data-inc="jonas">Jonas</button>
           </div>
@@ -330,12 +341,10 @@
       <div>
         <h2>Key takeaways</h2>
         <ol class="takeaways">
-          <li>Predictive models score individual customers: calibrate, validate, score, select.</li>
-          <li>Logistic regression predicts a probability; coefficients change the utility (log-odds), not the probability.</li>
-          <li>The same change moves the probability most for customers around 50%.</li>
-          <li>Hit rate and confusion matrix show how well the model classifies – but mislead when few respond.</li>
-          <li>Select by expected net contribution: P × (margin × Ŝ − voucher) − contact cost &gt; 0.</li>
-          <li>Some customers respond anyway: target the incremental effect – measure it with a random control group.</li>
+          <li><span><b>Calibrate.</b> Logistic regression predicts a probability; coefficients change the utility (log-odds), not the probability – so the same change moves members around 50% the most.</span></li>
+          <li><span><b>Validate.</b> Hit rate and confusion matrix show how well the model classifies – but the hit rate misleads when few respond.</span></li>
+          <li><span><b>Score.</b> Apply the coefficients to this year’s members; whom to pick depends on the goal – immediate action or changing behaviour.</span></li>
+          <li><span><b>Select.</b> Contact when P × (margin × Ŝ − voucher) − contact cost &gt; 0 – and target the incremental effect, measured with a random control group.</span></li>
         </ol>
       </div>
     </div>
