@@ -28,7 +28,6 @@
 <!-- ============ WHY ============ -->
 <section class="block" id="why">
   <div class="wrap">
-    <span class="eyebrow">Why market response models?</span>
     <h2>Linking what we do to what the market does</h2>
     <div class="grid grid-2">
       <div>
@@ -36,7 +35,7 @@
         <p>Managers ask the same four questions again and again: <b>which</b> marketing variables drive our sales, <b>what happens if</b> we change price or budget, <b>how much</b> should we spend, and <b>where</b> should we spend it? All four need one thing: an estimate of how the market responds to what we do.</p>
         <p>A <b>market response model</b> links inputs (price, advertising, selling effort, …) to market outcomes (sales, market share, …). A <b>marketing mix model (MMM)</b> is a response model with several marketing-mix variables, usually estimated on aggregated sales data – no tracking of individual users needed.</p>
       </div>
-      <div class="widget" style="margin-top:0">
+      <div class="widget w-explore" style="margin-top:0">
         <div class="widget-head"><span class="tag">Explore</span><h3>Shapes of a response function</h3></div>
         <div class="widget-body">
           <div class="seg" id="shape">
@@ -48,7 +47,7 @@
       </div>
     </div>
 
-    <div class="widget">
+    <div class="widget w-quiz">
       <div class="widget-head"><span class="tag quiz">Quiz</span><h3>Explanation or prediction?</h3></div>
       <div class="widget-body">
         <p>A response model can be used to <b>explain</b> (focus on the coefficients: does it work, and how much?) or to <b>predict</b> (focus on the predicted values: how many, how much money?). Which purpose does each of Kaffebua’s questions need?</p>
@@ -66,7 +65,6 @@
 <!-- ============ CASE ============ -->
 <section class="block" id="case">
   <div class="wrap">
-    <span class="eyebrow">Running example</span>
     <h2>The Kaffebua winter test</h2>
     <div class="grid grid-2">
       <div>
@@ -79,7 +77,7 @@
         <div class="formula">Contribution = (price − 15) × cups − ad budget</div>
         <p class="muted" style="font-size:.9rem">Each cup costs 15 NOK. Ad budgets in the data are in 1 000 NOK (12.5 = 12 500 NOK). Data: <code>Kaffebua_lecture_data.xlsx</code> on Canvas.</p>
       </div>
-      <div class="widget" style="margin-top:0">
+      <div class="widget w-explore" style="margin-top:0">
         <div class="widget-head"><span class="tag">Explore</span><h3>Look at the 120 cafés</h3></div>
         <div class="widget-body">
           <div class="toggle-row" style="align-items:center">
@@ -105,14 +103,14 @@
 <!-- ============ STEP 1 PREPARE ============ -->
 <section class="block" id="prepare">
   <div class="wrap">
-    <div class="step-head"><span class="big">1</span><div><span class="eyebrow">Step 1 – Prepare</span><h2>Which variables belong in the model?</h2></div></div>
+    <div class="step-head"><span class="big">1</span><div><h2><span class="step-name">Prepare:</span> Which variables belong in the model?</h2></div></div>
     <div class="grid grid-3" style="margin:1rem 0 .4rem">
       <div class="card"><h3>Logic, not p-values</h3><p>Every variable needs a plausible mechanism. Domain knowledge decides what goes in. About 1 in 20 unrelated variables looks “significant” by chance at p &lt; 5%.</p></div>
       <div class="card"><h3>It must vary</h3><p>A variable that never changes (e.g., the same price everywhere) cannot be estimated. Regression needs variation.</p></div>
       <div class="card"><h3>No duplicate information</h3><p>Exact linear relations (<code>ad_social + ad_posters = ad_total</code>) make estimation impossible; near-perfect correlation (&gt; 0.9) makes it unstable – multicollinearity.</p></div>
     </div>
 
-    <div class="widget">
+    <div class="widget w-turn">
       <div class="widget-head"><span class="tag turn">Your turn</span><h3>Which variables would you exclude?</h3></div>
       <div class="widget-body">
         <p>Dependent variable: <code>cups_sold</code>. Hint: no mechanism? no variation? the same information twice?</p>
@@ -131,7 +129,7 @@
       </div>
     </div>
 
-    <div class="widget" id="lab">
+    <div class="widget w-explore" id="lab">
       <div class="widget-head"><span class="tag">Regression lab</span><h3>Estimate the model yourself – live on the real data</h3></div>
       <div class="widget-body">
         <p>Tick the predictors and the model re-estimates instantly with OLS. Try adding the variables you excluded – and see what happens with the ad channels or with last year’s historical data.</p>
@@ -161,7 +159,7 @@
 <!-- ============ STEP 2 EXPLAIN ============ -->
 <section class="block" id="explain">
   <div class="wrap">
-    <div class="step-head"><span class="big">2</span><div><span class="eyebrow">Step 2 – Explain</span><h2>What drives sales, and by how much?</h2></div></div>
+    <div class="step-head"><span class="big">2</span><div><h2><span class="step-name">Explain:</span> What drives sales, and by how much?</h2></div></div>
     <div class="grid grid-2">
       <div>
         <div class="table-scroll">
@@ -179,7 +177,7 @@
         </div>
         <p class="muted" style="font-size:.88rem">n = 120, R² = 0.812. Read a coefficient by its <b>direction</b> (sign), <b>size</b> (change in cups per one-unit increase, holding the others constant) and <b>significance</b>.</p>
       </div>
-      <div class="widget" style="margin-top:0">
+      <div class="widget w-explore" style="margin-top:0">
         <div class="widget-head"><span class="tag">See it</span><h3>“Not significant” ≠ “no effect”</h3></div>
         <div class="widget-body">
           <div id="ciChart"></div>
@@ -188,7 +186,7 @@
       </div>
     </div>
 
-    <div class="widget">
+    <div class="widget w-quiz">
       <div class="widget-head"><span class="tag quiz">Quiz</span><h3>Which statements are correct? (select all that apply)</h3></div>
       <div class="widget-body quiz" data-mode="multi">
         <button class="opt" data-correct data-why="Correct – direction, size, and ceteris paribus.">Raising the price by 1 NOK reduces expected sales by about 39 cups, holding the other variables constant.</button>
@@ -203,7 +201,7 @@
     <p>Coefficients are in different units, so compare <b>realistic changes</b> (a 5 NOK price cut ≈ +197 cups; 5 000 NOK more ads ≈ +161 cups; 5 more seats ≈ +141 cups) – or use a unit-free measure, the <b>elasticity</b>: the % change in sales for a 1% change in the driver.</p>
     <div class="formula">ε = b · <span style="font-size:.9em">x̄</span> / <span style="font-size:.9em">ȳ</span> &nbsp;&nbsp;<span class="muted" style="font-size:.85rem;font-family:var(--sans)">(in a linear model the elasticity changes along the line – evaluate it at the means or at current levels)</span></div>
 
-    <div class="widget">
+    <div class="widget w-explore">
       <div class="widget-head"><span class="tag">Calculator</span><h3>Elasticity along the demand line</h3></div>
       <div class="widget-body widget-cols">
         <div>
@@ -254,10 +252,10 @@
 <!-- ============ STEP 3 PREDICT ============ -->
 <section class="block" id="predict">
   <div class="wrap">
-    <div class="step-head"><span class="big">3</span><div><span class="eyebrow">Step 3 – Predict</span><h2>What happens if …?</h2></div></div>
+    <div class="step-head"><span class="big">3</span><div><h2><span class="step-name">Predict:</span> What happens if …?</h2></div></div>
     <div class="formula">Cups = 2506.58 − 39.35·Price + 28.17·Seats + 246.88·Campus + 71.48·Outdoor + 32.15·Ad_total</div>
 
-    <div class="widget">
+    <div class="widget w-explore">
       <div class="widget-head"><span class="tag">Simulator</span><h3>Predict the sales of any café</h3></div>
       <div class="widget-body widget-cols">
         <div>
@@ -291,11 +289,11 @@
 <!-- ============ STEP 4 DECIDE ============ -->
 <section class="block" id="decide">
   <div class="wrap">
-    <div class="step-head"><span class="big">4</span><div><span class="eyebrow">Step 4 – Decide</span><h2>From predicted sales to profit</h2></div></div>
+    <div class="step-head"><span class="big">4</span><div><h2><span class="step-name">Decide:</span> From predicted sales to profit</h2></div></div>
     <p class="lead">Decide on contribution, not on sales volume. Price works twice (margin up, cups down), and the ad budget works twice (more cups, but also a cost).</p>
     <div class="formula">Contribution = (price − 15) × predicted cups − ad budget (NOK)</div>
 
-    <div class="widget">
+    <div class="widget w-explore">
       <div class="widget-head"><span class="tag">Simulator</span><h3>Cut the price or spend more on ads?</h3></div>
       <div class="widget-body widget-cols">
         <div>
@@ -345,18 +343,16 @@
 </section>
 
 <!-- ============ OUTLOOK + TAKEAWAYS ============ -->
-<section class="block" id="outlook">
+<section class="block band" id="outlook">
   <div class="wrap">
     <div class="grid grid-2">
       <div>
-        <span class="eyebrow">Outlook</span>
         <h2>What professional MMMs add</h2>
         <p><b>Non-linear response curves</b> with saturation, thresholds and wear-out; <b>carryover</b> (adstock) and long-term effects; <b>interactions</b> (e.g., a price cut works better if advertised); <b>budget allocation</b> until marginal returns are equal across channels; and <b>calibration with experiments</b> like Kaffebua’s test. Tools: Meta’s Robyn, Google’s Meridian, PyMC-Marketing.</p>
         <p class="muted">Not part of the work requirement or the exam – but the logic stays the same: estimate the response, then explain, predict and decide.</p>
       </div>
       <div>
-        <span class="eyebrow">Key takeaways</span>
-        <h2>Remember</h2>
+        <h2>Key takeaways</h2>
         <ol class="takeaways">
           <li>Market response models link marketing inputs to outcomes – the basis for price, budget and allocation decisions.</li>
           <li>Prepare: choose variables by logic; they need variation and must not duplicate information.</li>

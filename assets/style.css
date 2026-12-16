@@ -6,7 +6,7 @@
   --card: #ffffff;
   --ink: #001b32;         /* dark navy */
   --ink-2: #2c4257;
-  --ink-3: #5a6977;
+  --ink-3: #4b5a68;
   --line: #d5e1ec;
   --espresso: #00457f;    /* BI navy (primary) */
   --accent: #006ab3;      /* BI blue */
@@ -359,3 +359,67 @@ section[id], .widget[id] { scroll-margin-top: 90px; }
 .topic-card .num, .step-head .big, .takeaways li::before { color: var(--espresso); }
 section.block:nth-of-type(even) { background: var(--paper-2); }
 section.block:nth-of-type(even) .card.tinted, section.block:nth-of-type(even) .kpi { background: #fff; }
+
+/* ================= colorize: colour as role, not decoration ================= */
+:root { --stone-ink: #665b50; --navy-ink-2: #cfe8f8; }
+
+/* browser surfaces */
+::selection { background: var(--accent-soft); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.hero :focus-visible, .band :focus-visible, .site-footer :focus-visible { outline-color: var(--hl); }
+input[type=range] { accent-color: var(--espresso); }
+
+/* widget type is readable from colour + label */
+.widget-head { border-bottom-color: transparent; }
+.widget-head .tag { background: var(--espresso); color: #fff; }
+.widget.w-explore .widget-head { background: var(--accent-soft); }
+.widget.w-quiz { border-color: #f3cf96; }
+.widget.w-quiz .widget-head { background: var(--hl-soft); }
+.widget-head .tag.quiz { background: var(--hl); color: var(--ink); }
+.widget.w-turn { border-color: #c4cde6; }
+.widget.w-turn .widget-head { background: var(--teal-soft); }
+.widget-head .tag.turn { background: var(--teal); color: #fff; }
+
+/* formulas read like the key box on a slide */
+.formula { background: var(--accent-soft); color: var(--espresso); border: 1px solid #a9d3ef; }
+.formula .hl { color: #00589c; font-weight: 700; }
+
+/* step numbers as navy badges */
+.step-head .big {
+  display: inline-grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%;
+  background: var(--espresso); color: #fff; font-size: 1.8rem; flex: none;
+}
+.step-head { align-items: center; }
+
+/* landing: available vs coming-soon */
+.topic-card { border-color: var(--line); }
+a.topic-card:not(.soon) .num { color: var(--accent); }
+.topic-card.soon { opacity: 1; background: var(--paper-2); box-shadow: none; }
+.topic-card.soon .num { color: var(--stone-ink); }
+.topic-card.soon .q { color: var(--ink-2); }
+.pill.soon { background: #ece8e3; color: var(--stone-ink); }
+
+/* closing navy band (conclusion slide) */
+.band { background: var(--espresso) !important; color: #fff; }
+.band h2, .band h3, .band b { color: #fff; }
+.band p, .band li { color: var(--navy-ink-2); }
+.band .muted { color: var(--navy-ink-2); opacity: .85; }
+.band a { color: #fff; }
+.band a:hover { color: var(--hl); }
+.band code { color: #fff; }
+.band .takeaways li { color: #fff; }
+.band .takeaways li::before { color: var(--hl); }
+.band .callout { background: rgba(255, 255, 255, .08); border-color: rgba(207, 232, 248, .45); color: #fff; }
+.band .callout p { color: #fff; }
+
+/* footer closes the page in navy */
+.site-footer { background: var(--ink); color: var(--navy-ink-2); border-top: 0; margin-top: 0; }
+
+/* charts: gridlines in the light-blue family */
+.chart .grid line { stroke: #e2ebf3; }
+
+/* contrast on light-blue fills: navy text */
+.pill.accent, .kpi.hl .v { color: var(--espresso); }
+.step-head h2 { margin: 0; }
+.step-name { color: var(--accent); }
+.topic-card.soon { border-style: dashed; border-color: #b9b0a6; background: transparent; }

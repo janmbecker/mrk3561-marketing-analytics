@@ -28,7 +28,6 @@
 <!-- ============ WHY ============ -->
 <section class="block" id="why">
   <div class="wrap">
-    <span class="eyebrow">From market response to individual response</span>
     <h2>One row is now a customer</h2>
     <div class="table-scroll">
     <table class="t" style="max-width:900px">
@@ -46,7 +45,6 @@
 
     <div class="grid grid-2" style="margin-top:1.4rem">
       <div class="card">
-        <span class="eyebrow">Running example</span>
         <h3>The Kaffebua Klubben win-back campaign</h3>
         <p>Kaffebua sends lapsed app members (no visit for 30+ days) a half-price latte, valid 14 days. Last autumn it tested the offer on 1 000 lapsed members, sent <b>by letter or push message at random</b>. Now it must decide whom to contact among 1 000 newly lapsed members.</p>
         <p class="muted" style="font-size:.9rem">Economics: 60% margin on spend · voucher costs 25 NOK if redeemed · contact: letter 12 NOK, push 0.50 NOK. Data: <code>Kaffebua_winback_lecture_data.xlsx</code>.</p>
@@ -72,7 +70,7 @@
       <div class="card tinted"><b>Calibration (training) data</b> – last year’s members. We know the predictors <em>and</em> the outcome. We estimate the model here and check how well it predicts (in-sample).</div>
       <div class="card tinted"><b>Prediction (out-of-sample) data</b> – this year’s members. We only know the predictors. We use the estimated coefficients to calculate their predicted outcome.</div>
     </div>
-    <div class="widget">
+    <div class="widget w-quiz">
       <div class="widget-head"><span class="tag quiz">Quiz</span><h3>Calibration data or prediction data?</h3></div>
       <div class="widget-body">
         <div class="sorter" data-choices="Calibration|Prediction">
@@ -89,7 +87,7 @@
 <!-- ============ STEP 1 CALIBRATE ============ -->
 <section class="block" id="calibrate">
   <div class="wrap">
-    <div class="step-head"><span class="big">1</span><div><span class="eyebrow">Step 1 – Calibrate</span><h2>Which model fits last year’s responses?</h2></div></div>
+    <div class="step-head"><span class="big">1</span><div><h2><span class="step-name">Calibrate:</span> Which model fits last year’s responses?</h2></div></div>
     <p class="lead">Two steps: a <b>discrete model</b> (logistic regression) for <em>whether</em> a member comes back, and a <b>continuous model</b> (linear regression on responders) for <em>how much</em> they spend. In Enginius: target type “Discrete-continuous (0/X)”.</p>
     <div class="grid grid-2">
       <div>
@@ -119,7 +117,7 @@
       </div>
     </div>
 
-    <div class="widget">
+    <div class="widget w-explore">
       <div class="widget-head"><span class="tag">Calculator</span><h3>How likely is it that this member comes back?</h3></div>
       <div class="widget-body widget-cols">
         <div>
@@ -151,7 +149,7 @@
       <p><b>Same change, different effect.</b> 30 more days lower the utility by 0.588 for everyone. For Ida (p = 89%) the probability drops by about 7 percentage points; for Jonas (p = 45%) by about 14. A change in a marketing variable has the largest impact on the probability for customers around 50%.</p>
     </div>
 
-    <div class="widget">
+    <div class="widget w-quiz">
       <div class="widget-head"><span class="tag quiz">Quiz</span><h3>Which statements are correct? (select all that apply)</h3></div>
       <div class="widget-body quiz" data-mode="multi">
         <button class="opt" data-correct data-why="Correct – coefficients act on the utility (log-odds).">Each additional day since the last visit lowers the utility (log-odds) of coming back by about 0.02.</button>
@@ -166,10 +164,10 @@
 <!-- ============ STEP 2 VALIDATE ============ -->
 <section class="block" id="validate">
   <div class="wrap">
-    <div class="step-head"><span class="big">2</span><div><span class="eyebrow">Step 2 – Validate</span><h2>How good are the predictions?</h2></div></div>
+    <div class="step-head"><span class="big">2</span><div><h2><span class="step-name">Validate:</span> How good are the predictions?</h2></div></div>
     <p class="lead">For last year’s members we know who came back, so we can compare predicted and actual responses: the <b>hit rate</b> (share predicted correctly) and the <b>confusion matrix</b> (where the model makes mistakes).</p>
 
-    <div class="widget">
+    <div class="widget w-explore">
       <div class="widget-head"><span class="tag">Live data</span><h3>Move the cut-off – watch the confusion matrix change</h3></div>
       <div class="widget-body widget-cols">
         <div>
@@ -206,10 +204,10 @@
 <!-- ============ STEP 3 SCORE ============ -->
 <section class="block" id="score">
   <div class="wrap">
-    <div class="step-head"><span class="big">3</span><div><span class="eyebrow">Step 3 – Score</span><h2>Who will come back this year?</h2></div></div>
+    <div class="step-head"><span class="big">3</span><div><h2><span class="step-name">Score:</span> Who will come back this year?</h2></div></div>
     <p class="lead">Apply the calibrated coefficients to this year’s members (out-of-sample) to get a response probability – and, from the continuous model, a predicted spend – for every member. Whom to target then depends on the goal.</p>
 
-    <div class="widget">
+    <div class="widget w-explore">
       <div class="widget-head"><span class="tag">Explore</span><h3>Which customers should we select? It depends on the goal</h3></div>
       <div class="widget-body">
         <div class="seg" id="goal" style="margin-bottom:1rem">
@@ -226,12 +224,12 @@
 <!-- ============ STEP 4 SELECT ============ -->
 <section class="block" id="select">
   <div class="wrap">
-    <div class="step-head"><span class="big">4</span><div><span class="eyebrow">Step 4 – Select</span><h2>Whom should we contact?</h2></div></div>
+    <div class="step-head"><span class="big">4</span><div><h2><span class="step-name">Select:</span> Whom should we contact?</h2></div></div>
     <p class="lead">Select by <b>expected net contribution</b>: probability × value if the member comes back, minus the contact cost we pay for everyone we contact.</p>
     <div class="formula"><span class="hl">P</span> × (0.6 × <span class="hl">Ŝ</span> − 25) − contact cost &nbsp;&gt; 0 &nbsp;→ contact</div>
     <p class="muted" style="font-size:.9rem">P = response probability (Enginius column “Discrete”), Ŝ = predicted spend (column “Continuous”). Careful: “spend_14d (predicted)” is already P × Ŝ – do not multiply by P again.</p>
 
-    <div class="widget">
+    <div class="widget w-explore">
       <div class="widget-head"><span class="tag">Calculator</span><h3>Expected net contribution of one member</h3></div>
       <div class="widget-body widget-cols">
         <div>
@@ -253,7 +251,7 @@
       </div>
     </div>
 
-    <div class="widget">
+    <div class="widget w-turn">
       <div class="widget-head"><span class="tag turn">Your turn</span><h3>Contact these members by letter?</h3></div>
       <div class="widget-body">
         <p>Expected net contribution = P × (0.6 × Ŝ − 25) − 12. Decide for each member.</p>
@@ -289,7 +287,7 @@
       </div>
     </div>
 
-    <div class="widget">
+    <div class="widget w-explore">
       <div class="widget-head"><span class="tag">Calculator</span><h3>Incremental value: is the letter worth it for this member?</h3></div>
       <div class="widget-body widget-cols">
         <div>
@@ -319,11 +317,10 @@
 </section>
 
 <!-- ============ LIMITS + TAKEAWAYS ============ -->
-<section class="block" id="outlook">
+<section class="block band" id="outlook">
   <div class="wrap">
     <div class="grid grid-2">
       <div>
-        <span class="eyebrow">Limitations &amp; outlook</span>
         <h2>What to keep in mind</h2>
         <p><b>Data:</b> the model is only as good as the data, predictors must exist in both calibration and prediction data, and GDPR may restrict what we can use for scoring.</p>
         <p><b>Static model, dynamic behaviour:</b> past choices can be poor predictors of the future; good for short-term predictions in stable environments.</p>
@@ -331,8 +328,7 @@
         <p><b>Machine learning:</b> logistic regression is a simple supervised ML technique. Modern models use hundreds of predictors and gradient boosting or neural networks – but the process stays: calibrate, validate, score, select – and measure what really changes.</p>
       </div>
       <div>
-        <span class="eyebrow">Key takeaways</span>
-        <h2>Remember</h2>
+        <h2>Key takeaways</h2>
         <ol class="takeaways">
           <li>Predictive models score individual customers: calibrate, validate, score, select.</li>
           <li>Logistic regression predicts a probability; coefficients change the utility (log-odds), not the probability.</li>
