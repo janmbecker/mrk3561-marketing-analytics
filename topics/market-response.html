@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1 · Market response models – MRK 3561</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-page="market-response">
+
+<section class="hero topic-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html">Home</a> / Topic 1 · Sessions 2–3 · WR 1</div>
+    <span class="eyebrow">Topic 1 · Regression analysis</span>
+    <h1>Market response models</h1>
+    <p class="lead">What drives sales – and how should we set price and marketing budget? Use Kaffebua’s Vinterlatte test to go from regression output to a decision in four steps.</p>
+    <div class="steps">
+      <a class="step" href="#prepare"><span class="n">1</span><b>Prepare</b><span>Which variables belong in the model?</span></a>
+      <a class="step" href="#explain"><span class="n">2</span><b>Explain</b><span>What drives sales, and by how much?</span></a>
+      <a class="step" href="#predict"><span class="n">3</span><b>Predict</b><span>What happens if …?</span></a>
+      <a class="step" href="#decide"><span class="n">4</span><b>Decide</b><span>Which option earns the most?</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="block" id="why">
+  <div class="wrap">
+    <span class="eyebrow">Why market response models?</span>
+    <h2>Linking what we do to what the market does</h2>
+    <div class="grid grid-2">
+      <div>
+        <p>“Half the money I spend on advertising is wasted; the trouble is I don’t know which half.” <span class="muted">– attributed to John Wanamaker</span></p>
+        <p>Managers ask the same four questions again and again: <b>which</b> marketing variables drive our sales, <b>what happens if</b> we change price or budget, <b>how much</b> should we spend, and <b>where</b> should we spend it? All four need one thing: an estimate of how the market responds to what we do.</p>
+        <p>A <b>market response model</b> links inputs (price, advertising, selling effort, …) to market outcomes (sales, market share, …). A <b>marketing mix model (MMM)</b> is a response model with several marketing-mix variables, usually estimated on aggregated sales data – no tracking of individual users needed.</p>
+      </div>
+      <div class="widget" style="margin-top:0">
+        <div class="widget-head"><span class="tag">Explore</span><h3>Shapes of a response function</h3></div>
+        <div class="widget-body">
+          <div class="seg" id="shape">
+            <button data-v="linear" class="on">Linear</button><button data-v="concave">Concave</button><button data-v="s">S-shaped</button>
+          </div>
+          <div id="shapeChart" style="margin-top:.6rem"></div>
+          <p id="shapeText" class="muted" style="font-size:.9rem;margin:0"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="widget">
+      <div class="widget-head"><span class="tag quiz">Quiz</span><h3>Explanation or prediction?</h3></div>
+      <div class="widget-body">
+        <p>A response model can be used to <b>explain</b> (focus on the coefficients: does it work, and how much?) or to <b>predict</b> (focus on the predicted values: how many, how much money?). Which purpose does each of Kaffebua’s questions need?</p>
+        <div class="sorter" data-choices="Explanation|Prediction">
+          <div class="item" data-answer="Explanation" data-why="“Does it work?” is a question about the poster coefficient.">“Do posters near the café bring in customers at all?”</div>
+          <div class="item" data-answer="Prediction" data-why="We need a number of cups for one café – a predicted value.">“How much milk should the Tromsø café order for next winter’s campaign?”</div>
+          <div class="item" data-answer="Explanation" data-why="Comparing drivers means comparing (comparable) effects.">“What matters more for sales: our price or our local ads?”</div>
+          <div class="item" data-answer="Prediction" data-why="A contribution figure for a scenario comes from predicted sales.">“What will our contribution be if we charge 59 NOK in every café?”</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE ============ -->
+<section class="block" id="case">
+  <div class="wrap">
+    <span class="eyebrow">Running example</span>
+    <h2>The Kaffebua winter test</h2>
+    <div class="grid grid-2">
+      <div>
+        <p>Kaffebua has 120 cafés. Its seasonal drink, the Vinterlatte, sells in a six-week winter campaign. To learn what drives sales, the team ran a test (5 January – 15 February 2026):</p>
+        <ul>
+          <li><b>Price – randomized:</b> each café got 45, 50, 55, 60 or 65 NOK (excl. VAT).</li>
+          <li><b>Local ads – randomized:</b> 5 000 – 20 000 NOK per café, split between social media and posters.</li>
+          <li><b>Not varied:</b> seats, campus location, outdoor seating are what they are.</li>
+        </ul>
+        <div class="formula">Contribution = (price − 15) × cups − ad budget</div>
+        <p class="muted" style="font-size:.9rem">Each cup costs 15 NOK. Ad budgets in the data are in 1 000 NOK (12.5 = 12 500 NOK). Data: <code>Kaffebua_lecture_data.xlsx</code> on Canvas.</p>
+      </div>
+      <div class="widget" style="margin-top:0">
+        <div class="widget-head"><span class="tag">Explore</span><h3>Look at the 120 cafés</h3></div>
+        <div class="widget-body">
+          <div class="toggle-row" style="align-items:center">
+            <label style="font-size:.9rem">x-axis
+              <select id="scX">
+                <option value="price">price (NOK)</option>
+                <option value="ad_total">ad_total (1 000 NOK)</option>
+                <option value="seats">seats</option>
+                <option value="ad_social">ad_social vs ad_posters</option>
+                <option value="manager_shoe_size">manager_shoe_size</option>
+              </select>
+            </label>
+          </div>
+          <div id="scatter"></div>
+          <div class="legend"><span><i style="background:var(--accent)"></i>campus café</span><span><i style="background:var(--teal)"></i>off campus</span></div>
+          <p id="scNote" class="muted" style="font-size:.88rem;margin:.4rem 0 0"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEP 1 PREPARE ============ -->
+<section class="block" id="prepare">
+  <div class="wrap">
+    <div class="step-head"><span class="big">1</span><div><span class="eyebrow">Step 1 – Prepare</span><h2>Which variables belong in the model?</h2></div></div>
+    <div class="grid grid-3" style="margin:1rem 0 .4rem">
+      <div class="card"><h3>Logic, not p-values</h3><p>Every variable needs a plausible mechanism. Domain knowledge decides what goes in. About 1 in 20 unrelated variables looks “significant” by chance at p &lt; 5%.</p></div>
+      <div class="card"><h3>It must vary</h3><p>A variable that never changes (e.g., the same price everywhere) cannot be estimated. Regression needs variation.</p></div>
+      <div class="card"><h3>No duplicate information</h3><p>Exact linear relations (<code>ad_social + ad_posters = ad_total</code>) make estimation impossible; near-perfect correlation (&gt; 0.9) makes it unstable – multicollinearity.</p></div>
+    </div>
+
+    <div class="widget">
+      <div class="widget-head"><span class="tag turn">Your turn</span><h3>Which variables would you exclude?</h3></div>
+      <div class="widget-body">
+        <p>Dependent variable: <code>cups_sold</code>. Hint: no mechanism? no variation? the same information twice?</p>
+        <div class="sorter" data-choices="Keep|Exclude">
+          <div class="item" data-answer="Keep" data-why="Randomized – the key decision variable.">price (NOK)</div>
+          <div class="item" data-answer="Keep" data-why="Bigger cafés plausibly sell more.">seats</div>
+          <div class="item" data-answer="Keep" data-why="Students drink coffee – a plausible mechanism.">campus (0/1)</div>
+          <div class="item" data-answer="Keep" data-why="Plausible mechanism (more space, visibility).">outdoor_seating (0/1)</div>
+          <div class="item" data-answer="Exclude" data-why="Every café accepts cards – no variation.">card_payment (0/1)</div>
+          <div class="item" data-answer="Exclude" data-why="No plausible mechanism – even if p &lt; 0.05.">manager_born_bergen (0/1)</div>
+          <div class="item" data-answer="Exclude" data-why="No plausible mechanism.">manager_shoe_size</div>
+          <div class="item" data-answer="Keep" data-why="Randomized ad budget – keep the total.">ad_total (1 000 NOK)</div>
+          <div class="item" data-answer="Exclude" data-why="Part of ad_total, and its share barely varies (57–63%).">ad_social (1 000 NOK)</div>
+          <div class="item" data-answer="Exclude" data-why="ad_social + ad_posters = ad_total exactly.">ad_posters (1 000 NOK)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="widget" id="lab">
+      <div class="widget-head"><span class="tag">Regression lab</span><h3>Estimate the model yourself – live on the real data</h3></div>
+      <div class="widget-body">
+        <p>Tick the predictors and the model re-estimates instantly with OLS. Try adding the variables you excluded – and see what happens with the ad channels or with last year’s historical data.</p>
+        <div class="toggle-row" style="margin-bottom:.8rem;align-items:center">
+          <span style="font-size:.9rem;font-weight:500">Data:</span>
+          <div class="seg" id="labData"><button data-v="test_2026" class="on">test_2026 (randomized)</button><button data-v="history_2025">history_2025 (managers chose)</button></div>
+        </div>
+        <div class="checks" id="labVars"></div>
+        <div class="btn-row">
+          <button class="btn small" data-preset="slide">Lecture model</button>
+          <button class="btn ghost small" data-preset="channels">Separate ad channels</button>
+          <button class="btn ghost small" data-preset="all">Everything</button>
+        </div>
+        <div class="msg" id="labMsg"></div>
+        <div class="table-scroll"><table class="t" id="labTable"></table></div>
+        <div class="kpis" id="labKpis" style="margin-top:1rem"></div>
+        <p class="muted" style="font-size:.85rem">Significant at 5% shown in green with ★. Numbers match Enginius (n = 120).</p>
+      </div>
+    </div>
+    <details class="reveal">
+      <summary>Why can’t we separate social media ads and posters?</summary>
+      <p>The team spent 57–63% of the budget on social media in every café, so the two budgets move in lockstep. With channels in the model, neither is significant (ad_social p ≈ 0.62, ad_posters p ≈ 0.36), although the total clearly works (p &lt; 0.001). To compare channels, the split must vary – e.g., a test with different splits across cafés.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ STEP 2 EXPLAIN ============ -->
+<section class="block" id="explain">
+  <div class="wrap">
+    <div class="step-head"><span class="big">2</span><div><span class="eyebrow">Step 2 – Explain</span><h2>What drives sales, and by how much?</h2></div></div>
+    <div class="grid grid-2">
+      <div>
+        <div class="table-scroll">
+        <table class="t">
+          <thead><tr><th>Predictor</th><th class="num">b</th><th class="num">95% CI</th><th class="num">p</th></tr></thead>
+          <tbody>
+            <tr><td>(Intercept)</td><td class="num">2 506.58</td><td class="num">2 112 – 2 901</td><td class="num">&lt; 0.001</td></tr>
+            <tr><td>price (NOK)</td><td class="num neg">−39.35</td><td class="num">−45.4 – −33.3</td><td class="num">&lt; 0.001</td></tr>
+            <tr><td>seats</td><td class="num">28.17</td><td class="num">24.4 – 31.9</td><td class="num">&lt; 0.001</td></tr>
+            <tr><td>campus (0/1)</td><td class="num">246.88</td><td class="num">159 – 334</td><td class="num">&lt; 0.001</td></tr>
+            <tr><td>outdoor_seating (0/1)</td><td class="num">71.48</td><td class="num">−18 – 161</td><td class="num">0.118</td></tr>
+            <tr><td>ad_total (1 000 NOK)</td><td class="num">32.15</td><td class="num">22.2 – 42.1</td><td class="num">&lt; 0.001</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="muted" style="font-size:.88rem">n = 120, R² = 0.812. Read a coefficient by its <b>direction</b> (sign), <b>size</b> (change in cups per one-unit increase, holding the others constant) and <b>significance</b>.</p>
+      </div>
+      <div class="widget" style="margin-top:0">
+        <div class="widget-head"><span class="tag">See it</span><h3>“Not significant” ≠ “no effect”</h3></div>
+        <div class="widget-body">
+          <div id="ciChart"></div>
+          <p style="font-size:.9rem;margin:0">For outdoor seating, the data are compatible with no effect (or even −18 cups) <em>and</em> with +160 cups. We cannot claim it works – but we cannot claim it is useless either. The confidence interval shows this better than the p-value alone.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="widget">
+      <div class="widget-head"><span class="tag quiz">Quiz</span><h3>Which statements are correct? (select all that apply)</h3></div>
+      <div class="widget-body quiz" data-mode="multi">
+        <button class="opt" data-correct data-why="Correct – direction, size, and ceteris paribus.">Raising the price by 1 NOK reduces expected sales by about 39 cups, holding the other variables constant.</button>
+        <button class="opt" data-correct data-why="Correct – ad_total is measured in 1 000 NOK.">An extra 1 000 NOK of local ads increases expected sales by about 32 cups.</button>
+        <button class="opt" data-why="Not significant ≠ no effect. The CI runs from −18 to +161 cups.">Outdoor seating has no effect on sales.</button>
+        <button class="opt" data-correct data-why="Correct – the dummy compares campus cafés with otherwise comparable cafés.">Campus cafés sell about 247 cups more than comparable cafés off campus.</button>
+        <button class="opt" data-why="Different units (per NOK vs. per seat) – sizes cannot be compared directly.">Price matters more than seats, because 39 is larger than 28.</button>
+      </div>
+    </div>
+
+    <h3 style="margin-top:2rem">Comparing drivers: realistic changes or elasticities</h3>
+    <p>Coefficients are in different units, so compare <b>realistic changes</b> (a 5 NOK price cut ≈ +197 cups; 5 000 NOK more ads ≈ +161 cups; 5 more seats ≈ +141 cups) – or use a unit-free measure, the <b>elasticity</b>: the % change in sales for a 1% change in the driver.</p>
+    <div class="formula">ε = b · <span style="font-size:.9em">x̄</span> / <span style="font-size:.9em">ȳ</span> &nbsp;&nbsp;<span class="muted" style="font-size:.85rem;font-family:var(--sans)">(in a linear model the elasticity changes along the line – evaluate it at the means or at current levels)</span></div>
+
+    <div class="widget">
+      <div class="widget-head"><span class="tag">Calculator</span><h3>Elasticity along the demand line</h3></div>
+      <div class="widget-body widget-cols">
+        <div>
+          <div class="seg" id="elVar" style="margin-bottom:1rem"><button data-v="price" class="on">Price</button><button data-v="ad">Advertising</button></div>
+          <div class="control">
+            <label for="elX"><span id="elXLabel">Price (NOK)</span><output for="elX"></output></label>
+            <input type="range" id="elX" min="45" max="65" step="0.01" value="55.29">
+            <div class="hint">Other drivers held at their sample means. ȳ = 2 220.4 cups at the means.</div>
+          </div>
+          <button class="btn ghost small" id="elMean">Reset to sample mean</button>
+          <div class="kpis" style="margin-top:1rem">
+            <div class="kpi hl"><div class="l">Elasticity ε</div><div class="v" id="elOut">–</div></div>
+            <div class="kpi"><div class="l">Predicted cups</div><div class="v" id="elY">–</div></div>
+          </div>
+          <p id="elText" style="font-size:.9rem"></p>
+        </div>
+        <div>
+          <div id="elChart"></div>
+          <p class="muted" style="font-size:.85rem">Benchmarks from meta-analyses: average price elasticity −2.62 (Bijmolt et al. 2005), average short-term advertising elasticity 0.12 (Sethuraman et al. 2011).</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:2rem">When can we read a coefficient as a causal effect?</h3>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Which number would you trust?</h3>
+        <p>Last year (<code>history_2025</code>) regional managers chose each café’s ad budget: <b>+65 cups</b> per 1 000 NOK. This year’s test randomized the budgets: <b>+32 cups</b>. Try both in the <a href="#lab">regression lab</a>.</p>
+        <details class="reveal"><summary>Why do they differ so much?</summary>
+          <p>In 2025 managers gave bigger budgets to cafés they expected to be busy. Busy cafés have high budgets <em>and</em> high sales, so the model credits the ads with part of the location effect. In the test, budgets were drawn at random – unrelated to location – so the coefficient measures what the ads do. This is the central problem of MMMs built on historical data; firms should calibrate them with experiments.</p>
+        </details>
+      </div>
+      <div class="card">
+        <h3>Ask: who decided the values?</h3>
+        <p><b>Randomized</b> (price, ad_total): cafés with high and low values are alike in everything else → the coefficient is the effect of changing the variable (within the tested range).</p>
+        <p><b>Not randomized</b> (seats, campus, outdoor_seating): bigger cafés also tend to be in busier spots → the seats coefficient mixes size and location; adding 10 seats will probably add fewer than 282 cups.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:2rem">Model fit: R² vs. prediction error</h3>
+    <div class="grid grid-2">
+      <div class="card tinted"><b>R² = 0.81</b> – a relative measure: the model explains 81% of the variation in cups across cafés. A good <em>explanatory</em> model needs precise (ideally randomized) coefficients, not necessarily a high R².</div>
+      <div class="card tinted"><b>Residual SD ≈ 235 cups</b> – an absolute measure: a single café’s prediction is typically a few hundred cups off (about 95% within ±2 SD). Whether that is good enough depends on the cost of a wrong prediction.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEP 3 PREDICT ============ -->
+<section class="block" id="predict">
+  <div class="wrap">
+    <div class="step-head"><span class="big">3</span><div><span class="eyebrow">Step 3 – Predict</span><h2>What happens if …?</h2></div></div>
+    <div class="formula">Cups = 2506.58 − 39.35·Price + 28.17·Seats + 246.88·Campus + 71.48·Outdoor + 32.15·Ad_total</div>
+
+    <div class="widget">
+      <div class="widget-head"><span class="tag">Simulator</span><h3>Predict the sales of any café</h3></div>
+      <div class="widget-body widget-cols">
+        <div>
+          <div class="btn-row" style="margin-top:0">
+            <button class="btn small" data-pp="ex">Lecture example</button>
+            <button class="btn ghost small" data-pp="turn">Your-turn café</button>
+            <button class="btn ghost small" data-pp="iced">Summer iced latte</button>
+          </div>
+          <div class="control"><label for="pPrice">Price (NOK)<output for="pPrice"></output></label><input type="range" id="pPrice" min="30" max="80" step="1" value="59"><div class="hint">Tested range: 45 – 65 NOK</div></div>
+          <div class="control"><label for="pSeats">Seats<output for="pSeats"></output></label><input type="range" id="pSeats" min="10" max="100" step="1" value="40"><div class="hint">Observed range: 20 – 80</div></div>
+          <div class="control"><label for="pAd">Local ads (1 000 NOK)<output for="pAd"></output></label><input type="range" id="pAd" min="0" max="30" step="0.5" value="15"><div class="hint">Tested range: 5 – 20 (enter 15, not 15 000!)</div></div>
+          <div class="toggle-row">
+            <div class="seg" id="pCampus"><button data-v="0">Off campus</button><button data-v="1" class="on">Campus</button></div>
+            <div class="seg" id="pOutdoor"><button data-v="0" class="on">No outdoor</button><button data-v="1">Outdoor</button></div>
+          </div>
+        </div>
+        <div>
+          <table class="t" id="predTable"></table>
+          <div class="msg" id="predMsg"></div>
+          <p class="muted" style="font-size:.88rem">Keep all decimals until the final answer. Every variable in the model gets a value – including the non-significant outdoor_seating. About 95% of cafés fall within ±2 × 235 cups of their prediction.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <p><b>Limits of prediction.</b> Stay within the <b>range</b> (prices 45–65, ads 5–20k, seats 20–80) and the <b>context</b> (six winter weeks, one product, existing cafés) of the data. The model assumes the line also holds between the tested price steps and that responses stay linear – often not true far outside the tested range.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEP 4 DECIDE ============ -->
+<section class="block" id="decide">
+  <div class="wrap">
+    <div class="step-head"><span class="big">4</span><div><span class="eyebrow">Step 4 – Decide</span><h2>From predicted sales to profit</h2></div></div>
+    <p class="lead">Decide on contribution, not on sales volume. Price works twice (margin up, cups down), and the ad budget works twice (more cups, but also a cost).</p>
+    <div class="formula">Contribution = (price − 15) × predicted cups − ad budget (NOK)</div>
+
+    <div class="widget">
+      <div class="widget-head"><span class="tag">Simulator</span><h3>Cut the price or spend more on ads?</h3></div>
+      <div class="widget-body widget-cols">
+        <div>
+          <p style="font-size:.9rem;margin-top:0">Typical café: 50 seats, off campus, no outdoor seating. First make a guess, then compare the options.</p>
+          <div class="btn-row" style="margin-top:0">
+            <button class="btn small" data-opt="A">A: keep plan</button>
+            <button class="btn ghost small" data-opt="B">B: cut price</button>
+            <button class="btn ghost small" data-opt="C">C: more ads</button>
+            <button class="btn ghost small" data-opt="opt">Optimal price</button>
+          </div>
+          <div class="control"><label for="dPrice">Price (NOK)<output for="dPrice"></output></label><input type="range" id="dPrice" min="40" max="75" step="0.1" value="55"></div>
+          <div class="control"><label for="dAd">Local ads (NOK)<output for="dAd"></output></label><input type="range" id="dAd" min="0" max="30000" step="500" value="12500"></div>
+          <div class="kpis">
+            <div class="kpi"><div class="l">Cups</div><div class="v" id="dCups">–</div></div>
+            <div class="kpi"><div class="l">Revenue</div><div class="v" id="dRev">–</div></div>
+            <div class="kpi hl"><div class="l">Contribution</div><div class="v" id="dCon">–</div></div>
+          </div>
+          <div class="msg" id="dMsg"></div>
+        </div>
+        <div>
+          <div id="dChart"></div>
+          <div class="legend"><span><i style="background:var(--accent)"></i>contribution at this ad budget</span><span><i style="background:var(--line)"></i>tested price range</span></div>
+          <table class="t" id="optTable" style="margin-top:.8rem"></table>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-3" style="margin-top:1.4rem">
+      <div class="card">
+        <h3>Is one more unit worth it?</h3>
+        <p>+1 000 NOK of ads → +32.15 cups × margin. At 55 NOK: 32.15 × 40 = <b>1 286 NOK</b> extra contribution for 1 000 NOK cost → the ads pay off.</p>
+        <p class="muted" style="font-size:.88rem">Break-even margin 1 000 / 32.15 = 31.1 NOK, i.e. a price above ≈ 46 NOK. Live value at the simulator price: <b id="margAd">–</b></p>
+      </div>
+      <div class="card">
+        <h3>The optimal price</h3>
+        <div class="formula" style="font-size:1rem">p* = ½ · (c − a / b)</div>
+        <p style="font-size:.92rem">c = unit cost (15), b = price coefficient (−39.35), a = predicted cups without the price term. Higher baseline demand → higher optimal price. Live: <b id="optLive">–</b></p>
+      </div>
+      <div class="card">
+        <h3>Wright’s theorem: the ad budget</h3>
+        <div class="formula" style="font-size:1rem">A* = ε · G</div>
+        <p style="font-size:.92rem">Advertising elasticity × gross profit (margin × cups). At 55 NOK: 0.182 × 86 089 ≈ <b>15 640 NOK</b> – spend more than today’s 12 500. Live: <b id="wrightLive">–</b></p>
+      </div>
+    </div>
+    <p class="muted" style="font-size:.88rem;margin-top:1rem">Caveats: the linear model assumes every extra 1 000 NOK works equally well (in reality returns diminish), the price optimum is only trustworthy inside the tested range, and Wright assumes a constant elasticity – treat it as an approximation.</p>
+  </div>
+</section>
+
+<!-- ============ OUTLOOK + TAKEAWAYS ============ -->
+<section class="block" id="outlook">
+  <div class="wrap">
+    <div class="grid grid-2">
+      <div>
+        <span class="eyebrow">Outlook</span>
+        <h2>What professional MMMs add</h2>
+        <p><b>Non-linear response curves</b> with saturation, thresholds and wear-out; <b>carryover</b> (adstock) and long-term effects; <b>interactions</b> (e.g., a price cut works better if advertised); <b>budget allocation</b> until marginal returns are equal across channels; and <b>calibration with experiments</b> like Kaffebua’s test. Tools: Meta’s Robyn, Google’s Meridian, PyMC-Marketing.</p>
+        <p class="muted">Not part of the work requirement or the exam – but the logic stays the same: estimate the response, then explain, predict and decide.</p>
+      </div>
+      <div>
+        <span class="eyebrow">Key takeaways</span>
+        <h2>Remember</h2>
+        <ol class="takeaways">
+          <li>Market response models link marketing inputs to outcomes – the basis for price, budget and allocation decisions.</li>
+          <li>Prepare: choose variables by logic; they need variation and must not duplicate information.</li>
+          <li>Explain: read direction, size and significance; compare realistic changes or elasticities; “not significant” means “no evidence”.</li>
+          <li>Causality comes from the design: randomized tests beat historical data.</li>
+          <li>Predict only within the range and context of the data.</li>
+          <li>Decide on contribution, not on sales: marginal value, optimal price, Wright’s theorem.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="callout accent" style="margin-top:2rem">
+      <p><b>Next:</b> Session 3 (27.01.) – workshop on the Løypa Sport case (WR 1) in Enginius. Warm-up: load <code>Kaffebua_lecture_data.xlsx</code> into Enginius and reproduce the numbers on this page. Then continue with <a href="predictive-modelling.html">Topic 2 · Predictive modelling →</a></p>
+    </div>
+  </div>
+</section>
+
+<script src="../assets/common.js"></script>
+<script src="../data/kaffebua_cafes.js"></script>
+<script src="../assets/market-response.js"></script>
+</body>
+</html>
