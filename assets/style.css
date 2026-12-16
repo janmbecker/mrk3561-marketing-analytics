@@ -1,25 +1,29 @@
 /* MRK 3561 Marketing Analytics – course website */
 :root {
-  --paper: #faf6ef;
-  --paper-2: #f2ebdf;
+  /* BI slide palette */
+  --paper: #ffffff;
+  --paper-2: #f2f6fa;     /* slide panel */
   --card: #ffffff;
-  --ink: #2a211b;
-  --ink-2: #5b4f46;
-  --ink-3: #6b5f55;
-  --line: #e4dacb;
-  --espresso: #3b2a20;
-  --accent: #a8501d;      /* roasted orange */
-  --accent-soft: #f6e3d6;
-  --teal: #1f6f6b;
-  --teal-soft: #dcefed;
-  --good: #2f7d4f;
-  --good-soft: #e1f1e6;
-  --bad: #b23a3a;
-  --bad-soft: #f8e1e1;
-  --warn: #a8740b;
-  --warn-soft: #fbefd2;
+  --ink: #001b32;         /* dark navy */
+  --ink-2: #2c4257;
+  --ink-3: #5a6977;
+  --line: #d5e1ec;
+  --espresso: #00457f;    /* BI navy (primary) */
+  --accent: #006ab3;      /* BI blue */
+  --accent-soft: #cfe8f8; /* light blue */
+  --teal: #3f5a9d;        /* indigo */
+  --teal-soft: #e3e8f4;
+  --hl: #fbae40;          /* orange highlight */
+  --hl-soft: #fef1dc;
+  --stone: #9b9083;       /* warm grey */
+  --good: #2e7d32;
+  --good-soft: #e3f1e4;
+  --bad: #b03a2e;
+  --bad-soft: #f6e3e0;
+  --warn: #9a6400;
+  --warn-soft: #fef1dc;
   --radius: 14px;
-  --shadow: 0 1px 2px rgba(59, 42, 32, .06), 0 6px 20px rgba(59, 42, 32, .06);
+  --shadow: 0 1px 2px rgba(0, 27, 50, .06), 0 6px 20px rgba(0, 27, 50, .06);
   --serif: "Source Serif 4", "Georgia", serif;
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
@@ -48,7 +52,7 @@ small, .muted { color: var(--ink-3); }
 /* ---------- header / nav ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(250, 246, 239, .92);
+  background: rgba(255, 255, 255, .94);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
@@ -163,7 +167,7 @@ table.t tr.dim td { color: var(--ink-3); }
 }
 .widget-head {
   display: flex; align-items: center; gap: .7rem; padding: .85rem 1.2rem; border-bottom: 1px solid var(--line);
-  background: linear-gradient(0deg, var(--paper-2), #fbf8f3);
+  background: var(--paper-2);
 }
 .widget-head .tag {
   font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; padding: .2rem .55rem;
@@ -335,3 +339,23 @@ details.reveal[open] summary { margin-bottom: .6rem; }
 
 section[id], .widget[id] { scroll-margin-top: 90px; }
 @media (max-width: 1100px) { .brand small { display: none; } .site-nav a { padding: .3rem .55rem; font-size: .86rem; } }
+
+/* ---------- slide-style hero (navy title slide) ---------- */
+.hero { background: var(--espresso); color: #fff; border-bottom: 0; }
+.hero h1 { color: #fff; }
+.hero h1 em { color: var(--hl); }
+.hero .lead { color: var(--accent-soft); }
+.hero .meta, .hero .meta b { color: #fff; }
+.hero .crumbs, .hero .crumbs a { color: var(--accent-soft); }
+.hero .step { border-color: transparent; }
+.hero a.step:hover { border-color: var(--hl); }
+.hero .step .n { background: var(--espresso); }
+.hero .callout { color: var(--ink); }
+.hero a:not(.step) { color: #fff; }
+.widget-head { background: var(--paper-2); }
+.widget-head .tag.quiz { background: var(--hl); color: var(--ink); }
+.callout.warn { border-color: var(--hl); }
+.eyebrow { color: var(--accent); }
+.topic-card .num, .step-head .big, .takeaways li::before { color: var(--espresso); }
+section.block:nth-of-type(even) { background: var(--paper-2); }
+section.block:nth-of-type(even) .card.tinted, section.block:nth-of-type(even) .kpi { background: #fff; }

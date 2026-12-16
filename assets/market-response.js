@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const c = chart($("#scatter"), { width: 560, height: 320, x: xr, y: yr, xLabel: labels[xv], yLabel: yv === "cups_sold" ? "cups_sold" : "ad_posters (1 000 NOK)", xFmt: (v) => fmt(v, xv.startsWith("ad") ? 0 : 0) });
     test.forEach((r) => {
       const jitter = xv === "price" ? (Math.random() - 0.5) * 1.6 : 0;
-      el("circle", { cx: c.x(r[xv] + jitter), cy: c.y(r[yv]), r: 4.2, fill: r.campus ? "var(--accent)" : "var(--teal)", "fill-opacity": 0.7 }, c.g);
+      el("circle", { cx: c.x(r[xv] + jitter), cy: c.y(r[yv]), r: 4.2, fill: r.campus ? "var(--hl)" : "var(--espresso)", "fill-opacity": 0.7 }, c.g);
     });
     $("#scNote").textContent = scNotes[xv];
   }
