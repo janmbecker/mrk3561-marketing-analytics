@@ -121,14 +121,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------- confidence intervals ---------- */
   (function drawCI() {
-    const c = chart($("#ciChart"), { width: 520, height: 170, x: [-100, 400], y: [0, 3], xLabel: "extra cups (six weeks)", yTicks: [], margin: { l: 120, b: 40 } });
+    const box = $("#ciChart");
+    const narrow = box.clientWidth < 420;
+    const c = chart(box, { width: 520, height: narrow ? 230 : 170, x: [-100, 400], y: [0, 3], xLabel: "extra cups (six weeks)", yTicks: [], margin: narrow ? { l: 20, r: 20 } : { l: 120, b: 40 } });
     el("line", { x1: c.x(0), x2: c.x(0), y1: c.y(0), y2: c.y(3), stroke: "var(--ink-3)", "stroke-dasharray": "4 3" }, c.g);
     [["campus", 246.88, 159.31, 334.45, 2, "p < 0.001"], ["outdoor_seating", 71.48, -18.36, 161.31, 1, "p = 0.12"]].forEach(([n, b, lo, hi, yy, p]) => {
       const col = lo > 0 ? "var(--good)" : "var(--warn)";
-      el("line", { x1: c.x(lo), x2: c.x(hi), y1: c.y(yy), y2: c.y(yy), stroke: col, "stroke-width": 6, "stroke-linecap": "round", "stroke-opacity": 0.5 }, c.g);
-      el("circle", { cx: c.x(b), cy: c.y(yy), r: 7, fill: col }, c.g);
-      text(c.g, c.m.l - 10, c.y(yy) + 4, n, { "text-anchor": "end", class: "label" });
-      text(c.g, c.x(hi) + 8, c.y(yy) + 4, p);
+      el("line", { x1: c.x(lo), x2: c.x(hi), y1: c.y(yy), y2: c.y(yy), stroke: col, "stroke-width": 6 * c.sc, "stroke-linecap": "round", "stroke-opacity": 0.5 }, c.g);
+      el("circle", { cx: c.x(b), cy: c.y(yy), r: 7 * c.sc, fill: col }, c.g);
+      if (narrow) text(c.g, c.x(-100), c.y(yy) - 16 * c.sc, `${n} · ${p}`, { "text-anchor": "start", class: "label" });
+      else { text(c.g, c.m.l - 10, c.y(yy) + 4, n, { "text-anchor": "end", class: "label" }); text(c.g, c.x(hi) + 8, c.y(yy) + 4, p); }
     });
   })();
 
@@ -191,6 +193,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (p < 45 || p > 65) w.push(`price ${p} NOK is outside the tested range 45–65 NOK`);
     if (s < 20 || s > 80) w.push(`${s} seats is outside the observed range 20–80`);
     if (a < 5 || a > 20) w.push(`an ad budget of ${fmt(a * 1000, 0)} NOK is outside the tested range 5 000–20 000 NOK`);
+    $("#predLive").textContent = `Predicted cups: ${fmt(tot, 1)}.`;
     const m = $("#predMsg");
     m.className = w.length ? "msg warn" : "msg good";
     m.innerHTML = w.length ? `<b>Extrapolation!</b> ${w.join("; ")}. The straight line is only supported where we have data – do not trust this prediction.` : "All inputs are within the tested ranges.";

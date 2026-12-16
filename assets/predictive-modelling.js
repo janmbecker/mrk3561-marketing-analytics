@@ -134,8 +134,9 @@ document.addEventListener("DOMContentLoaded", () => {
     dnd: "<b>Do-not-disturbs</b> would come back, but the contact backfires (annoyed, switch off notifications) → avoid.",
   };
   $$("#matrix .cell").forEach((c) => c.addEventListener("click", () => {
-    $$("#matrix .cell").forEach((x) => x.classList.remove("on"));
+    $$("#matrix .cell").forEach((x) => { x.classList.remove("on"); x.setAttribute("aria-pressed", "false"); });
     c.classList.add("on");
+    c.setAttribute("aria-pressed", "true");
     $("#matrixText").innerHTML = MX[c.dataset.k];
   }));
   $("#matrixText").innerHTML = "Our model predicts P(come back | offer). It cannot tell sure things from persuadables.";

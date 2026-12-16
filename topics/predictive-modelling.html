@@ -135,7 +135,7 @@
           </div>
         </div>
         <div>
-          <div class="kpis">
+          <div class="kpis" aria-live="polite">
             <div class="kpi"><div class="l">Utility U</div><div class="v" id="mU">–</div></div>
             <div class="kpi hl"><div class="l">Probability p</div><div class="v" id="mP">–</div></div>
             <div class="kpi"><div class="l">If 30 days later</div><div class="v" id="mP30">–</div><div class="s" id="mD30"></div></div>
@@ -177,7 +177,7 @@
             <div class="hint">Enginius uses 50%. All 999 calibration members, scored with the model above.</div>
           </div>
           <table class="t" id="cm" style="text-align:center"></table>
-          <div class="kpis" style="margin-top:1rem">
+          <div class="kpis" style="margin-top:1rem" aria-live="polite">
             <div class="kpi hl"><div class="l">Hit rate</div><div class="v" id="hit">–</div></div>
             <div class="kpi"><div class="l">Precision</div><div class="v" id="prec">–</div><div class="s">of predicted 1s, share that came back</div></div>
             <div class="kpi"><div class="l">Recall</div><div class="v" id="rec">–</div><div class="s">of actual 1s, share the model found</div></div>
@@ -186,8 +186,8 @@
         <div>
           <div id="hist"></div>
           <div class="legend"><span><i style="background:var(--good)"></i>came back</span><span><i style="background:var(--ink-3)"></i>did not come back</span><span><i style="background:var(--accent)"></i>cut-off</span></div>
-          <div class="callout warn" style="font-size:.92rem">
-            <p><b>Only 30% came back.</b> A “model” that predicts <em>nobody</em> comes back already has a hit rate of <b>70.4%</b>. The overall hit rate is a poor quality indicator when responses are rare – look at the confusion matrix.</p>
+          <div class="msg warn" style="margin-top:1rem">
+            <p style="margin:0"><b>Only 30% came back.</b> A “model” that predicts <em>nobody</em> comes back already has a hit rate of <b>70.4%</b>. The overall hit rate is a poor quality indicator when responses are rare – look at the confusion matrix.</p>
           </div>
         </div>
       </div>
@@ -215,7 +215,7 @@
           <button data-v="change">Goal 2: change behaviour</button>
         </div>
         <div class="rank" id="rank"></div>
-        <p id="goalText" style="margin-top:1rem"></p>
+        <p id="goalText" style="margin-top:1rem" aria-live="polite"></p>
       </div>
     </div>
   </div>
@@ -240,7 +240,7 @@
           <div class="seg" id="eC"><button data-v="12" class="on">Letter · 12 NOK</button><button data-v="0.5">Push · 0.50 NOK</button></div>
         </div>
         <div>
-          <div class="kpis">
+          <div class="kpis" aria-live="polite">
             <div class="kpi"><div class="l">Value if back</div><div class="v" id="eVal">–</div><div class="s">margin × Ŝ − voucher</div></div>
             <div class="kpi"><div class="l">Expected value</div><div class="v" id="eEV">–</div><div class="s">× P</div></div>
             <div class="kpi" id="eNetBox"><div class="l">Net contribution</div><div class="v" id="eNet">–</div><div class="s" id="eDec"></div></div>
@@ -274,16 +274,16 @@
       <div class="card">
         <h3>Would they come back anyway?</h3>
         <p>Click a group to learn what to do with it.</p>
-        <div class="matrix" id="matrix">
+        <div class="matrix" id="matrix" role="group" aria-label="Customer groups by response with and without an offer">
           <div></div><div class="ax">Comes back WITH offer</div><div class="ax">Does NOT come back with offer</div>
           <div class="ax">Comes back WITHOUT offer</div>
-          <div class="cell sure" data-k="sure"><b>Sure things</b><span>come back anyway</span></div>
-          <div class="cell dnd" data-k="dnd"><b>Do-not-disturbs</b><span>contact backfires</span></div>
+          <button type="button" class="cell sure" data-k="sure" aria-pressed="false"><b>Sure things</b><span>come back anyway</span></button>
+          <button type="button" class="cell dnd" data-k="dnd" aria-pressed="false"><b>Do-not-disturbs</b><span>contact backfires</span></button>
           <div class="ax">Does NOT come back without offer</div>
-          <div class="cell persuade" data-k="persuade"><b>Persuadables</b><span>come back because of the offer</span></div>
-          <div class="cell lost" data-k="lost"><b>Lost causes</b><span>never come back</span></div>
+          <button type="button" class="cell persuade" data-k="persuade" aria-pressed="false"><b>Persuadables</b><span>come back because of the offer</span></button>
+          <button type="button" class="cell lost" data-k="lost" aria-pressed="false"><b>Lost causes</b><span>never come back</span></button>
         </div>
-        <p id="matrixText" style="margin-top:.8rem;font-size:.92rem"></p>
+        <p id="matrixText" style="margin-top:.8rem;font-size:.92rem" aria-live="polite"></p>
       </div>
     </div>
 
@@ -301,7 +301,7 @@
         </div>
         <div>
           <table class="t" id="incTable"></table>
-          <div class="msg" id="incMsg"></div>
+          <div class="msg" id="incMsg" role="status"></div>
           <p class="muted" style="font-size:.86rem">Incremental = P<sub>offer</sub> × (0.6 Ŝ − 25) − 12 − P<sub>no offer</sub> × 0.6 Ŝ. Our win-back model only predicts P(come back | offer) – to know P without the offer we need a <b>random control group</b> that gets no offer.</p>
         </div>
       </div>

@@ -143,9 +143,9 @@
           <button class="btn ghost small" data-preset="channels">Separate ad channels</button>
           <button class="btn ghost small" data-preset="all">Everything</button>
         </div>
-        <div class="msg" id="labMsg"></div>
+        <div class="msg" id="labMsg" role="status"></div>
         <div class="table-scroll"><table class="t" id="labTable"></table></div>
-        <div class="kpis" id="labKpis" style="margin-top:1rem"></div>
+        <div class="kpis" id="labKpis" style="margin-top:1rem" aria-live="polite"></div>
         <p class="muted" style="font-size:.85rem">Significant at 5% shown in green with ★. Numbers match Enginius (n = 120).</p>
       </div>
     </div>
@@ -212,7 +212,7 @@
             <div class="hint">Other drivers held at their sample means. ȳ = 2 220.4 cups at the means.</div>
           </div>
           <button class="btn ghost small" id="elMean">Reset to sample mean</button>
-          <div class="kpis" style="margin-top:1rem">
+          <div class="kpis" style="margin-top:1rem" aria-live="polite">
             <div class="kpi hl"><div class="l">Elasticity ε</div><div class="v" id="elOut">–</div></div>
             <div class="kpi"><div class="l">Predicted cups</div><div class="v" id="elY">–</div></div>
           </div>
@@ -274,7 +274,8 @@
         </div>
         <div>
           <table class="t" id="predTable"></table>
-          <div class="msg" id="predMsg"></div>
+          <div class="msg" id="predMsg" role="status"></div>
+          <p class="sr-only" id="predLive" aria-live="polite"></p>
           <p class="muted" style="font-size:.88rem">Keep all decimals until the final answer. Every variable in the model gets a value – including the non-significant outdoor_seating. About 95% of cafés fall within ±2 × 235 cups of their prediction.</p>
         </div>
       </div>
@@ -306,12 +307,12 @@
           </div>
           <div class="control"><label for="dPrice">Price (NOK)<output for="dPrice"></output></label><input type="range" id="dPrice" min="40" max="75" step="0.1" value="55"></div>
           <div class="control"><label for="dAd">Local ads (NOK)<output for="dAd"></output></label><input type="range" id="dAd" min="0" max="30000" step="500" value="12500"></div>
-          <div class="kpis">
+          <div class="kpis" aria-live="polite">
             <div class="kpi"><div class="l">Cups</div><div class="v" id="dCups">–</div></div>
             <div class="kpi"><div class="l">Revenue</div><div class="v" id="dRev">–</div></div>
             <div class="kpi hl"><div class="l">Contribution</div><div class="v" id="dCon">–</div></div>
           </div>
-          <div class="msg" id="dMsg"></div>
+          <div class="msg" id="dMsg" role="status"></div>
         </div>
         <div>
           <div id="dChart"></div>

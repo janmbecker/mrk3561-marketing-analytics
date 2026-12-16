@@ -32,7 +32,20 @@
         <a href="${root}index.html" class="${page === "home" ? "active" : ""}">Home</a>
         ${TOPICS.map((t) => `<a href="${root}topics/${t.slug}.html" class="${page === t.slug ? "active" : ""}">${t.n} · ${t.short}</a>`).join("")}
       </nav></div>`;
+    const main = document.createElement("main");
+    main.id = "main";
+    main.tabIndex = -1;
+    Array.from(document.body.children).filter((n) => n.tagName !== "SCRIPT").forEach((n) => main.append(n));
+    document.body.prepend(main);
     document.body.prepend(header);
+    const act = header.querySelector(".site-nav a.active");
+    const nav = header.querySelector(".site-nav");
+    if (act && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = act.offsetLeft - 16;
+    const skip = document.createElement("a");
+    skip.className = "skip-link";
+    skip.href = "#main";
+    skip.textContent = "Skip to content";
+    document.body.prepend(skip);
     const footer = document.createElement("footer");
     footer.className = "site-footer";
     footer.innerHTML = `<div class="wrap inner">
@@ -54,12 +67,15 @@
       });
       let fb = $(".feedback", q);
       if (!fb) { fb = document.createElement("div"); fb.className = "feedback"; q.append(fb); }
+      fb.setAttribute("role", "status");
+      opts.forEach((o) => { o.type = "button"; o.setAttribute("aria-pressed", "false"); });
       const reveal = () => {
         let allRight = true;
         opts.forEach((o) => {
           const c = o.hasAttribute("data-correct");
           const s = o.classList.contains("sel");
           o.classList.add("revealed");
+          o.setAttribute("aria-pressed", String(s));
           o.classList.remove("right", "wrong");
           if (c) o.classList.add("right");
           else if (s) o.classList.add("wrong");
@@ -78,6 +94,7 @@
         opts.forEach((o) => o.addEventListener("click", () => {
           if (q.classList.contains("checked")) return;
           o.classList.toggle("sel");
+          o.setAttribute("aria-pressed", String(o.classList.contains("sel")));
         }));
         const row = document.createElement("div");
         row.className = "btn-row";
@@ -87,7 +104,7 @@
         chk.addEventListener("click", () => { q.classList.add("checked"); reveal(); });
         rst.addEventListener("click", () => {
           q.classList.remove("checked");
-          opts.forEach((o) => o.classList.remove("sel", "right", "wrong", "revealed"));
+          opts.forEach((o) => { o.classList.remove("sel", "right", "wrong", "revealed"); o.setAttribute("aria-pressed", "false"); });
           fb.textContent = "";
         });
       }
@@ -101,14 +118,17 @@
       const items = $$(".item", s);
       const score = document.createElement("div");
       score.className = "score";
+      score.setAttribute("role", "status");
       items.forEach((it) => {
         const txt = it.innerHTML;
-        it.innerHTML = `<div class="text">${txt}</div><div class="choices">${choices.map((c) => `<button type="button">${c}</button>`).join("")}</div>${it.dataset.why ? `<div class="why">${it.dataset.why}</div>` : ""}`;
+        it.innerHTML = `<div class="text">${txt}</div><div class="choices">${choices.map((c) => `<button type="button">${c}</button>`).join("")}</div>${`<div class="why"><b class="verdict"></b> ${it.dataset.why || ""}</div>`}`;
         $$(".choices button", it).forEach((b) => b.addEventListener("click", () => {
           if (it.classList.contains("done")) return;
           const ok = b.textContent === it.dataset.answer;
           it.classList.add("done", ok ? "right" : "wrong");
           b.classList.add("picked", ok ? "ok" : "no");
+          b.setAttribute("aria-pressed", "true");
+          $(".verdict", it).textContent = ok ? "Correct." : `Not quite – the answer is “${it.dataset.answer}”.`;
           if (!ok) $$(".choices button", it).find((x) => x.textContent === it.dataset.answer).classList.add("answer");
           update();
         }));
@@ -117,7 +137,7 @@
       reset.className = "btn ghost small";
       reset.textContent = "Try again";
       reset.addEventListener("click", () => {
-        items.forEach((it) => { it.classList.remove("done", "right", "wrong"); $$(".choices button", it).forEach((b) => (b.className = "")); });
+        items.forEach((it) => { it.classList.remove("done", "right", "wrong"); $$(".choices button", it).forEach((b) => { b.className = ""; b.removeAttribute("aria-pressed"); }); $(".verdict", it).textContent = ""; });
         update();
       });
       const row = document.createElement("div");
@@ -234,9 +254,29 @@
   /** Creates a chart frame. Returns {svg, g, x, y, W, H} where x,y map data→pixels. */
   function chart(container, o) {
     container.innerHTML = "";
-    const W = o.width || 640, H = o.height || 360;
+    const W = o.width || 640;
+    let H = o.height || 360;
+    // viewBox units are scaled down on narrow screens: grow text and margins so labels stay ~12px
+    const cw = container.clientWidth || W;
+    const k = Math.max(1, W / cw);
+    const sc = k > 1.15 ? k : 1;
     const m = Object.assign({ t: 16, r: 18, b: 44, l: 58 }, o.margin || {});
-    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-label": o.aria || "chart" }, container);
+    const fs = sc > 1 ? 12.5 * sc : 11, fl = sc > 1 ? 13 * sc : 12;
+    const narrow = sc > 1.4;
+    if (sc > 1) { const g2 = Math.min(sc * 0.8, 2.1); m.l *= g2; m.b *= g2; m.t *= Math.min(sc, 1.6); m.r *= 1.2; }
+    if (narrow) {
+      H = Math.round(H * Math.min(sc * 0.75, 1.7));          // taller aspect on phones
+      if (o.yLabel) m.t += fl * 1.6;                          // room for a horizontal y title
+      m.b = Math.max(m.b, fs * (o.xLabel ? 2.9 : 1.8));
+      const ml = o.margin && o.margin.l;
+      if (!ml || (ml >= 40 && ml < 100)) m.l = fs * 2.6 + 10 * sc;   // fit tick labels only
+      else if (ml < 40) m.l = ml * sc;                                 // chart without tick labels
+    }
+    const aria = o.aria || (o.yLabel && o.xLabel ? `Chart of ${o.yLabel} by ${o.xLabel}. The values are shown in the panel next to it.` : "Illustrative chart");
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-label": aria }, container);
+    svg.style.setProperty("--fs", fs + "px");
+    svg.style.setProperty("--fl", fl + "px");
+    if (sc > 1.4) { o = Object.assign({ nx: 4, ny: 4 }, o, { nx: Math.min(o.nx || 4, 4), ny: Math.min(o.ny || 4, 4) }); }
     const x = (v) => m.l + ((v - o.x[0]) / (o.x[1] - o.x[0])) * (W - m.l - m.r);
     const y = (v) => H - m.b - ((v - o.y[0]) / (o.y[1] - o.y[0])) * (H - m.t - m.b);
     const grid = el("g", { class: "grid" }, svg);
@@ -245,18 +285,19 @@
     const yt = o.yTicks || niceTicks(o.y[0], o.y[1], o.ny || 5);
     yt.forEach((v) => {
       el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) }, grid);
-      const t = el("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end" }, axis);
+      const t = el("text", { x: m.l - 8 * sc, y: y(v) + 4 * sc, "text-anchor": "end" }, axis);
       t.textContent = (o.yFmt || ((v) => fmt(v, 0)))(v);
     });
     xt.forEach((v) => {
-      const t = el("text", { x: x(v), y: H - m.b + 18, "text-anchor": "middle" }, axis);
+      const t = el("text", { x: x(v), y: H - m.b + 16 * sc + 2, "text-anchor": "middle" }, axis);
       t.textContent = (o.xFmt || ((v) => fmt(v, 0)))(v);
     });
     el("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b }, axis);
-    if (o.xLabel) { const t = el("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle", class: "label" }, svg); t.textContent = o.xLabel; }
-    if (o.yLabel) { const t = el("text", { x: 14, y: (m.t + H - m.b) / 2, "text-anchor": "middle", class: "label", transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})` }, svg); t.textContent = o.yLabel; }
+    if (o.xLabel) { const t = el("text", { x: (m.l + W - m.r) / 2, y: H - 4 * sc, "text-anchor": "middle", class: "label" }, svg); t.textContent = o.xLabel; }
+    if (o.yLabel && narrow) { const t = el("text", { x: 4, y: fl * 1.1, "text-anchor": "start", class: "label" }, svg); t.textContent = "↑ " + o.yLabel; }
+    else if (o.yLabel) { const lx = 14 * sc; const t = el("text", { x: lx, y: (m.t + H - m.b) / 2, "text-anchor": "middle", class: "label", transform: `rotate(-90 ${lx} ${(m.t + H - m.b) / 2})` }, svg); t.textContent = o.yLabel; }
     const g = el("g", {}, svg);
-    return { svg, g, x, y, W, H, m };
+    return { svg, g, x, y, W, H, m, sc };
   }
   function path(pts) { return pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(""); }
   function text(parent, x, y, str, attrs = {}) { const t = el("text", Object.assign({ x, y }, attrs), parent); t.textContent = str; return t; }
@@ -275,12 +316,15 @@
     const s = document.getElementById(id);
     const btns = $$("button", s);
     btns.forEach((b) => b.addEventListener("click", () => {
-      btns.forEach((x) => x.classList.remove("on"));
+      btns.forEach((x) => { x.classList.remove("on"); x.setAttribute("aria-pressed", "false"); });
       b.classList.add("on");
+      b.setAttribute("aria-pressed", "true");
       s.dataset.value = b.dataset.v;
       cb && cb(b.dataset.v);
     }));
     const on = btns.find((b) => b.classList.contains("on")) || btns[0];
+    btns.forEach((x) => { x.type = "button"; x.setAttribute("aria-pressed", x === on ? "true" : "false"); });
+    if (!s.hasAttribute("role")) s.setAttribute("role", "group");
     on.classList.add("on");
     s.dataset.value = on.dataset.v;
     return () => s.dataset.value;
@@ -292,5 +336,15 @@
     layout();
     initQuizzes();
     initSorters();
+    let lastW = window.innerWidth, t;
+    window.addEventListener("resize", () => {
+      clearTimeout(t);
+      t = setTimeout(() => {
+        if (Math.abs(window.innerWidth - lastW) < 40) return;
+        lastW = window.innerWidth;
+        $$("input[type=range]").forEach((i) => i.dispatchEvent(new Event("input")));
+        $$("select").forEach((i) => i.dispatchEvent(new Event("change")));
+      }, 200);
+    });
   });
 })();
