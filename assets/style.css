@@ -170,7 +170,7 @@ table.t tr.dim td { color: var(--ink-3); }
   background: var(--paper-2);
 }
 .widget-head .tag {
-  font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; padding: .2rem .55rem;
+  font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; padding: .2rem .55rem;
   border-radius: 6px; background: var(--espresso); color: var(--paper);
 }
 .widget-head .tag.quiz { background: var(--accent); }
@@ -468,7 +468,7 @@ h1, h2, h3 { text-wrap: balance; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .matrix { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); }
 button.cell { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
-@media (max-width: 520px) { .matrix .ax { font-size: .7rem; padding: .2rem; } .matrix .cell { padding: .7rem; } .matrix .cell b { font-size: 1rem; } }
+@media (max-width: 520px) { .matrix .ax { font-size: .78rem; padding: .2rem; line-height: 1.3; } .matrix .cell { padding: .7rem; } .matrix .cell b { font-size: 1rem; } }
 /* measure: IBM Plex "0" is wide, so 62ch ≈ 75 characters */
 .lead, .wrap > p, .card p, .msg, .msg p, .callout p, .widget-body > p, .widget-cols p { max-width: 62ch; }
 .callout { max-width: 70ch; }
