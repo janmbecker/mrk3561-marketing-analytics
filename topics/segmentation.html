@@ -10,15 +10,368 @@
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body data-root="../" data-page="segmentation">
+
 <section class="hero topic-hero">
   <div class="wrap">
-    <div class="crumbs"><a href="../index.html">Home</a> / Topic 3 · Sessions 6–7 · WR 3</div>
+    <div class="crumbs"><a href="../index.html">Home</a> / Topic 3 · Cluster and discriminant analysis · Sessions 6–7 · WR 3</div>
     <h1>Segmentation and targeting</h1>
-    <p class="lead">Which customer segments exist, and how can we reach them?</p>
-    <div class="callout accent" style="max-width:720px"><p><b>Coming soon.</b> The interactive page for this topic will be published before the theory session (17.02.2027). Until then, find the slides and readings in the session module on Canvas.</p></div>
-    <p><a href="../index.html">← Back to the course overview</a></p>
+    <p class="lead">Which customer segments exist, and how can we reach them? Survey 400 Kaffebua Klubben members about their needs, find the groups they fall into – and predict the segment of every other member from the app data alone.</p>
+    <div class="steps">
+      <a class="step" href="#collect"><span class="n">1</span><b>Collect</b><span>Which variables form the segments?</span></a>
+      <a class="step" href="#cluster"><span class="n">2</span><b>Cluster</b><span>Which segments exist?</span></a>
+      <a class="step" href="#classify"><span class="n">3</span><b>Classify</b><span>Who are they – and who belongs where?</span></a>
+      <a class="step" href="#select"><span class="n">4</span><b>Select</b><span>Which segments should we serve?</span></a>
+    </div>
   </div>
 </section>
+
+<!-- ============ WHY ============ -->
+<section class="block" id="why">
+  <div class="wrap">
+    <h2>All customers differ</h2>
+    <p class="lead">Even for coffee, customers want very different things. Segmentation divides a market of heterogeneous customers into <b>distinct, homogeneous groups</b>, based on characteristics that matter for the purchase decision – so that each group can get an offer that fits.</p>
+    <div class="table-scroll">
+    <table class="t" style="max-width:900px">
+      <thead><tr><th></th><th>Mass marketing</th><th>Segment (niche) marketing</th><th>1-to-1 marketing</th></tr></thead>
+      <tbody>
+        <tr><td><b>Marketing mix</b></td><td>One for the total market</td><td>One per segment</td><td>One per customer</td></tr>
+        <tr><td><b>Fit with needs</b></td><td>Low</td><td>Higher</td><td>Highest</td></tr>
+        <tr><td><b>Cost and complexity</b></td><td>Lowest</td><td>Higher</td><td>Highest</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="margin-top:1rem">The trade-off – better fit and more value against higher costs and smaller markets – comes back when we select segments in step 4. Segmentation is the S in <b>STP</b>: segmentation and targeting today, positioning in Topic 4.</p>
+
+    <div class="grid grid-2" style="margin-top:1.4rem">
+      <div class="card">
+        <h3>Same demographics – different needs</h3>
+        <p><b>Ida</b>, 22, student, home café on campus, studies at Kaffebua for <b>4 hours</b> most afternoons: refills, a sandwich, a socket and a quiet table.</p>
+        <p><b>Jonas</b>, 22, student, same café, orders a cortado in the app and is gone in <b>3 minutes</b>.</p>
+        <details class="reveal"><summary>Would the same offer work for both?</summary><p>No. Ida would value a study pass (refills, reserved seats); Jonas would value fast pick-up and pre-ordering in the app. Their age, status and café are identical – so segments are formed on <b>needs</b>, not on demographics.</p></details>
+      </div>
+      <div class="card">
+        <h3>The Kaffebua Klubben survey</h3>
+        <p>Kaffebua sends the same offers to every app member and suspects that members come for very different reasons. It asks <b>400 members</b> how important 8 things are when they choose a café (1 = not important, 7 = very important), and links the answers to what the app records for every member: age, student, home café, app orders, spend and visits.</p>
+        <p class="muted" style="font-size:.9rem">Questions: which groups exist? Who belongs where – also among the 1 000 members who did not answer? Which segment should the next offer target? Data: <code>Kaffebua_segmentation_lecture_data.xlsx</code> (fictitious).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEP 1 COLLECT ============ -->
+<section class="block" id="collect">
+  <div class="wrap">
+    <div class="step-head"><span class="big">1</span><div><h2><span class="step-name">Collect:</span> Which variables form the segments?</h2></div></div>
+    <p class="lead">Segmentation uses two kinds of variables in two different roles.</p>
+    <div class="grid grid-2">
+      <div class="card"><h3>Segmentation bases</h3><p><b>Why</b> segments differ: needs, wants, benefits, preferences – or buying behaviour, usage situation and rate. They are purchase-relevant and are the <b>input to the cluster analysis</b>.</p><p class="muted" style="font-size:.9rem">Kaffebua: the 8 importance ratings – only known for the 400 survey members.</p></div>
+      <div class="card"><h3>Descriptors</h3><p><b>Who</b> the customers are and how to reach them: age, income, education, media habits, location. They are <b>not used to form the segments</b>, but to describe, find and target them afterwards.</p><p class="muted" style="font-size:.9rem">Kaffebua: the 6 app variables – known for every member.</p></div>
+    </div>
+
+    <div class="widget w-quiz">
+      <div class="widget-head"><span class="tag quiz">Quiz</span><h3>Segmentation base or descriptor?</h3></div>
+      <div class="widget-body">
+        <p>Which Kaffebua variables should form the segments? Ask: does the variable say what members <em>want</em> – or who they are and how they behave?</p>
+        <div class="sorter" data-choices="Base|Descriptor">
+          <div class="item" data-answer="Base" data-why="A need from the survey – it says what members want.">Importance of fast service (1–7)</div>
+          <div class="item" data-answer="Descriptor" data-why="Who the member is – helps to find the segment, but does not say what they want.">Age</div>
+          <div class="item" data-answer="Base" data-why="A need: Ida’s key reason to come.">Importance of a place to sit and work (1–7)</div>
+          <div class="item" data-answer="Descriptor" data-why="Where the member is – a way to reach them.">Home café on campus (0/1)</div>
+          <div class="item" data-answer="Base" data-why="A need from the survey.">Importance of low prices and deals (1–7)</div>
+          <div class="item" data-answer="Descriptor" data-why="Behaviour recorded in the app. Careful: “importance of ordering in the app” is a need – “app orders per month” is behaviour.">App orders per month</div>
+          <div class="item" data-answer="Base" data-why="A need from the survey.">Importance of coffee quality (1–7)</div>
+          <div class="item" data-answer="Descriptor" data-why="Who the member is.">Student (0/1)</div>
+          <div class="item" data-answer="Base" data-why="A need – even though it is about the app.">Importance of ordering in the app (1–7)</div>
+          <div class="item" data-answer="Descriptor" data-why="Behaviour recorded in the app. Behaviour can serve as a base – but only in a behaviour-based segmentation.">Average spend per visit (NOK)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card tinted"><b>No data yet? Market research.</b> Survey a small random sample about needs and preferences, segment it – and apply the insights to the whole customer base.</div>
+      <div class="card tinted"><b>Data available? Database marketing.</b> Use internal data such as purchase histories for a behaviour-based segmentation. Kaffebua does both: the survey for the needs, the app for the descriptors.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEP 2 CLUSTER ============ -->
+<section class="block" id="cluster">
+  <div class="wrap">
+    <div class="step-head"><span class="big">2</span><div><h2><span class="step-name">Cluster:</span> Which segments exist?</h2></div></div>
+    <p class="lead">Segments should be <b>homogeneous</b> (members of a segment as similar as possible) and <b>distinct</b> (segments as different as possible). Cluster analysis finds such groups by measuring the <span class="term" data-t="dist">distance</span> between customers.</p>
+    <div class="grid grid-2">
+      <div class="card"><h3>Bottom-up: hierarchical clustering</h3><p>Start with every customer as a segment and merge the most similar segments until everyone is in one. Choose the number of segments from the <b>dendrogram</b>. For small data sets.</p></div>
+      <div class="card"><h3>Top-down: k-means</h3><p>Choose k, start with k centres, assign every customer to the nearest centre, move each centre to its segment’s mean – repeat until nothing changes. For large data sets; used in Enginius and the workshop.</p></div>
+    </div>
+
+    <div class="widget w-explore" id="km">
+      <div class="widget-head"><span class="tag">Explore</span><h3>Run k-means yourself: eight members, two needs</h3></div>
+      <div class="widget-body widget-cols">
+        <div>
+          <p style="margin-top:0">Importance of fast service and of a place to work (1–7) for eight members. How many segments do you see? Pick k, then step through the algorithm.</p>
+          <div class="toggle-row" style="align-items:center;margin-bottom:.8rem">
+            <span style="font-size:.9rem;font-weight:500">Segments k:</span>
+            <div class="seg" id="kmK"><button data-v="2">2</button><button data-v="3" class="on">3</button><button data-v="4">4</button></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn small" id="kmStep">Step</button>
+            <button class="btn ghost small" id="kmRun">Run to the end</button>
+            <button class="btn ghost small" id="kmNew">New random start</button>
+            <button type="button" id="kmReset" data-reset hidden>Reset</button>
+          </div>
+          <p class="km-phase" id="kmPhase" aria-live="polite"></p>
+          <div class="kpis" aria-live="polite">
+            <div class="kpi"><div class="l">Iteration</div><div class="v" id="kmIt">0</div><div class="s" id="kmItS">start</div></div>
+            <div class="kpi hl"><div class="l"><span class="term" data-t="wss">Within-segment SS</span></div><div class="v" id="kmW">–</div><div class="s">lower = more homogeneous</div></div>
+          </div>
+          <div class="msg" id="kmMsg" role="status"></div>
+        </div>
+        <div>
+          <div id="kmChart"></div>
+          <div class="table-scroll"><table class="t" id="kmTable" style="margin-top:.6rem"></table></div>
+        </div>
+      </div>
+    </div>
+    <p>With 8 needs and 400 members we can no longer “see” the segments – the algorithm does the same thing in 8 dimensions. All ratings are on the same 1–7 scale; variables in different units (years, NOK) must be <b>standardized</b> first, or the largest numbers dominate the distance.</p>
+
+    <h3 class="sub-head"><span class="step-name">2a</span> How many segments?</h3>
+    <div class="widget w-turn" id="elbow">
+      <div class="widget-head"><span class="tag turn">Your turn</span><h3>How many Kaffebua segments would you keep?</h3></div>
+      <div class="widget-body widget-cols">
+        <div>
+          <p style="margin-top:0">k-means on the 8 needs of 400 members, for 1 to 6 segments. Each extra segment makes the segments more homogeneous – look for the <b>elbow</b>, after which the gains become small.</p>
+          <div class="guess" id="eGuess">
+            <b id="eGuessQ">Your guess: how many segments?</b>
+            <div class="btn-row" role="group" aria-labelledby="eGuessQ">
+              <button class="btn ghost small" data-k="2">2</button>
+              <button class="btn ghost small" data-k="3">3</button>
+              <button class="btn ghost small" data-k="4">4</button>
+              <button class="btn ghost small" data-k="5">5</button>
+            </div>
+            <p class="guess-result" id="eGuessRes" role="status"></p>
+            <button type="button" class="linkish" id="eGuessReset" data-reset hidden>Guess again</button>
+          </div>
+          <p style="font-size:.92rem">Statistics are only half of it: the segments must also be <b>manageable</b> (often 3–8, each of a substantial size). Every segment needs its own offer, communication and follow-up.</p>
+        </div>
+        <div>
+          <div id="eChart"></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-head"><span class="step-name">2b</span> Describe and name the segments</h3>
+    <p>The two outputs of every cluster analysis: <b>who is in which segment</b>, and the <b>segment means</b> of the bases (the centroids). Compare each segment with the average member to see what makes it special.</p>
+    <div class="widget w-explore" id="prof">
+      <div class="widget-head"><span class="tag">Explore</span><h3>Segment profiles: what does each segment want?</h3></div>
+      <div class="widget-body">
+        <div class="toggle-row" style="align-items:center;margin-bottom:.8rem"><span style="font-size:.9rem;font-weight:500">Segment:</span><div class="seg" id="pSeg">
+          <button data-v="0" class="on" aria-label="Segment 1">1</button><button data-v="1" aria-label="Segment 2">2</button><button data-v="2" aria-label="Segment 3">3</button><button data-v="3" aria-label="Segment 4">4</button>
+        </div></div>
+        <div id="pChart"></div>
+        <div class="legend"><span><i class="dot" style="background:var(--ink-3)"></i>all members (400)</span><span><i id="pLeg" style="background:var(--s1)"></i><span id="pLegT">this segment</span></span></div>
+        <p id="pText" aria-live="polite" style="margin-top:.8rem"></p>
+      </div>
+    </div>
+
+    <div class="widget w-quiz">
+      <div class="widget-head"><span class="tag quiz">Quiz</span><h3>Name the four segments</h3></div>
+      <div class="widget-body">
+        <p>Names should be short and describe the <b>needs</b> – not the demographics, which the cluster analysis does not know.</p>
+        <div class="sorter" data-choices="Grab-and-go|Deal hunters|Study campers|Connoisseurs">
+          <div class="item" data-answer="Grab-and-go" data-why="Fast service 6.25 and app ordering 5.84 – far above average; a place to work matters least (1.97). 115 members (29%).">Segment 1</div>
+          <div class="item" data-answer="Deal hunters" data-why="Low prices and deals 6.33 – the only clearly high need. 87 members (22%).">Segment 2</div>
+          <div class="item" data-answer="Study campers" data-why="A place to work 6.15, food 4.79 and atmosphere 5.07; speed does not matter (2.52). 124 members (31%).">Segment 3</div>
+          <div class="item" data-answer="Connoisseurs" data-why="Coffee quality 6.16 and sustainability 5.68; price matters least (2.34). 74 members (18%).">Segment 4</div>
+        </div>
+      </div>
+    </div>
+    <p class="muted" style="font-size:.9rem">Segment numbers as in Enginius (k-means, 4 segments). Another run may number the same segments differently – the profiles are what matter.</p>
+  </div>
+</section>
+
+<!-- ============ STEP 3 CLASSIFY ============ -->
+<section class="block" id="classify">
+  <div class="wrap">
+    <div class="step-head"><span class="big">3</span><div><h2><span class="step-name">Classify:</span> Who are they – and who belongs where?</h2></div></div>
+    <p class="lead">Only 400 members answered the survey. To target the others we need their segment – predicted from the descriptors, which the app knows for everyone. <b>Discriminant analysis</b> relates segment membership to the descriptors.</p>
+
+    <div class="table-scroll">
+    <table class="t" id="descTable">
+      <thead><tr><th>Descriptor (mean)</th><th class="num">All members</th><th class="num"><span class="sw s1"></span>1 Grab-and-go</th><th class="num"><span class="sw s2"></span>2 Deal hunters</th><th class="num"><span class="sw s3"></span>3 Study campers</th><th class="num"><span class="sw s4"></span>4 Connoisseurs</th></tr></thead>
+      <tbody>
+        <tr><td>Age</td><td class="num">31.3</td><td class="num">34.3</td><td class="num">30.1</td><td class="num hi">23.5</td><td class="num hi">41.0</td></tr>
+        <tr><td>Student (share)</td><td class="num">38%</td><td class="num">23%</td><td class="num">45%</td><td class="num hi">60%</td><td class="num">14%</td></tr>
+        <tr><td>Campus café (share)</td><td class="num">42%</td><td class="num">28%</td><td class="num">45%</td><td class="num hi">61%</td><td class="num">26%</td></tr>
+        <tr><td>App orders / month</td><td class="num">3.13</td><td class="num hi">5.47</td><td class="num">3.00</td><td class="num">2.01</td><td class="num">1.54</td></tr>
+        <tr><td>Spend / visit (NOK)</td><td class="num">61.4</td><td class="num">54.7</td><td class="num">48.4</td><td class="num">61.9</td><td class="num hi">86.3</td></tr>
+        <tr><td>Visits / month</td><td class="num">9.07</td><td class="num hi">11.64</td><td class="num">8.05</td><td class="num">8.86</td><td class="num">6.61</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:.92rem">Study campers are young students on campus, grab-and-go commuters order and visit most, connoisseurs are the oldest and spend most. Deal hunters spend least but are otherwise close to the average member – they will be hard to find. The means describe each variable on its own; which descriptors separate the segments <em>together</em> is what the classification model tells us.</p>
+
+    <h3 class="sub-head"><span class="step-name">3a</span> The classification model</h3>
+    <div class="grid grid-2">
+      <div>
+        <p>A <b><span class="term" data-t="mnl">multinomial logit</span></b> – the logistic regression of Topic 2 with more than two outcomes. Each segment gets its own utility from the same descriptors:</p>
+        <div class="formula">U<sub>s</sub> = b<sub>0s</sub> + b<sub>1s</sub>·age + b<sub>2s</sub>·app_orders + …</div>
+        <div class="formula">p(s) = exp(U<sub>s</sub>) / [exp(U<sub>1</sub>) + exp(U<sub>2</sub>) + exp(U<sub>3</sub>) + exp(U<sub>4</sub>)]</div>
+        <p style="font-size:.92rem">The four probabilities sum to 100%; each member is assigned to the segment with the highest probability.</p>
+      </div>
+      <div class="card tinted">
+        <p style="margin-top:0"><b>Baseline vs. centred coefficients.</b> Enginius fixes one segment at 0 (the <span class="term" data-t="baseline">baseline</span>, here study campers) and compares every segment with it. We <b>centre</b> them: per descriptor, add the 0 and subtract the row mean. Each coefficient then compares a segment with the <b>average segment</b>, and you can read along a row: the largest value shows which segment the descriptor points to. The probabilities are identical.</p>
+        <p class="muted" style="font-size:.86rem;margin-bottom:0">Excel, with the four values (incl. the 0) in B2:E2: <code>=B2-AVERAGE($B2:$E2)</code></p>
+      </div>
+    </div>
+
+    <div class="widget w-explore" id="clab">
+      <div class="widget-head"><span class="tag">Classification lab</span><h3>Estimate the model yourself – which descriptors find the segments?</h3></div>
+      <div class="widget-body">
+        <p>Untick descriptors and the multinomial logit is re-estimated on the 400 survey members – watch the hit rate, the confusion matrix and the classification of the 1 000 other members.</p>
+        <div class="checks" id="cVars"></div>
+        <div class="btn-row">
+          <button class="btn small" id="cAll" data-reset>All six descriptors</button>
+        </div>
+        <div class="msg" id="cMsg" role="status"></div>
+        <div class="table-scroll"><table class="t" id="cCoef"></table></div>
+        <p class="muted" style="font-size:.86rem">Centred coefficients (each row sums to 0). The largest value in each row – the segment the descriptor points to most – is marked. Units: per year, per order, per NOK, per visit, per 0/1. Estimated in your browser – a few values can differ from the slides and Enginius in the third decimal.</p>
+        <div class="lab-cm">
+          <div>
+            <div class="toggle-row" style="align-items:center;margin-bottom:.5rem">
+              <b style="font-size:.95rem">Confusion matrix</b>
+              <div class="seg" id="cMode"><button data-v="n" class="on">Counts</button><button data-v="pct">Row %</button></div>
+            </div>
+            <div class="table-scroll"><table class="t cm4" id="cCm"></table></div>
+          </div>
+          <div>
+            <div class="kpis" aria-live="polite">
+              <div class="kpi hl"><div class="l"><span class="term" data-t="hitseg">Hit rate</span></div><div class="v" id="cHit">–</div><div class="s" id="cHitS">of 400 classified correctly</div></div>
+              <div class="kpi"><div class="l"><span class="term" data-t="chance">Chance level</span></div><div class="v">31.0%</div><div class="s">always predict the largest segment</div></div>
+            </div>
+            <b style="font-size:.95rem">Out-of-sample: 1 000 members not in the survey</b>
+            <div id="cOos" class="oos"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p>Rows: the segment from the cluster analysis. Columns: the segment the model predicts. The diagonal holds the correct classifications; the row percentages on the diagonal are the <b>segment-specific hit rates</b>, and the overall hit rate is their size-weighted average.</p>
+
+    <div class="widget w-quiz">
+      <div class="widget-head"><span class="tag quiz">Quiz</span><h3>Which statements are correct? (select all that apply)</h3></div>
+      <div class="widget-body quiz" data-mode="multi">
+        <button class="opt" data-correct data-why="Correct – student is highest for study campers (+1.180 in the centred model).">Students are more likely to be study campers, all else equal.</button>
+        <button class="opt" data-correct data-why="Correct – avg_spend is highest for connoisseurs (+0.134 per NOK).">A member who spends more per visit is more likely to be a coffee connoisseur, all else equal.</button>
+        <button class="opt" data-why="No – grab-and-go has by far the highest app_orders coefficient (+0.734 vs. +0.128 for deal hunters).">Deal hunters are the segment with the most app orders.</button>
+        <button class="opt" data-why="Not possible to say from the coefficients: age is per year, student per 0/1. Compare realistic changes – 20 years of age shift the study-camper utility by 3.52, more than being a student (1.18).">Age matters more than student status, because its coefficients are smaller.</button>
+        <button class="opt" data-correct data-why="Correct – grab-and-go has the highest visits coefficient (+0.370).">Members with many visits per month are more likely to be grab-and-go commuters.</button>
+      </div>
+    </div>
+
+    <h3 class="sub-head"><span class="step-name">3b</span> Classify members outside the survey</h3>
+    <div class="widget w-explore" id="cls">
+      <div class="widget-head"><span class="tag">Calculator</span><h3>Which segment does this member belong to?</h3></div>
+      <div class="widget-body widget-cols">
+        <div>
+          <div class="btn-row" style="margin-top:0" role="group" aria-label="Example members">
+            <button class="btn small" data-mem="emma">Emma</button>
+            <button class="btn ghost small" data-mem="m1">M0001</button>
+            <button class="btn ghost small" data-mem="m2">M0002</button>
+            <button class="btn ghost small" data-mem="m5">M0005</button>
+          </div>
+          <div class="control"><label for="xAge">Age<output for="xAge"></output></label><input type="range" id="xAge" min="18" max="70" step="1" value="25"></div>
+          <div class="control"><label for="xApp">App orders per month<output for="xApp"></output></label><input type="range" id="xApp" min="0" max="12" step="1" value="3"></div>
+          <div class="control"><label for="xSpend">Spend per visit (NOK)<output for="xSpend"></output></label><input type="range" id="xSpend" min="20" max="140" step="1" value="50"></div>
+          <div class="control"><label for="xVisits">Visits per month<output for="xVisits"></output></label><input type="range" id="xVisits" min="0" max="25" step="1" value="9"></div>
+          <div class="toggle-row">
+            <div class="seg" id="xStudent"><button data-v="1" class="on">Student</button><button data-v="0">Not a student</button></div>
+            <div class="seg" id="xCampus"><button data-v="1" class="on">Campus café</button><button data-v="0">Other café</button></div>
+          </div>
+        </div>
+        <div>
+          <div class="kpis" aria-live="polite">
+            <div class="kpi hl" id="xPredBox"><div class="l">Predicted segment</div><div class="v" id="xPred">–</div><div class="s" id="xPredS"></div></div>
+          </div>
+          <div class="pbars" id="xBars"></div>
+          <p class="muted" style="font-size:.86rem" id="xNote"></p>
+          <details class="reveal"><summary>Show the calculation</summary><div class="table-scroll"><table class="t" id="xTable"></table></div></details>
+        </div>
+      </div>
+    </div>
+    <div class="callout">
+      <p><b>Emma</b> (25, student, campus café, 3 app orders, 50 NOK, 9 visits) is classified as a study camper with 61% – but not with certainty: 37% deal hunter. Study campers and deal hunters are hard to tell apart from the app data alone. The calculator uses the centred coefficients from the slides (rounded to 3 decimals).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEP 4 SELECT ============ -->
+<section class="block" id="select">
+  <div class="wrap">
+    <div class="step-head"><span class="big">4</span><div><h2><span class="step-name">Select:</span> Which segments should we serve?</h2></div></div>
+    <p class="lead">Firms rarely serve every segment. Three related questions decide which ones to target:</p>
+    <div class="grid grid-3">
+      <div class="card"><h3>Can we identify and reach it?</h3><p>Only with good descriptors (step 3) can we find the segment’s customers. Look at the segment-specific hit rate.</p></div>
+      <div class="card"><h3>Is it attractive?</h3><p>Size, growth, profitability, competition – equally appealing to every firm (external).</p></div>
+      <div class="card"><h3>Does it fit us?</h3><p>Does the segment value what we offer more than competitors’ offers? Capacity, image, cannibalization – specific to us (internal).</p></div>
+    </div>
+
+    <div class="widget w-turn" id="offer">
+      <div class="widget-head"><span class="tag turn">Your turn</span><h3>One new offer this spring – for which segment?</h3></div>
+      <div class="widget-body">
+        <p style="margin-top:0">Per 1 000 classified members. Contribution per member and month = 60% margin × spend per visit × visits per month (segment means of the classified members).</p>
+        <div class="offers" id="offers"></div>
+        <div class="guess" id="oGuess">
+          <b id="oGuessQ">Vote first: which offer would you launch?</b>
+          <div class="btn-row" role="group" aria-labelledby="oGuessQ">
+            <button class="btn ghost small" data-o="A">A: Deal hunters</button>
+            <button class="btn ghost small" data-o="B">B: Coffee connoisseurs</button>
+            <button class="btn ghost small" data-o="C">C: Study campers</button>
+          </div>
+          <p class="guess-result" id="oGuessRes" role="status"></p>
+          <button type="button" class="linkish" id="oGuessReset" data-reset hidden>Vote again</button>
+        </div>
+      </div>
+    </div>
+    <p>Selection criteria are a checklist, not a formula: size and growth, competition and saturation, protectability, fit with the firm’s strengths and image, cannibalization and profitability. Different stakeholders weigh them differently, and some can only be judged subjectively. The decision can also be to serve the entire market.</p>
+  </div>
+</section>
+
+<!-- ============ OUTLOOK + TAKEAWAYS ============ -->
+<section class="block band" id="outlook">
+  <div class="wrap">
+    <div class="grid grid-2">
+      <div>
+        <h2>Segments or individuals?</h2>
+        <div class="table-scroll">
+        <table class="t" style="font-size:.88rem">
+          <thead><tr><th></th><th>Segmentation (Topic 3)</th><th>Individual targeting (Topic 2)</th></tr></thead>
+          <tbody>
+            <tr><td><b>Question</b></td><td>Which groups share needs?</td><td>Will this customer respond – and is it worth it?</td></tr>
+            <tr><td><b>Outcome</b></td><td>Segment membership (unknown, found by clustering)</td><td>Observed response</td></tr>
+            <tr><td><b>Data</b></td><td>Survey of a sample + descriptors for all</td><td>Past campaign data for all</td></tr>
+            <tr><td><b>Main use</b></td><td>Products, offers, positioning, communication</td><td>Whom to contact, one campaign at a time</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p style="font-size:.92rem">Same model family: logistic regression for two outcomes, multinomial logit for several segments. In practice they are combined – segments shape the offer, individual scores decide whom to send it to. Segments also change: customers move between them (student → commuter), so re-run and re-classify regularly.</p>
+      </div>
+      <div>
+        <h2>Key takeaways</h2>
+        <ol class="takeaways">
+          <li><span><b>Collect.</b> Form segments on bases – needs, benefits, behaviour; find and reach them with descriptors – who they are.</span></li>
+          <li><span><b>Cluster.</b> Cluster analysis groups customers by distance; the elbow plot or dendrogram – plus managerial sense – chooses the number of segments; the segment means describe and name them.</span></li>
+          <li><span><b>Classify.</b> A multinomial logit predicts segment membership from the descriptors; check it with the hit rate and the confusion matrix, then classify customers outside the survey.</span></li>
+          <li><span><b>Select.</b> Choose segments by identifiability, attractiveness and fit – not by size or popularity alone.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="callout accent" style="margin-top:2rem">
+      <p><b>Next:</b> Session 7 (03.03., after the winter break) – workshop on segmentation and discriminant analysis in Enginius (WR 3). Warm-up: load <code>Kaffebua_segmentation_lecture_data.xlsx</code> into Enginius and reproduce the four segments on this page. <a href="predictive-modelling.html">← Back to Topic 2</a></p>
+    </div>
+  </div>
+</section>
+
 <script src="../assets/common.js"></script>
+<script src="../data/kaffebua_segments.js"></script>
+<script src="../assets/segmentation.js"></script>
 </body>
 </html>

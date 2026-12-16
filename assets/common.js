@@ -101,6 +101,12 @@
     prec: "Precision: of the members predicted to come back, the share that actually came back.",
     rec: "Recall: of the members who actually came back, the share the model predicted correctly.",
     cutoff: "Cut-off: members with a predicted probability at or above it are classified as “will come back” (1).",
+    dist: "Distance: how different two customers are on the segmentation variables. Euclidean distance = straight-line distance, √(Δx₁² + Δx₂² + …).",
+    wss: "Within-segment sum of squares: the squared distances of all members to their segment centre, added up. Lower = more homogeneous segments.",
+    mnl: "Multinomial logit: logistic regression with more than two outcomes. Each segment gets a utility; p(segment) = exp(U) / sum of exp(U) over all segments.",
+    baseline: "Baseline segment: the segment whose coefficients are fixed at 0. Every other coefficient compares a segment with it; a different baseline changes the coefficients, not the probabilities.",
+    hitseg: "Hit rate: the share of members whose predicted segment (highest probability) equals their segment from the cluster analysis.",
+    chance: "Chance level: the hit rate of always predicting the largest segment (here study campers, 124 of 400 = 31%). A useful model must beat it clearly.",
   };
   let tipN = 0;
   function initTerms(root = document) {
