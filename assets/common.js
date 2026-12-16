@@ -166,8 +166,9 @@
   /* ---------- progress kept between visits (quizzes and sorters) ---------- */
   const store = {
     key: (k) => `mrk3561:${document.body.dataset.page}:${k}`,
-    get(k) { try { return JSON.parse(localStorage.getItem(this.key(k))); } catch (e) { return null; } },
-    set(k, v) { try { localStorage.setItem(this.key(k), JSON.stringify(v)); } catch (e) { /* private mode */ } },
+    // lecture mode: the class always starts clean and nothing is saved
+    get(k) { if (lec.on) return null; try { return JSON.parse(localStorage.getItem(this.key(k))); } catch (e) { return null; } },
+    set(k, v) { if (lec.on) return; try { localStorage.setItem(this.key(k), JSON.stringify(v)); } catch (e) { /* private mode */ } },
     del(k) { try { localStorage.removeItem(this.key(k)); } catch (e) { /* ignore */ } },
   };
 
@@ -216,7 +217,7 @@
         }));
         const row = document.createElement("div");
         row.className = "btn-row";
-        row.innerHTML = `<button class="btn small">Check answer</button><button class="btn ghost small">Reset</button>`;
+        row.innerHTML = `<button class="btn small">Check answer</button><button class="btn ghost small" data-reset>Reset</button>`;
         fb.before(row);
         const [chk, rst] = $$("button", row);
         chk.addEventListener("click", () => { q.classList.add("checked"); reveal(); save(); });
@@ -265,6 +266,7 @@
       const reset = document.createElement("button");
       reset.className = "btn ghost small";
       reset.textContent = "Try again";
+      reset.dataset.reset = "";
       reset.addEventListener("click", () => {
         items.forEach((it) => { it.classList.remove("done", "right", "wrong"); $$(".choices button", it).forEach((b) => { b.className = ""; b.removeAttribute("aria-pressed"); }); $(".verdict", it).textContent = ""; });
         update();
@@ -397,7 +399,8 @@
     const k = Math.max(1, W / cw);
     const sc = k > 1.15 ? k : 1;
     const m = Object.assign({ t: 16, r: 18, b: 44, l: 58 }, o.margin || {});
-    const fs = sc > 1 ? 12.5 * sc : 11, fl = sc > 1 ? 13 * sc : 12;
+    let fs = sc > 1 ? 12.5 * sc : 11, fl = sc > 1 ? 13 * sc : 12;
+    if (lec.on) { fs *= 1.3; fl *= 1.3; m.l *= 1.3; m.b *= 1.3; m.t *= 1.2; }   // projector: bigger chart text
     const narrow = sc > 1.4;
     if (sc > 1) { const g2 = Math.min(sc * 0.8, 2.1); m.l *= g2; m.b *= g2; m.t *= Math.min(sc, 1.6); m.r *= 1.2; }
     if (narrow) {
@@ -466,10 +469,153 @@
     return () => s.dataset.value;
   }
 
-  window.MA = { $, $$, fmt, pct, signed, ols, tPvalue, logistic, chart, el, path, text, niceTicks, bindRange, bindSeg, presetGroup, initTerms, store };
 
-  document.addEventListener("DOMContentLoaded", () => {
+  /* ---------- lecture view (lecturer only) ----------
+     Open once with ?lecture=<key>: the key is checked against its hash, removed from the
+     address bar and remembered on this computer. After that, ?lecture or the L key opens it.
+     One screen per .widget (and per [data-screen]); ← → / Page Up/Down / clicker navigate,
+     1–4 jump to a step, R resets the screen, Esc leaves. */
+  const LEC_HASH = "010f07bbe905ccf76588343707a44e999d1d1a54448690aa3883ed8f72452601";
+  const LEC_FLAG = "mrk3561:lecturer";
+  const lec = { on: false, i: 0, screens: [], bar: null };
+  const isLecturer = () => { try { return localStorage.getItem(LEC_FLAG) === LEC_HASH; } catch (e) { return false; } };
+  async function sha256(t) {
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+    return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+  }
+  /** resolves true when this visit should open in lecture view */
+  async function lectureWanted() {
+    const q = new URLSearchParams(location.search);
+    if (!q.has("lecture")) return false;
+    const key = q.get("lecture");
+    if (key && crypto.subtle) {
+      try {
+        if ((await sha256(key)) === LEC_HASH) localStorage.setItem(LEC_FLAG, LEC_HASH);
+      } catch (e) { /* no storage */ }
+      history.replaceState(null, "", location.pathname + "?lecture" + location.hash);   // never show the key
+    }
+    return isLecturer();
+  }
+  function redraw() {
+    $$("input[type=range]").forEach((i) => i.dispatchEvent(new Event("input")));
+    $$("select").forEach((i) => i.dispatchEvent(new Event("change")));
+  }
+  function screenStep(s) {
+    const sec = s.closest("section");
+    const big = sec && $(".step-head .big", sec);
+    const name = sec && $(".step-head .step-name", sec);
+    return big ? { n: +big.textContent, label: name.textContent.replace(":", "").trim() } : { n: 0, label: "Intro" };
+  }
+  function lecBuild() {
+    lec.screens = $$("main .widget, main [data-screen]");
+    const steps = [];
+    lec.screens.forEach((s, i) => {
+      const st = screenStep(s);
+      s.dataset.lecStep = st.n;
+      let g = steps.find((x) => x.n === st.n);
+      if (!g) steps.push((g = { n: st.n, label: st.label, first: i, count: 0 }));
+      g.count++;
+    });
+    const bar = document.createElement("nav");
+    bar.className = "lec-bar";
+    bar.setAttribute("aria-label", "Lecture view");
+    document.body.append(bar);
+    bar.innerHTML =
+      `<button type="button" class="lec-nav" data-go="-1" aria-label="Previous screen">‹</button>` +
+      `<div class="lec-steps">${steps.map((g) =>
+        `<button type="button" class="lec-step" data-n="${g.n}" data-first="${g.first}" style="flex:${g.count}">` +
+        `<span>${g.n ? g.n + " " : ""}${g.label}</span><i></i></button>`).join("")}</div>` +
+      `<span class="lec-count" aria-live="polite"></span>` +
+      `<button type="button" class="lec-nav" data-go="1" aria-label="Next screen">›</button>` +
+      `<button type="button" class="lec-exit" aria-label="Leave lecture view">✕</button>`;
+    $$("[data-go]", bar).forEach((b) => b.addEventListener("click", () => lecGo(lec.i + +b.dataset.go)));
+    $$(".lec-step", bar).forEach((b) => b.addEventListener("click", () => lecGo(+b.dataset.first)));
+    $(".lec-exit", bar).addEventListener("click", lecExit);
+    lec.steps = steps;
+    lec.bar = bar;
+  }
+  function lecGo(i) {
+    if (!lec.on) return;
+    i = Math.max(0, Math.min(lec.screens.length - 1, i));
+    lec.i = i;
+    $$(".lec-hide, .lec-path, .lec-cur").forEach((e) => e.classList.remove("lec-hide", "lec-path", "lec-cur"));
+    const s = lec.screens[i];
+    s.classList.add("lec-cur");
+    for (let n = s; n.parentElement && n !== document.body; n = n.parentElement) {
+      const p = n.parentElement;
+      [...p.children].forEach((c) => { if (c !== n && !c.matches("script, .lec-bar")) c.classList.add("lec-hide"); });
+      if (p !== document.body) p.classList.add("lec-path");
+    }
+    const st = +s.dataset.lecStep;
+    $$(".lec-step", lec.bar).forEach((b) => {
+      const g = lec.steps.find((x) => x.n === +b.dataset.n);
+      const done = Math.max(0, Math.min(g.count, i - g.first + 1));
+      b.classList.toggle("on", g.n === st);
+      b.setAttribute("aria-current", g.n === st ? "step" : "false");
+      b.style.setProperty("--fill", (done / g.count) * 100 + "%");
+    });
+    $(".lec-count", lec.bar).textContent = `${i + 1} / ${lec.screens.length}`;
+    if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+    history.replaceState(null, "", location.pathname + location.search + "#screen-" + (i + 1));
+    window.scrollTo({ top: 0, behavior: "instant" });
+    redraw();
+  }
+  function lecEnter(i) {
+    if (lec.on) return;
+    if (!lec.bar) lecBuild();
+    lec.on = true;
+    document.documentElement.classList.add("lecture");
+    document.body.classList.add("lecture");
+    lec.bar.hidden = false;
+    const m = /^#screen-(\d+)$/.exec(location.hash);
+    lecGo(i != null ? i : m ? +m[1] - 1 : 0);
+  }
+  function lecExit() {
+    if (!lec.on) return;
+    const s = lec.screens[lec.i];
+    lec.on = false;
+    document.documentElement.classList.remove("lecture");
+    document.body.classList.remove("lecture");
+    lec.bar.hidden = true;
+    $$(".lec-hide, .lec-path, .lec-cur").forEach((e) => e.classList.remove("lec-hide", "lec-path", "lec-cur"));
+    history.replaceState(null, "", location.pathname);
+    redraw();
+    s.scrollIntoView({ behavior: "instant", block: "start" });
+  }
+  function lecKeys(e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target;
+    const inForm = t && t.matches && t.matches("input, select, textarea, [contenteditable]");
+    if (!lec.on) {
+      if ((e.key === "l" || e.key === "L") && !inForm && isLecturer()) {
+        e.preventDefault();
+        const vis = lec.screens.length ? lec.screens : $$("main .widget, main [data-screen]");
+        const i = vis.findIndex((s) => s.getBoundingClientRect().bottom > 80);
+        lecEnter(Math.max(0, i));
+      }
+      return;
+    }
+    const k = e.key;
+    let go = null;
+    if (k === "PageDown") go = lec.i + 1;          // clicker: always navigates, even from a slider
+    else if (k === "PageUp") go = lec.i - 1;
+    else if (inForm) return;
+    else if (k === "ArrowRight" || k === "ArrowDown") go = lec.i + 1;
+    else if (k === "ArrowLeft" || k === "ArrowUp") go = lec.i - 1;
+    else if (k === "Home") go = 0;
+    else if (k === "End") go = lec.screens.length - 1;
+    else if (/^[1-9]$/.test(k)) { const g = lec.steps.find((x) => x.n === +k); if (g) go = g.first; }
+    else if (k === "Escape" || k === "l" || k === "L") { e.preventDefault(); lecExit(); return; }
+    else if (k === "r" || k === "R") { e.preventDefault(); $$("[data-reset]", lec.screens[lec.i]).forEach((b) => b.click()); return; }
+    if (go != null) { e.preventDefault(); lecGo(go); }
+  }
+
+  window.MA = { $, $$, fmt, pct, signed, ols, tPvalue, logistic, chart, el, path, text, niceTicks, bindRange, bindSeg, presetGroup, initTerms, store, lecture: lec };
+
+  document.addEventListener("DOMContentLoaded", async () => {
     layout();
+    const wantLecture = await lectureWanted();
+    if (wantLecture) lec.on = true;          // quizzes and sorters must not restore saved answers
     initQuizzes();
     initSorters();
     initTerms();
@@ -479,9 +625,10 @@
       t = setTimeout(() => {
         if (Math.abs(window.innerWidth - lastW) < 40) return;
         lastW = window.innerWidth;
-        $$("input[type=range]").forEach((i) => i.dispatchEvent(new Event("input")));
-        $$("select").forEach((i) => i.dispatchEvent(new Event("change")));
+        redraw();
       }, 200);
     });
+    document.addEventListener("keydown", lecKeys);
+    if (wantLecture) { lec.on = false; lecEnter(); }
   });
 })();

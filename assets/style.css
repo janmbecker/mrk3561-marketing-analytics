@@ -620,3 +620,115 @@ table.t td.num, table.t th.num { white-space: nowrap; }
 }
 .widget-cols > * { min-width: 0; }
 button.term.sym { text-transform: none; }
+
+/* ---------- lecture view (projector) ----------
+   body.lecture shows one screen (.lec-cur) at a time; common.js marks its ancestors .lec-path
+   and every sibling on the way up .lec-hide. All sizes are rem, so the root size scales it. */
+html.lecture { font-size: clamp(14px, min(1.42vw, 2.5vh), 30px); scroll-behavior: auto; }
+body.lecture { background: #fff; padding-bottom: 3.4rem; }
+.lecture .lec-hide, .lecture .site-header, .lecture .site-footer, .lecture .step-rail { display: none !important; }
+.lecture .lec-path {
+  display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important;
+  border: 0 !important; background: none !important; box-shadow: none !important; min-height: 0 !important;
+}
+.lecture .lec-cur {
+  margin: 0 !important; max-width: none; min-height: calc(100vh - 3.4rem); border: 0; border-radius: 0;
+  box-shadow: none; background: #fff; padding: 0; display: flex; flex-direction: column;
+}
+/* title bar: navy, no tag */
+.lecture .lec-cur > .widget-head, .lecture .lec-cur.card > h3 {
+  background: var(--espresso) !important; color: #fff; margin: 0; padding: .7rem 2rem; border: 0;
+  font-family: var(--serif); font-size: 1.4rem; font-weight: 600; line-height: 1.25;
+}
+.lecture .lec-cur > .widget-head .tag { display: none; }
+.lecture .lec-cur > .widget-head h3 { color: #fff; font-size: 1.4rem; }
+.lecture .lec-cur > .widget-body { padding: 1.1rem 2rem 1.2rem; flex: 1; }
+.lecture .lec-cur.card { padding: 0; }
+.lecture .lec-cur.card > :not(h3) { margin-left: 2rem; margin-right: 2rem; }
+.lecture .lec-cur.card > p:first-of-type { margin-top: 1.1rem; }
+.lecture .widget-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr); gap: 2.4rem; align-items: start; }
+.lecture .lec-cur p, .lecture .lec-cur .msg { max-width: 48ch; }
+/* projector contrast: no pale fills under numbers, outlines instead */
+.lecture .kpis { grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: .7rem; }
+.lecture .kpi { background: #fff; border: 2px solid var(--line); padding: .5rem .8rem; }
+.lecture .kpi.hl { border-color: var(--accent); }
+.lecture .kpi.good { border-color: var(--good); }
+.lecture .kpi.bad { border-color: var(--bad); }
+.lecture .kpi .v { font-size: 2.5rem; line-height: 1.1; }
+.lecture .kpi .l { font-size: .7rem; }
+.lecture .chart { display: block; width: 100%; max-height: 62vh; }
+.lecture .control { margin-bottom: .7rem; }
+.lecture input[type=range] { height: 2rem; }
+.lecture .btn { min-height: 2rem; }
+.lecture .guess { background: #fff; border-width: 2px; }
+.lecture .guess-result, .lecture #chVerdict { font-size: 1.15rem; }
+.lecture .widget-cols .table-scroll { max-height: 34vh; overflow: auto; }
+/* bottom bar: prev · steps with progress · count · next · exit */
+.lec-bar { display: none; }
+.lecture .lec-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; height: 3.4rem; display: flex; align-items: center;
+  gap: .6rem; padding: 0 1rem; background: #fff; border-top: 2px solid var(--line); font-family: var(--sans);
+}
+.lec-bar[hidden] { display: none !important; }
+.lec-bar button { font: inherit; cursor: pointer; background: none; border: 0; color: var(--ink-2); }
+.lec-nav, .lec-exit { width: 2.4rem; height: 2.4rem; border-radius: 50%; font-size: 1.3rem !important; line-height: 1; }
+.lec-nav:hover, .lec-exit:hover { background: var(--paper-2); color: var(--ink); }
+.lec-exit { font-size: .9rem !important; }
+.lec-steps { flex: 1; display: flex; gap: .4rem; min-width: 0; }
+.lec-step { min-width: 0; text-align: left; padding: .2rem 0 !important; font-size: .62rem !important; font-weight: 600; }
+.lec-step span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; letter-spacing: .06em; }
+.lec-step i { display: block; height: 5px; margin-top: .25rem; border-radius: 3px; background: linear-gradient(90deg, var(--espresso) var(--fill, 0%), var(--line) 0); }
+.lec-step.on { color: var(--espresso) !important; }
+.lec-step.on i { background: linear-gradient(90deg, var(--hl) var(--fill, 0%), var(--line) 0); }
+.lec-count { font-family: var(--mono); font-size: .65rem; color: var(--ink-3); white-space: nowrap; }
+body.lecture { font-size: 1rem; line-height: 1.45; }
+.lecture .sorter { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.4rem; }
+.lecture .sorter .item { padding: .45rem .2rem; }
+.lecture .sorter .item:nth-child(2) { border-top: 1px solid var(--line); }
+.lecture .sorter > :not(.item) { grid-column: 1 / -1; }
+.lecture .sorter .item .text { font-size: .9rem; }
+.lecture .checks { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: .1rem .8rem; }
+.lecture table.t td, .lecture table.t th { padding-top: .22rem; padding-bottom: .22rem; }
+.lecture .lec-cur > .widget-body > p:first-child { margin-top: 0; }
+.lecture .chart { max-height: 58vh; }
+.lecture .widget-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
+.lecture .widget-cols .kpis { grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); }
+.lecture .widget-cols .kpi .v { font-size: 2.1rem; }
+.lecture #lab > .widget-body > p:first-child { display: none; }   /* you narrate the instructions */
+.lecture #labTable { font-size: .85rem; }
+.lecture #lab > .widget-body {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); grid-template-rows: repeat(6, auto) 1fr;
+  column-gap: 2.4rem; align-content: start;
+}
+.lecture #lab > .widget-body > .table-scroll { grid-column: 2; grid-row: 1 / 8; }
+.lecture #lab .checks { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+.lecture #labKpis { margin-top: .4rem !important; }
+.lecture #labKpis .kpi .v { font-size: 2rem; }
+.lecture #labTable { font-size: .95rem; }
+.lecture #lab .msg { margin: 0 0 .6rem; }
+.lecture #labKpis { grid-template-columns: 1fr 1fr; }
+.lecture #lab > .widget-body > #labMsg { grid-column: 2; grid-row: 1; }
+.lecture #lab > .widget-body > .table-scroll { grid-row: 2 / 9; }
+.lecture #lab > .widget-body { grid-template-rows: repeat(7, auto) 1fr; }
+.lecture #lab > .widget-body > p.muted { margin: .2rem 0 0; font-size: .75rem !important; }
+.lecture #lab > .widget-body > .table-scroll { align-self: start; }
+.lecture #labData button { white-space: nowrap; font-size: .78rem; }
+.lecture #lab .btn-row { margin: .4rem 0 .7rem; }
+.lecture #labKpis .kpi { padding: .35rem .7rem; }
+.lecture #labKpis .kpi .v { font-size: 1.8rem; }
+.lecture #lab .msg, .lecture #lab .msg p { max-width: none; }
+.lecture #lab > .widget-body { padding-bottom: .3rem; row-gap: 0; } .lecture #lab .toggle-row { margin-bottom: .4rem !important; } .lecture #lab .checks label { padding: .05rem 0; }
+.lecture #lab > .widget-body > :not(#labMsg):not(.table-scroll) { grid-column: 1; }
+.lecture .guess.done > b, .lecture .guess.done > .btn-row { display: none; }
+.lecture .guess.done .guess-result, .lecture .guess.done #chVerdict { margin-top: 0; }
+.lecture #decide .widget-cols > div:first-child > p:first-child { display: none; }
+.lecture #decide .control { margin-bottom: .4rem; }
+.lecture .kpi .v { white-space: nowrap; }
+.lecture .widget-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+.lecture .widget-cols .kpi .v { font-size: 1.8rem; }
+.lecture .widget-cols .kpis { margin-bottom: .5rem; }
+.lecture #labTable { font-size: .9rem; }
+.lecture .lec-cur.card > :not(h3) { max-width: 62rem; }
+.lecture .lec-cur.card .guess > b { font-size: 1.05rem; }
+.lecture .lec-cur.card .btn.small { font-size: 1rem; padding: .45rem 1.1rem; }
+.lecture .lec-cur.card .channel-res p { font-size: 1.05rem; max-width: none; }

@@ -265,7 +265,7 @@
     </div>
 
     <div class="grid grid-2">
-      <div class="card">
+      <div class="card" data-screen>
         <h3>Letter or push message?</h3>
         <p>Score this year’s 1 000 members twice – once as if they got a letter, once as if they got a push – and contact everyone with a positive expected net contribution.</p>
         <div class="guess" id="chGuess">
@@ -279,10 +279,11 @@
             <p><b>Letter</b> (12 NOK): +9 563 NOK, 515 members contacted – a letter raises the chance of coming back, but fewer members are worth the cost.</p>
             <p><b>Push</b> (0.50 NOK): +11 087 NOK, 949 members contacted – fewer come back, but almost everyone is worth a message.</p>
           </div>
+          <button type="button" class="linkish" id="chGuessReset" data-reset hidden>Guess again</button>
         </div>
         <details class="reveal"><summary>What else would you consider?</summary><p>Push requires notifications switched on and may annoy members; letters may build the brand. You could also pick the best channel per member – and the biggest question: would these members have come back anyway?</p></details>
       </div>
-      <div class="card">
+      <div class="card" data-screen>
         <h3>Would they come back anyway?</h3>
         <p>Click a group to learn what to do with it.</p>
         <div class="matrix" id="matrix" role="group" aria-label="Customer groups by response with and without an offer">

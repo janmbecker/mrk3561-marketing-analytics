@@ -169,7 +169,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------- letter or push: guess first ---------- */
   const chBtns = $$("[data-ch]");
-  presetGroup(chBtns);
+  const chGroup = presetGroup(chBtns);
   chBtns.forEach((b) => b.addEventListener("click", () => {
     if (!$("#chRes").hidden) return;
     const right = b.dataset.ch === "push";
@@ -179,5 +179,13 @@ document.addEventListener("DOMContentLoaded", () => {
     $("#chRes").hidden = false;
     $("#chGuess").classList.add("done");
     chBtns.forEach((x) => (x.disabled = x !== b));
+    $("#chGuessReset").hidden = false;
   }));
+  $("#chGuessReset").addEventListener("click", () => {
+    $("#chRes").hidden = true;
+    $("#chGuess").classList.remove("done");
+    chBtns.forEach((x) => (x.disabled = false));
+    chGroup.clear();
+    $("#chGuessReset").hidden = true;
+  });
 });
