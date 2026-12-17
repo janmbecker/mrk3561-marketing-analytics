@@ -229,9 +229,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const cm = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
     SV.forEach((r, i) => { const P = classify(C, [1, ...vars.map((v) => r[dcol(v)])]); cm[segOf[i]][P.indexOf(Math.max(...P))]++; });
     const pred = DATA.members.map((r) => { const P = classify(C, [1, ...vars.map((v) => r[mcol(v)])]); return P.indexOf(Math.max(...P)); });
-    const oos = [0, 1, 2, 3].map((k) => pred.filter((s) => s === k).length);
     const hit = cm.reduce((t, row, k) => t + row[k], 0) / SV.length;
-    return (cache[key] = { C, cm, oos, pred, hit });
+    return (cache[key] = { C, cm, pred, hit });
   }
   $("#cVars").innerHTML = VARS.map((v) => `<label><input type="checkbox" value="${v}" checked><code>${v.replace(/_/g, "_<wbr>")}</code></label>`).join("");
   const boxes = $$("#cVars input");
@@ -251,9 +250,6 @@ document.addEventListener("DOMContentLoaded", () => {
       R.cm.map((row, a) => { const n = row.reduce((x, y) => x + y, 0); return `<tr><th>${sw(a)}${a + 1} ${NAMES[a]}</th>${row.map((v, p) => `<td class="num${a === p ? " diag" : ""}">${mode === "n" ? v : pct(v / n, 0)}</td>`).join("")}</tr>`; }).join("") + "</tbody>";
     $("#cHit").textContent = pct(R.hit, 1);
     $("#cHitS").textContent = `${R.cm.reduce((t, row, k) => t + row[k], 0)} of 400 classified correctly`;
-    // out-of-sample bars
-    $("#cOos").innerHTML = R.oos.map((n, k) => `<div class="oos-row"><span>${sw(k)}${NAMES[k]}</span><div class="oos-bar"><i style="width:${n / 10}%;background:${COL[k]}"></i><b style="left:${100 * size[k] / SV.length}%" title="survey share"></b></div><span class="num">${n}</span></div>`).join("") +
-      `<p class="muted" style="font-size:.8rem;margin:.3rem 0 0">Bars: predicted members of 1 000 · tick: segment share in the survey.</p>`;
     // message
     const rp = R.cm.map((row, k) => row[k] / row.reduce((x, y) => x + y, 0));
     const easy = rp.indexOf(Math.max(...rp)), hard = rp.indexOf(Math.min(...rp));

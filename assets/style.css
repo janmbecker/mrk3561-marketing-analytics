@@ -744,12 +744,6 @@ table.t td.hi { font-weight: 700; color: var(--ink); background: var(--paper-2);
 @media (max-width: 820px) { .lab-cm { grid-template-columns: minmax(0, 1fr); } }
 table.cm4 th, table.cm4 td { white-space: nowrap; }
 table.cm4 td.diag { background: var(--good-soft); font-weight: 700; color: var(--good); }
-.oos { margin-top: .5rem; }
-.oos-row { display: grid; grid-template-columns: 9.5rem 1fr 2.6rem; gap: .6rem; align-items: center; font-size: .86rem; margin: .3rem 0; }
-.oos-row .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
-.oos-bar { position: relative; height: .9rem; background: var(--paper-2); border-radius: 4px; }
-.oos-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
-.oos-bar b { position: absolute; top: -.25rem; bottom: -.25rem; width: 2px; background: var(--ink); }
 .pbars { margin: .2rem 0 .6rem; }
 .pbar { display: grid; grid-template-columns: 10rem 1fr 3rem; gap: .6rem; align-items: center; font-size: .9rem; margin: .45rem 0; }
 .pbar > div { height: 1.1rem; background: var(--paper-2); border-radius: 5px; overflow: hidden; }
@@ -768,7 +762,7 @@ table.cm4 td.diag { background: var(--good-soft); font-weight: 700; color: var(-
 .offer-tot small { font-family: var(--sans); font-size: .78rem; font-weight: 500; color: var(--ink-3); margin-left: .4rem; }
 .offer p { font-size: .86rem; margin: .4rem 0 0; }
 .offer.picked { box-shadow: 0 0 0 2px var(--espresso); }
-@media (max-width: 640px) { .pbar { grid-template-columns: 7.5rem 1fr 2.6rem; font-size: .84rem; } .oos-row { grid-template-columns: 7.5rem 1fr 2.4rem; } }
+@media (max-width: 640px) { .pbar { grid-template-columns: 7.5rem 1fr 2.6rem; font-size: .84rem; } }
 .lecture .lab-cm { gap: 2rem; }
 /* Topic 3 in lecture view */
 .lecture #pChart .chart { max-height: 50vh; }
@@ -786,7 +780,6 @@ table.cm4 td.diag { background: var(--good-soft); font-weight: 700; color: var(-
 .lecture #clab > .widget-body > p.muted { font-size: .7rem !important; margin: .3rem 0 0; }
 .lecture #clab .kpis { margin-bottom: .4rem; }
 .lecture #clab .kpi .v { font-size: 1.7rem; }
-.lecture .oos-row { grid-template-columns: 8.5rem 1fr 2.4rem; margin: .15rem 0; font-size: .8rem; }
 .lecture #clab > .widget-body { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); column-gap: 2rem; }
 .lecture #clab > .widget-body > p.muted { display: none; }
 .lecture #cCoef { font-size: .76rem; }
@@ -802,3 +795,5 @@ table.cm4 td.diag { background: var(--good-soft); font-weight: 700; color: var(-
 .band table.t th { color: #fff; border-color: rgba(255, 255, 255, .3); }
 .band table.t td { border-color: rgba(255, 255, 255, .18); }
 .band table.t td b { color: #fff; }
+ol.qlist { margin: .2rem 0 0; padding-left: 1.2rem; }
+ol.qlist li { margin: .45rem 0; }

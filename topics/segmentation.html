@@ -44,15 +44,17 @@
 
     <div class="grid grid-2" style="margin-top:1.4rem">
       <div class="card">
-        <h3>Same demographics – different needs</h3>
-        <p><b>Ida</b>, 22, student, home café on campus, studies at Kaffebua for <b>4 hours</b> most afternoons: refills, a sandwich, a socket and a quiet table.</p>
-        <p><b>Jonas</b>, 22, student, same café, orders a cortado in the app and is gone in <b>3 minutes</b>.</p>
-        <details class="reveal"><summary>Would the same offer work for both?</summary><p>No. Ida would value a study pass (refills, reserved seats); Jonas would value fast pick-up and pre-ordering in the app. Their age, status and café are identical – so segments are formed on <b>needs</b>, not on demographics.</p></details>
-      </div>
-      <div class="card">
         <h3>The Kaffebua Klubben survey</h3>
         <p>Kaffebua sends the same offers to every app member and suspects that members come for very different reasons. It asks <b>400 members</b> how important 8 things are when they choose a café (1 = not important, 7 = very important), and links the answers to what the app records for every member: age, student, home café, app orders, spend and visits.</p>
-        <p class="muted" style="font-size:.9rem">Questions: which groups exist? Who belongs where – also among the 1 000 members who did not answer? Which segment should the next offer target? Data: <code>Kaffebua_segmentation_lecture_data.xlsx</code> (fictitious).</p>
+        <p class="muted" style="font-size:.9rem">Data: <code>Kaffebua_segmentation_lecture_data.xlsx</code> (fictitious) – load it into Enginius to reproduce the analysis.</p>
+      </div>
+      <div class="card">
+        <h3>The questions</h3>
+        <ol class="qlist">
+          <li><b>Which groups of members exist?</b> Cluster the 400 survey answers.</li>
+          <li><b>Who belongs where?</b> Predict the segment of members who did not answer – from the app data alone.</li>
+          <li><b>Which segment should the next offer target?</b> Weigh size, value, identifiability and fit.</li>
+        </ol>
       </div>
     </div>
   </div>
@@ -227,7 +229,7 @@
     <div class="widget w-explore" id="clab">
       <div class="widget-head"><span class="tag">Classification lab</span><h3>Estimate the model yourself – which descriptors find the segments?</h3></div>
       <div class="widget-body">
-        <p>Untick descriptors and the multinomial logit is re-estimated on the 400 survey members – watch the hit rate, the confusion matrix and the classification of the 1 000 other members.</p>
+        <p>Untick descriptors and the multinomial logit is re-estimated on the 400 survey members – watch the coefficients, the hit rate and the confusion matrix.</p>
         <div class="checks" id="cVars"></div>
         <div class="btn-row">
           <button class="btn small" id="cAll" data-reset>All six descriptors</button>
@@ -248,8 +250,6 @@
               <div class="kpi hl"><div class="l"><span class="term" data-t="hitseg">Hit rate</span></div><div class="v" id="cHit">–</div><div class="s" id="cHitS">of 400 classified correctly</div></div>
               <div class="kpi"><div class="l"><span class="term" data-t="chance">Chance level</span></div><div class="v">31.0%</div><div class="s">always predict the largest segment</div></div>
             </div>
-            <b style="font-size:.95rem">Out-of-sample: 1 000 members not in the survey</b>
-            <div id="cOos" class="oos"></div>
           </div>
         </div>
       </div>
@@ -340,19 +340,11 @@
   <div class="wrap">
     <div class="grid grid-2">
       <div>
-        <h2>Segments or individuals?</h2>
-        <div class="table-scroll">
-        <table class="t" style="font-size:.88rem">
-          <thead><tr><th></th><th>Segmentation (Topic 3)</th><th>Individual targeting (Topic 2)</th></tr></thead>
-          <tbody>
-            <tr><td><b>Question</b></td><td>Which groups share needs?</td><td>Will this customer respond – and is it worth it?</td></tr>
-            <tr><td><b>Outcome</b></td><td>Segment membership (unknown, found by clustering)</td><td>Observed response</td></tr>
-            <tr><td><b>Data</b></td><td>Survey of a sample + descriptors for all</td><td>Past campaign data for all</td></tr>
-            <tr><td><b>Main use</b></td><td>Products, offers, positioning, communication</td><td>Whom to contact, one campaign at a time</td></tr>
-          </tbody>
-        </table>
-        </div>
-        <p style="font-size:.92rem">Same model family: logistic regression for two outcomes, multinomial logit for several segments. In practice they are combined – segments shape the offer, individual scores decide whom to send it to. Segments also change: customers move between them (student → commuter), so re-run and re-classify regularly.</p>
+        <h2>What to keep in mind</h2>
+        <p><b>Segments or individuals?</b> Segmentation finds groups that share needs – it shapes products, offers, positioning and communication. Individual targeting (Topic 2) predicts each customer’s response to one campaign. Same model family – logistic regression for two outcomes, multinomial logit for several segments – and in practice they are combined: segments shape the offer, individual scores decide whom to send it to.</p>
+        <p><b>Needs come from a sample:</b> only the survey members reveal what they want. The descriptors carry the segments to everyone else – but only as well as the classification allows. A segment that is hard to identify (deal hunters, 56%) is hard to target.</p>
+        <p><b>Segments change:</b> customers move between segments (student → commuter). Re-run the segmentation and re-classify customers regularly – customer migration and value over time follow in Topic 5 (CLV).</p>
+        <p><b>In practice:</b> many firms segment on behaviour from purchase and app data – no survey needed, but no needs either. Latent-class models and machine-learning clustering are more flexible – but the logic stays: collect, cluster, classify, select.</p>
       </div>
       <div>
         <h2>Key takeaways</h2>
