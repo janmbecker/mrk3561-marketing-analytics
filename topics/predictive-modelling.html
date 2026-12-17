@@ -93,9 +93,9 @@
       <div>
         <h3>The logistic regression in two steps</h3>
         <p>1. Compute a linear <b><span class="term" data-t="u">utility</span></b> (log-odds) from the coefficients and predictors:</p>
-        <div class="formula">U = b<sub>0</sub> + b<sub>1</sub>x<sub>1</sub> + b<sub>2</sub>x<sub>2</sub> + …</div>
+        <div class="formula"><math displaystyle="true"><mi>U</mi><mo>=</mo><msub><mi>b</mi><mn>0</mn></msub><mo>+</mo><msub><mi>b</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>b</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mi>…</mi></math></div>
         <p>2. Transform the utility into a <b>probability</b> between 0 and 1:</p>
-        <div class="formula">p = exp(U) / (1 + exp(U)) = 1 / (1 + exp(−U))</div>
+        <div class="formula"><math displaystyle="true"><mi>p</mi><mo>=</mo><mfrac><mrow><mi>exp</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>U</mi><mo stretchy="false" lspace="0" rspace="0">)</mo></mrow><mrow><mn>1</mn><mo>+</mo><mrow><mi>exp</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>U</mi><mo stretchy="false" lspace="0" rspace="0">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mrow><mi>exp</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>U</mi></mrow><mo stretchy="false" lspace="0" rspace="0">)</mo></mrow></mrow></mfrac></math></div>
         <p style="font-size:.92rem">The probability follows an S-shape. A coefficient changes the <em>utility</em> by a constant amount – but the change in <em>probability</em> depends on where on the curve the customer is.</p>
       </div>
       <div>

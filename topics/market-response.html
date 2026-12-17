@@ -203,7 +203,8 @@
     <h3 class="sub-head"><span class="step-name">2b</span> Compare and trust</h3>
     <h4 style="margin-top:0">Comparing drivers: realistic changes or elasticities</h4>
     <p>Coefficients are in different units, so compare <b>realistic changes</b> (a 5 NOK price cut ≈ +197 cups; 5 000 NOK more ads ≈ +161 cups; 5 more seats ≈ +141 cups) – or use a unit-free measure, the <b><span class="term" data-t="eps">elasticity</span></b>: the % change in sales for a 1% change in the driver.</p>
-    <div class="formula">ε = b · <span style="font-size:.9em">x̄</span> / <span style="font-size:.9em">ȳ</span> &nbsp;&nbsp;<span class="muted" style="font-size:.85rem;font-family:var(--sans)">(in a linear model the elasticity changes along the line – evaluate it at the means or at current levels)</span></div>
+    <div class="formula"><math displaystyle="true"><mi>ε</mi><mo>=</mo><mi>b</mi><mo>·</mo><mfrac><mover><mi>x</mi><mo>‾</mo></mover><mover><mi>y</mi><mo>‾</mo></mover></mfrac></math></div>
+    <p class="muted" style="font-size:.88rem;margin-top:-.5rem">In a linear model the elasticity changes along the line – evaluate it at the means or at current levels.</p>
 
     <div class="widget w-explore">
       <div class="widget-head"><span class="tag">Calculator</span><h3>Elasticity along the demand line</h3></div>
@@ -344,12 +345,12 @@
       </div>
       <div class="card">
         <h3>The optimal price</h3>
-        <div class="formula" style="font-size:1rem">p* = ½ · (c − a / b)</div>
+        <div class="formula" style="font-size:1rem"><math displaystyle="true"><msup><mi>p</mi><mo>*</mo></msup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>·</mo><mo>(</mo><mi>c</mi><mo>−</mo><mfrac><mi>a</mi><mi>b</mi></mfrac><mo>)</mo></math></div>
         <p style="font-size:.92rem">c = unit cost (15), b = price coefficient (−39.35), a = predicted cups without the price term. Higher baseline demand → higher optimal price. Live: <b id="optLive">–</b></p>
       </div>
       <div class="card">
         <h3>Wright’s theorem: the ad budget</h3>
-        <div class="formula" style="font-size:1rem">A* = ε · G</div>
+        <div class="formula" style="font-size:1rem"><math displaystyle="true"><msup><mi>A</mi><mo>*</mo></msup><mo>=</mo><mi>ε</mi><mo>·</mo><mi>G</mi></math></div>
         <p style="font-size:.92rem">Advertising elasticity × gross profit (margin × cups). At 55 NOK: 0.182 × 86 089 ≈ <b>15 640 NOK</b> – spend more than today’s 12 500. Live: <b id="wrightLive">–</b></p>
       </div>
     </div>

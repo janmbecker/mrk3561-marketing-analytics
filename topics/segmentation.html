@@ -216,9 +216,9 @@
     <div class="grid grid-2">
       <div>
         <p>A <b><span class="term" data-t="mnl">multinomial logit</span></b> – the logistic regression of Topic 2 with more than two outcomes. Each segment gets its own utility from the same descriptors:</p>
-        <div class="formula">U<sub>s</sub> = b<sub>0s</sub> + b<sub>1s</sub>·age + b<sub>2s</sub>·app_orders + …</div>
-        <div class="formula">p(s) = exp(U<sub>s</sub>) / [exp(U<sub>1</sub>) + exp(U<sub>2</sub>) + exp(U<sub>3</sub>) + exp(U<sub>4</sub>)]</div>
-        <p style="font-size:.92rem">The four probabilities sum to 100%; each member is assigned to the segment with the highest probability.</p>
+        <div class="formula"><math displaystyle="true"><msub><mi>U</mi><mi>s</mi></msub><mo>=</mo><msub><mi>b</mi><mrow><mn>0</mn><mi>s</mi></mrow></msub><mo>+</mo><msub><mi>b</mi><mrow><mn>1</mn><mi>s</mi></mrow></msub><mo>·</mo><mtext>age</mtext><mo>+</mo><msub><mi>b</mi><mrow><mn>2</mn><mi>s</mi></mrow></msub><mo>·</mo><mtext>app_orders</mtext><mo>+</mo><mi>…</mi></math></div>
+        <div class="formula"><math displaystyle="true"><mi>p</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>s</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo>=</mo><mfrac><mrow displaystyle="true"><mi>exp</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><msub><mi>U</mi><mi>s</mi></msub><mo stretchy="false" lspace="0" rspace="0">)</mo></mrow><mrow displaystyle="true"><munderover><mo movablelimits="false">∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mn>4</mn></munderover><mi>exp</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><msub><mi>U</mi><mi>k</mi></msub><mo stretchy="false" lspace="0" rspace="0">)</mo></mrow></mfrac></math></div>
+        <p style="font-size:.92rem">The denominator adds exp(U) over all four segments, so the four probabilities sum to 100%; each member is assigned to the segment with the highest probability.</p>
       </div>
       <div class="card tinted">
         <p style="margin-top:0"><b>Baseline vs. centred coefficients.</b> Enginius fixes one segment at 0 (the <span class="term" data-t="baseline">baseline</span>, here study campers) and compares every segment with it. We <b>centre</b> them: per descriptor, add the 0 and subtract the row mean. Each coefficient then compares a segment with the <b>average segment</b>, and you can read along a row: the largest value shows which segment the descriptor points to. The probabilities are identical.</p>
