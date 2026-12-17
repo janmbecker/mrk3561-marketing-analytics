@@ -107,6 +107,14 @@
     baseline: "Baseline segment: the segment whose coefficients are fixed at 0. Every other coefficient compares a segment with it; a different baseline changes the coefficients, not the probabilities.",
     hitseg: "Hit rate: the share of members whose predicted segment (highest probability) equals their segment from the cluster analysis.",
     chance: "Chance level: the hit rate of always predicting the largest segment (here study campers, 124 of 400 = 31%). A useful model must beat it clearly.",
+    frame: "Frame of reference: the set of competitors customers compare the brand with. It decides which brands go on the map.",
+    pod: "Point of difference: an attribute on which customers should see the brand as different (and better). It must be relevant, credible, deliverable and hard to copy.",
+    pop: "Point of parity: an attribute on which the brand only needs to match competitors – a basic requirement of the category.",
+    mds: "Multidimensional scaling: places brands on a map so that the distances match their (dis)similarities as well as possible. The axes have no names.",
+    pca: "Principal component analysis: turns many correlated attributes into a few uncorrelated dimensions (principal components) that keep as much of the variance as possible.",
+    varexp: "Variance explained: the share of the information (variance) in the standardized attribute table that a dimension keeps. The shares of all dimensions add up to 100%.",
+    loading: "Loading: the correlation of an attribute with a dimension (−1 to 1). Large absolute loadings (about 0.6 and more) name the dimension.",
+    prefvec: "Preference vector: the direction on the map in which a segment’s preference increases (vector model: more is always better). Estimated by regressing preferences on the map coordinates.",
   };
   let tipN = 0;
   function initTerms(root = document) {

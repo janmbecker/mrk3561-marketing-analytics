@@ -9,15 +9,343 @@
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body data-root="../" data-page="perceptual-mapping">
+
 <section class="hero topic-hero">
   <div class="wrap">
-    <div class="crumbs"><a href="../index.html">Home</a> / Topic 4 · Sessions 8–9 · WR 4</div>
+    <div class="crumbs"><a href="../index.html">Home</a> / Topic 4 · Principal component analysis · Sessions 8–9 · WR 4</div>
     <h1>Perceptual and preference mapping</h1>
-    <p class="lead">How do customers see our brand compared with competitors?</p>
-    <div class="callout accent w-narrow"><p><b>Coming soon.</b> The interactive page for this topic will be published before the theory session (10.03.2027). Until then, find the slides and readings in the session module on Canvas.</p></div>
-    <p><a href="../index.html">← Back to the course overview</a></p>
+    <p class="lead">How do customers see our brand compared with competitors – and where do we want to be? Ask 300 coffee drinkers how they see Kaffebua and six competitors, turn 56 average ratings into one map, add what each segment wants – and choose a new position.</p>
+    <div class="steps">
+      <a class="step" href="#design"><span class="n">1</span><b>Design</b><span>Against whom, on what?</span></a>
+      <a class="step" href="#collect"><span class="n">2</span><b>Collect</b><span>Which data do we need?</span></a>
+      <a class="step" href="#map"><span class="n">3</span><b>Map</b><span>What does the market look like?</span></a>
+      <a class="step" href="#decide"><span class="n">4</span><b>Decide</b><span>Where should Kaffebua move?</span></a>
+    </div>
   </div>
 </section>
+
+<!-- ============ WHY ============ -->
+<section class="block" id="why">
+  <div class="wrap">
+    <h2>From segments to positioning</h2>
+    <p class="lead">In Topic 3 Kaffebua found four segments and decided whom to serve. Knowing the needs is not enough: customers choose between places, so we also need to know <b>how they see us compared with competitors</b> on the needs they care about – and where there is room for a distinct, relevant position.</p>
+    <div class="table-scroll">
+    <table class="t w-wide">
+      <thead><tr><th></th><th>Segmentation</th><th>Targeting</th><th>Positioning</th></tr></thead>
+      <tbody>
+        <tr><td><b>Question</b></td><td>Which groups of customers exist?</td><td>Which segments do we serve – and how do we find them?</td><td>How do customers see us compared with competitors – and where do we want to be?</td></tr>
+        <tr><td><b>Kaffebua</b></td><td>Four segments from the needs survey</td><td>Classify members from the app data</td><td>Today: a map of seven coffee places</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="grid grid-2 mt-m">
+      <div class="card">
+        <h3>The Kaffebua positioning study</h3>
+        <p>Before it changes its offer, Kaffebua asks <b>300 coffee drinkers</b> to rate Kaffebua and six competitor types – a specialty roaster, an international chain, a bakery café, petrol-station coffee, the campus canteen and a convenience kiosk – on the <b>8 needs from Topic 3</b> (1–7). They also say how likely they are to visit each place in the next two weeks (1–10), and we know each respondent’s segment.</p>
+        <p class="muted note">Data: <code>Kaffebua_positioning_lecture_data.xlsx</code> (fictitious; sheets <code>perceptions</code> and <code>preferences</code>) – load it into Enginius to reproduce the maps on this page.</p>
+      </div>
+      <div class="card">
+        <h3>The questions</h3>
+        <ol class="qlist">
+          <li><b>Who competes with whom?</b> Which places do coffee drinkers see as similar to Kaffebua?</li>
+          <li><b>On which dimensions?</b> What separates the places – and how many dimensions do we need?</li>
+          <li><b>Where should Kaffebua move – and for which segment?</b> Link the map to what each segment wants.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEP 1 DESIGN ============ -->
+<section class="block" id="design">
+  <div class="wrap">
+    <div class="step-head"><span class="big">1</span><div><h2><span class="step-name">Design:</span> Against whom, on what?</h2></div></div>
+    <p class="lead">Positioning happens in the minds of customers; differentiation is what we do to the offering to get there.</p>
+    <div class="grid grid-2">
+      <div class="card"><h3>Positioning</h3><p>Deciding how the brand should be <b>perceived by the target segment</b> – a distinct, important and sustainable position in customers’ minds. Why should they choose us and not a competitor?</p></div>
+      <div class="card"><h3>Differentiation</h3><p>Creating tangible or intangible <b>differences on attributes</b> between our offering and the main competitors – on something that is <b>relevant to the customer</b>.</p></div>
+    </div>
+
+    <h3 class="sub-head"><span class="step-name">1a</span> Elements of a positioning strategy</h3>
+    <div class="grid grid-3">
+      <div class="card"><h3><span class="term" data-t="frame">Frame of reference</span></h3><p>Against which competitors should customers compare us? It decides which places go on the map.</p></div>
+      <div class="card"><h3><span class="term" data-t="pod">Points of difference</span></h3><p>What should customers see as different about us? Relevant, credible, deliverable – and hard to copy.</p></div>
+      <div class="card"><h3><span class="term" data-t="pop">Points of parity</span></h3><p>Where must we match competitors? Basic requirements of the category – being worse hurts, being better barely helps.</p></div>
+    </div>
+
+    <div class="widget w-quiz">
+      <div class="widget-head"><span class="tag quiz">Quiz</span><h3>Point of difference or point of parity?</h3></div>
+      <div class="widget-body">
+        <p>Kaffebua competes with the international chain. Which of these should be a point of difference, which a point of parity?</p>
+        <div class="sorter" data-choices="Point of difference|Point of parity">
+          <div class="item" data-answer="Point of parity" data-why="A basic requirement of the category – customers simply expect it.">Card and mobile payment at every till</div>
+          <div class="item" data-answer="Point of parity" data-why="Match the closest competitor: being worse would hurt, being better barely helps against the chain.">Coffee at least as good as the chain’s</div>
+          <div class="item" data-answer="Point of difference" data-why="A point of difference – if study campers are the target. For other segments it is irrelevant.">Quiet study zone with a socket at every table</div>
+          <div class="item" data-answer="Point of difference" data-why="A point of difference – if it is relevant (connoisseurs) and credible. A difference nobody wants is worthless: that is why we link perceptions to preferences in step 3.">Beans roasted in Oslo, traceable to the farm</div>
+        </div>
+      </div>
+    </div>
+    <p>It depends on the target segment and the frame of reference. The design of a positioning study follows from it: choose the <b>competitors</b> customers compare us with, and the <b>attributes</b> that matter to the target segment – for Kaffebua, the eight needs from the segmentation survey.</p>
+  </div>
+</section>
+
+<!-- ============ STEP 2 COLLECT ============ -->
+<section class="block" id="collect">
+  <div class="wrap">
+    <div class="step-head"><span class="big">2</span><div><h2><span class="step-name">Collect:</span> Which data do we need?</h2></div></div>
+    <p class="lead">Perceptions usually matter more for choice than objective attribute levels – a phone with a 40-megapixel camera is not necessarily <em>seen</em> as having the better camera. And managers often see their own brand differently from their customers.</p>
+    <div class="grid grid-2">
+      <div class="card"><h3>Attribute ratings</h3><p>Every respondent rates every brand on every attribute (“How well does <em>cosy atmosphere</em> describe the bakery café?”, 1–7). The <b>averages</b> form an <b>attribute × brand</b> table – the input for principal component analysis.</p></div>
+      <div class="card"><h3>Similarity ratings</h3><p>Every respondent rates how similar each <b>pair</b> of brands is (1–10). Seven places give 21 pairs; the averages form a <b>brand × brand</b> table – the input for multidimensional scaling.</p></div>
+    </div>
+    <p>Both are collected per customer and <b>aggregated to the brand level</b>: the map is drawn from the averages. For a <b>preference map</b> we also need preferences – here the likelihood to visit each place – and, to compare segments, each respondent’s segment.</p>
+
+    <h3 class="sub-head"><span class="step-name">2a</span> The Kaffebua perception data</h3>
+    <div class="table-scroll">
+    <table class="t perc" id="percTable"></table>
+    </div>
+    <p class="note"><span class="sw-hi" aria-hidden="true"></span> ≥ 5.5 (describes the place well) · <span class="sw-lo" aria-hidden="true"></span> ≤ 2.5. Averages of 300 respondents. Roaster = specialty roaster, chain = international chain, bakery = bakery café, kiosk = convenience kiosk.</p>
+
+    <div class="widget w-explore" id="twox">
+      <div class="widget-head"><span class="tag">Explore</span><h3>Any two attributes: draw a 2 × 2 map</h3></div>
+      <div class="widget-body widget-cols">
+        <div>
+          <p class="mt-0">The simplest perceptual map takes two attributes as axes. Pick any pair – which places look similar, and does that hold on the other attributes?</p>
+          <div class="control"><label for="tX">Horizontal axis</label><select id="tX"></select></div>
+          <div class="control"><label for="tY">Vertical axis</label><select id="tY"></select></div>
+          <div class="kpis" aria-live="polite">
+            <div class="kpi"><div class="l">Correlation</div><div class="v" id="tR">–</div><div class="s">between the two attributes (7 places)</div></div>
+            <div class="kpi hl"><div class="l">Possible 2 × 2 maps</div><div class="v">28</div><div class="s">with 8 attributes (8 × 7 / 2)</div></div>
+          </div>
+          <div class="msg" id="tMsg" role="status"></div>
+        </div>
+        <div><div id="tChart"></div></div>
+      </div>
+    </div>
+    <p>Each 2 × 2 map shows two of eight attributes, many attributes move together (and would show the same picture again and again), and the two axes are rarely uncorrelated. We need <b>one map that uses all attributes at once</b>.</p>
+  </div>
+</section>
+
+<!-- ============ STEP 3 MAP ============ -->
+<section class="block" id="map">
+  <div class="wrap">
+    <div class="step-head"><span class="big">3</span><div><h2><span class="step-name">Map:</span> What does the market look like?</h2></div></div>
+    <p class="lead">Dimension-reduction methods map many attributes onto two or three dimensions – close points are seen as similar, distant points as different.</p>
+    <div class="grid grid-2">
+      <div class="card"><h3><span class="term" data-t="mds">Multidimensional scaling</span> (MDS)</h3><p>Starts from <b>similarities</b>: places the brands so that the distances on the map match the dissimilarities as well as possible. The dimensions have no names – MDS shows who competes with whom, not why.</p></div>
+      <div class="card"><h3><span class="term" data-t="pca">Principal component analysis</span> (PCA)</h3><p>Starts from <b>attribute ratings</b>: turns many correlated attributes into a few uncorrelated (orthogonal) dimensions that keep as much of the information as possible. We also learn how each attribute relates to the dimensions – so the attributes go on the map too. Used in Enginius.</p></div>
+    </div>
+    <p>PCA gives two results we need: the <span class="term" data-t="varexp">variance explained</span> by each dimension (how much information it keeps) and the <span class="term" data-t="loading">loadings</span> (the correlation of each attribute with each dimension).</p>
+
+    <div class="widget w-quiz">
+      <div class="widget-head"><span class="tag quiz">Quiz</span><h3>Which place is Kaffebua’s closest competitor?</h3></div>
+      <div class="widget-body">
+        <p>PCA on the 8 × 7 table of average perceptions puts the seven places on a map (the first map in the explorer below). Close together = perceived as similar. Which place is closest to Kaffebua?</p>
+        <div class="quiz" data-mode="single">
+          <button class="opt" data-why="No – the roaster is 0.94 away: far out on the premium side, ahead of Kaffebua on coffee quality, sustainability and atmosphere.">The specialty roaster</button>
+          <button class="opt" data-correct data-why="Correct – the chain is only 0.36 away. Both sit near the middle of the map, without a strong profile. Kiosk and petrol station form a ‘quick and cheap’ group; the roaster stands apart; canteen and bakery are on their own in the lower half.">The international chain</button>
+          <button class="opt" data-why="No – the bakery is 1.42 away, in the lower half (food, a place to sit). It looked close on the 2 × 2 map of price and quality – but differs on food, speed and the app.">The bakery café</button>
+          <button class="opt" data-why="No – petrol-station coffee is 1.62 away, in the ‘quick and cheap’ corner with the kiosk.">Petrol-station coffee</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="widget w-explore" id="pmap">
+      <div class="widget-head"><span class="tag">Explore</span><h3>The perceptual map: read it with projections</h3></div>
+      <div class="widget-body widget-cols">
+        <div>
+          <p class="mt-0">Points are places, arrows are attributes. A place far out in an arrow’s direction scores high on it. Pick an attribute: predict the ranking first, then compare the map with the data.</p>
+          <div class="toggle-row ctl-row">
+            <span class="ctl-label">Show:</span>
+            <div class="seg" id="pmShow"><button data-v="places">Places only</button><button data-v="all" class="on">Places + attributes</button></div>
+          </div>
+          <div class="btn-row" id="pmAttr" role="group" aria-label="Project onto an attribute"></div>
+          <div class="msg" id="pmMsg" role="status"></div>
+          <div class="table-scroll"><table class="t" id="pmTable"></table></div>
+        </div>
+        <div>
+          <div id="pmChart"></div>
+          <p class="muted note-s">PCA on the standardized averages, computed in your browser. Enginius may draw a mirror image (an axis flipped) – it means the same.</p>
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card tinted"><b>Project, don’t measure the distance to the tip.</b> Extend the arrow through the origin and drop a perpendicular line from each place onto it; the further along the arrow, the higher the score. The angle between two arrows reflects their correlation: same direction = correlated, opposite = negatively correlated.</div>
+      <div class="card tinted"><b>Short arrows: check the data.</b> Arrow length shows how well the two dimensions represent an attribute. Coffee quality (1.00) is shown almost perfectly; place to sit and work (0.77) and app ordering (0.68) lie partly in a third dimension – the map ranking can be wrong.</div>
+    </div>
+
+    <h3 class="sub-head"><span class="step-name">3a</span> Name the dimensions</h3>
+    <div class="widget w-quiz" id="dimq">
+      <div class="widget-head"><span class="tag quiz">Quiz</span><h3>Which dimension does each attribute describe?</h3></div>
+      <div class="widget-body">
+        <p>Loadings = correlation of the attribute with the dimension. An attribute describes a dimension if |loading| ≥ 0.6 – look at the sign too.</p>
+        <div class="table-scroll"><table class="t w-narrow" id="loadTable"></table></div>
+        <div class="sorter mt-m" data-choices="Dimension I|Dimension II">
+          <div class="item" data-answer="Dimension I" data-why="0.96 on Dimension I – one of the attributes that define the premium side.">Coffee quality</div>
+          <div class="item" data-answer="Dimension I" data-why="−0.78 on Dimension I (negative: the cheap side). −0.55 on Dimension II is below the 0.6 rule.">Low prices</div>
+          <div class="item" data-answer="Dimension I" data-why="−0.95 on Dimension I: fast service is on the opposite side of quality.">Fast service</div>
+          <div class="item" data-answer="Dimension II" data-why="−0.61 on Dimension II (0.47 on Dimension I) – the ‘stay’ side.">Place to sit and work</div>
+          <div class="item" data-answer="Dimension II" data-why="−0.71 on Dimension II – the ‘stay and eat’ side.">Food</div>
+          <div class="item" data-answer="Dimension I" data-why="0.98 on Dimension I.">Sustainability</div>
+          <div class="item" data-answer="Dimension I" data-why="0.97 on Dimension I.">Cosy atmosphere</div>
+          <div class="item" data-answer="Dimension II" data-why="0.64 on Dimension II – the take-away side.">App ordering</div>
+        </div>
+        <details class="reveal"><summary>Show our names for the two dimensions</summary>
+          <p><b>Dimension I (59%): premium experience ↔ quick and cheap.</b> + coffee quality, sustainability, atmosphere; − fast service, low prices.</p>
+          <p><b>Dimension II (21%): take-away ↔ stay and eat.</b> + app ordering; − food, place to sit and work.</p>
+          <p class="muted note">Other names are fine if they summarize the same attributes: the names are interpretations – PCA only gives the loadings. Kaffebua sits slightly on the premium and slightly on the take-away side: no clear profile.</p>
+        </details>
+      </div>
+    </div>
+
+    <h3 class="sub-head"><span class="step-name">3b</span> How many dimensions?</h3>
+    <div class="widget w-turn" id="scree">
+      <div class="widget-head"><span class="tag turn">Your turn</span><h3>How many dimensions would you keep?</h3></div>
+      <div class="widget-body widget-cols">
+        <div>
+          <p class="mt-0">Share of the variance in the 8 × 7 perception table explained by each dimension. With 7 places there are at most 6. Keep dimensions until the next one adds little – as in the elbow plot of Topic 3.</p>
+          <div class="guess" id="sGuess">
+            <b id="sGuessQ">Your choice: how many dimensions?</b>
+            <div class="btn-row" role="group" aria-labelledby="sGuessQ">
+              <button class="btn ghost small" data-d="1">1</button>
+              <button class="btn ghost small" data-d="2">2</button>
+              <button class="btn ghost small" data-d="3">3</button>
+            </div>
+            <p class="guess-result" id="sGuessRes" role="status"></p>
+            <button type="button" class="linkish" id="sGuessReset" data-reset hidden>Choose again</button>
+          </div>
+        </div>
+        <div><div id="sChart"></div></div>
+      </div>
+    </div>
+
+    <h3 class="sub-head"><span class="step-name">3c</span> Add preferences: what do the segments want?</h3>
+    <p>The perceptual map shows how customers <em>see</em> the places – not which attributes drive their <em>choice</em>. Kaffebua has the best app of all places, but do customers choose a café because of its app? A point of difference nobody wants is worthless, so we link the map to preferences.</p>
+    <div class="table-scroll">
+    <table class="t" id="prefTable"></table>
+    </div>
+    <p class="note">Mean likelihood to visit in the next two weeks (1 = certainly not, 10 = certainly); ★ = the segment’s favourite. No segment has Kaffebua as its favourite – it is everybody’s second or third choice: stuck in the middle.</p>
+
+    <div class="widget w-explore" id="jmap">
+      <div class="widget-head"><span class="tag">Explore</span><h3>The joint map: perceptions and preferences</h3></div>
+      <div class="widget-body widget-cols">
+        <div>
+          <p class="mt-0">Each coloured arrow is a segment’s <span class="term" data-t="prefvec">preference vector</span>: the direction in which its likelihood to visit increases. Pick a segment to project the places onto its arrow.</p>
+          <div class="btn-row" id="jSeg" role="group" aria-label="Segment"></div>
+          <div class="msg" id="jMsg" role="status"></div>
+          <div class="table-scroll"><table class="t" id="jTable"></table></div>
+        </div>
+        <div>
+          <div id="jChart"></div>
+          <p class="muted note-s">One arrow per segment, all drawn at the same length: here the arrow length has no meaning. Enginius draws a vector per respondent or segment, with length = how well the map explains the preferences.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="widget w-quiz">
+      <div class="widget-head"><span class="tag quiz">Quiz</span><h3>Which statements are correct? (select all that apply)</h3></div>
+      <div class="widget-body quiz" data-mode="multi">
+        <button class="opt" data-correct data-why="Correct – the connoisseur arrow points at the roaster, which is far out on coffee quality and sustainability (8.9 likelihood to visit).">Connoisseurs prefer the roaster because it is perceived as high on coffee quality and sustainability.</button>
+        <button class="opt" data-why="No – every segment prefers a competitor. Kaffebua: 5.1 (grab-and-go), 5.0 (deal hunters), 5.7 (study campers), 5.8 (connoisseurs).">Kaffebua is the first choice of at least one segment.</button>
+        <button class="opt" data-correct data-why="Correct – deal hunters rate the kiosk 7.5 and the petrol station 7.0 (the canteen 6.9); their arrow points between kiosk and petrol station.">Deal hunters’ preferences point towards the kiosk and the petrol station.</button>
+        <button class="opt" data-correct data-why="Correct – but this moves Kaffebua towards the kiosk and the chain: a crowded corner.">Moving Kaffebua towards fast service and app ordering would make it more attractive to grab-and-go commuters.</button>
+        <button class="opt" data-why="No – segment size is not in the map. In Enginius the arrow length shows how well the two dimensions explain the preferences (fit, not size).">The longer a segment’s arrow, the larger the segment.</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEP 4 DECIDE ============ -->
+<section class="block" id="decide">
+  <div class="wrap">
+    <div class="step-head"><span class="big">4</span><div><h2><span class="step-name">Decide:</span> Where should Kaffebua move?</h2></div></div>
+    <p class="lead">A good position is <b>relevant</b> (a segment wants it), <b>free</b> (no strong competitor owns it), <b>credible</b> and <b>affordable</b> for us. There are four ways to change a position:</p>
+    <div class="grid grid-2">
+      <div class="card"><h3>1 · Move our own place</h3><p>Change real attributes (a study zone, new beans) or the perceptions of them (communication) – the point moves on the map. The most common option.</p></div>
+      <div class="card"><h3>2 · Change what matters</h3><p>Make an attribute more important to customers (e.g., sustainability) – the preference arrows turn.</p></div>
+      <div class="card"><h3>3 · Add a new attribute</h3><p>Introduce a dimension nobody owns yet (e.g., a members’ study pass) – a new axis on the map.</p></div>
+      <div class="card"><h3>4 · Reposition competitors</h3><p>Change how customers see others (comparative advertising) – their points move.</p></div>
+    </div>
+
+    <div class="widget w-turn" id="move">
+      <div class="widget-head"><span class="tag turn">Your turn</span><h3>Which position should Kaffebua choose?</h3></div>
+      <div class="widget-body">
+        <div class="offers" id="mOpts"></div>
+        <div class="guess" id="mGuess">
+          <b id="mGuessQ">Vote first: which position would you choose?</b>
+          <div class="btn-row" role="group" aria-labelledby="mGuessQ">
+            <button class="btn ghost small" data-m="A">A: Coffee lab</button>
+            <button class="btn ghost small" data-m="B">B: Study lounge</button>
+            <button class="btn ghost small" data-m="C">C: Fast lane</button>
+          </div>
+          <p class="guess-result" id="mGuessRes" role="status"></p>
+          <button type="button" class="linkish" id="mGuessReset" data-reset hidden>Vote again</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="widget w-explore" id="sim">
+      <div class="widget-head"><span class="tag">Simulator</span><h3>Move Kaffebua on the map</h3></div>
+      <div class="widget-body widget-cols">
+        <div>
+          <p class="mt-0">How would customers see Kaffebua after the move? Start from an option, then change the perceptions yourself (1–7). The map’s axes stay fixed; Kaffebua’s new profile is projected onto them.</p>
+          <div class="btn-row" role="group" aria-label="Kaffebua’s perceptions">
+            <button class="btn small" data-p="now">Today</button>
+            <button class="btn ghost small" data-p="A">A: Coffee lab</button>
+            <button class="btn ghost small" data-p="B">B: Study lounge</button>
+            <button class="btn ghost small" data-p="C">C: Fast lane</button>
+          </div>
+          <div class="sliders" id="mSliders"></div>
+        </div>
+        <div>
+          <div id="mChart"></div>
+          <div class="table-scroll"><table class="t" id="mTable"></table></div>
+          <p class="muted note-s" id="mNote"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Before you decide: what the map does not tell you</h3>
+      <ul class="tight">
+        <li><b>It is static.</b> Perceptions change and competitors react – redo the study regularly, especially after a change.</li>
+        <li><b>No costs, no feasibility.</b> Some perceptions are too hard or too costly to change.</li>
+        <li><b>It is a summary.</b> Two dimensions keep 80% of the information; check short arrows and the data before a decision. You need about 5 to 8 brands for the method to be useful.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUTLOOK + TAKEAWAYS ============ -->
+<section class="block band" id="outlook">
+  <div class="wrap">
+    <div class="grid grid-2">
+      <div>
+        <h2>What to keep in mind</h2>
+        <p><b>Perceptions, not facts:</b> the map shows how customers see the places – which can differ from objective attributes and from how managers see their own brand. Communication can move a point without changing the product, and vice versa.</p>
+        <p><b>Relevant and free:</b> the perceptual map alone shows where there is room; only the preferences show whether anyone wants to be there. The joint map combines both – but it is a summary: check the data before you decide.</p>
+        <p><b>Maps from online data:</b> brands that consumers mention together in forum posts or reviews are perceived as similar – a map from text instead of a survey, cheap to repeat. Language models can even answer the perception survey and agree with human maps in most comparisons – useful to design a study, but they say little about your own customers or a local place like Kaffebua.</p>
+        <p><b>In Enginius:</b> the same four steps – design, collect, map, decide – in the workshop on the Heineken case (WR 4).</p>
+      </div>
+      <div>
+        <h2>Key takeaways</h2>
+        <ol class="takeaways">
+          <li><span><b>Design.</b> Positioning is how the target segment sees us compared with competitors; choose the frame of reference and attributes that matter. Points of difference must be relevant, credible and hard to copy; points of parity good enough.</span></li>
+          <li><span><b>Collect.</b> Perceptual maps use perceptions – attribute ratings or similarities – aggregated to the brand level; preference maps add likelihood to buy or visit, per segment.</span></li>
+          <li><span><b>Map.</b> PCA turns many correlated attributes into a few uncorrelated dimensions. Read the map: close points = competitors, project places onto arrows, short arrows = check the data, name the axes from the loadings, keep dimensions until the next adds little.</span></li>
+          <li><span><b>Decide.</b> Preference vectors show what each segment wants; choose a position that is relevant, free, credible and affordable.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="callout accent mt-l">
+      <p><b>Next:</b> Session 9 (17.03.) – workshop on perceptual and preference mapping in Enginius (WR 4). Before class, read the case study <em>Heineken in Spain</em> on Canvas. Warm-up: load <code>Kaffebua_positioning_lecture_data.xlsx</code> into Enginius and reproduce the map on this page. <a href="segmentation.html">← Back to Topic 3</a></p>
+    </div>
+  </div>
+</section>
+
 <script src="../assets/common.js"></script>
+<script src="../data/kaffebua_positioning.js"></script>
+<script src="../assets/perceptual-mapping.js"></script>
 </body>
 </html>
