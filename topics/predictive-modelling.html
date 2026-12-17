@@ -4,9 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>2 · Predictive modelling – MRK 3561</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body data-root="../" data-page="predictive-modelling">
@@ -30,7 +29,7 @@
   <div class="wrap">
     <h2>One row is now a customer</h2>
     <div class="table-scroll">
-    <table class="t" style="max-width:900px">
+    <table class="t w-wide">
       <thead><tr><th></th><th>Topic 1: market response</th><th>Topic 2: individual response</th></tr></thead>
       <tbody>
         <tr><td><b>Unit of analysis</b></td><td>Café / store / region</td><td>Individual customer</td></tr>
@@ -41,17 +40,17 @@
       </tbody>
     </table>
     </div>
-    <p style="margin-top:1rem">Examples: customer selection for ads, e-mails or vouchers; churn prediction; personalized recommendations; dynamic pricing.</p>
+    <p class="mt-m">Examples: customer selection for ads, e-mails or vouchers; churn prediction; personalized recommendations; dynamic pricing.</p>
 
-    <div class="grid grid-2" style="margin-top:1.4rem">
+    <div class="grid grid-2 mt-m">
       <div class="card">
         <h3>The Kaffebua Klubben win-back campaign</h3>
         <p>Kaffebua sends lapsed app members (no visit for 30+ days) a half-price latte, valid 14 days. Last autumn it tested the offer on 1 000 lapsed members, sent <b>by letter or push message at random</b>. Now it must decide whom to contact among 1 000 newly lapsed members.</p>
-        <p class="muted" style="font-size:.9rem">Economics: 60% margin on spend · voucher costs 25 NOK if redeemed · contact: letter 12 NOK, push 0.50 NOK. Data: <code>Kaffebua_winback_lecture_data.xlsx</code>.</p>
+        <p class="muted note">Economics: 60% margin on spend · voucher costs 25 NOK if redeemed · contact: letter 12 NOK, push 0.50 NOK. Data: <code>Kaffebua_winback_lecture_data.xlsx</code>.</p>
       </div>
       <div class="card">
         <h3>The data: one row per member</h3>
-        <table class="t" style="font-size:.86rem">
+        <table class="t note-s">
           <tbody>
             <tr><td><code>days_since_visit</code></td><td>days since last visit when the offer was sent</td></tr>
             <tr><td><code>visits_last_year</code></td><td>visits in the 12 months before</td></tr>
@@ -65,7 +64,7 @@
       </div>
     </div>
 
-    <h3 style="margin-top:2.2rem">In-sample vs. out-of-sample prediction</h3>
+    <h3 class="mt-l">In-sample vs. out-of-sample prediction</h3>
     <div class="grid grid-2">
       <div class="card tinted"><b>Calibration (training) data</b> – last year’s members. We know the predictors <em>and</em> the outcome. We estimate the model here and check how well it predicts (in-sample).</div>
       <div class="card tinted"><b>Prediction (out-of-sample) data</b> – this year’s members. We only know the predictors. We use the estimated coefficients to calculate their predicted outcome.</div>
@@ -96,7 +95,7 @@
         <div class="formula"><math displaystyle="true"><mi>U</mi><mo>=</mo><msub><mi>b</mi><mn>0</mn></msub><mo>+</mo><msub><mi>b</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>b</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mi>…</mi></math></div>
         <p>2. Transform the utility into a <b>probability</b> between 0 and 1:</p>
         <div class="formula"><math displaystyle="true"><mi>p</mi><mo>=</mo><mfrac><mrow><mi>exp</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>U</mi><mo stretchy="false" lspace="0" rspace="0">)</mo></mrow><mrow><mn>1</mn><mo>+</mo><mrow><mi>exp</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>U</mi><mo stretchy="false" lspace="0" rspace="0">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mrow><mi>exp</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>U</mi></mrow><mo stretchy="false" lspace="0" rspace="0">)</mo></mrow></mrow></mfrac></math></div>
-        <p style="font-size:.92rem">The probability follows an S-shape. A coefficient changes the <em>utility</em> by a constant amount – but the change in <em>probability</em> depends on where on the curve the customer is.</p>
+        <p class="note">The probability follows an S-shape. A coefficient changes the <em>utility</em> by a constant amount – but the change in <em>probability</em> depends on where on the curve the customer is.</p>
       </div>
       <div>
         <div class="table-scroll">
@@ -113,7 +112,7 @@
           </tbody>
         </table>
         </div>
-        <p class="muted" style="font-size:.86rem">Discrete model, n = 999 (296 came back, 30%). Significant at 5% in bold green. Enginius calls the standard error “standard deviation”.</p>
+        <p class="muted note-s">Discrete model, n = 999 (296 came back, 30%). Significant at 5% in bold green. Enginius calls the standard error “standard deviation”.</p>
       </div>
     </div>
 
@@ -121,7 +120,7 @@
       <div class="widget-head"><span class="tag">Calculator</span><h3>How likely is it that this member comes back?</h3></div>
       <div class="widget-body widget-cols">
         <div>
-          <div class="btn-row" style="margin-top:0" role="group" aria-label="Example members">
+          <div class="btn-row mt-0" role="group" aria-label="Example members">
             <button class="btn small" data-m="ida">Ida</button>
             <button class="btn ghost small" data-m="jonas">Jonas</button>
           </div>
@@ -177,7 +176,7 @@
             <div class="hint">Enginius uses 50%. All 999 calibration members, scored with the model above.</div>
           </div>
           <table class="t" id="cm" style="text-align:center"></table>
-          <div class="kpis" style="margin-top:1rem" aria-live="polite">
+          <div class="kpis mt-m" aria-live="polite">
             <div class="kpi hl"><div class="l"><span class="term" data-t="hit">Hit rate</span></div><div class="v" id="hit">–</div><div class="s">share classified correctly</div></div>
             <div class="kpi"><div class="l"><span class="term" data-t="prec">Precision</span></div><div class="v" id="prec">–</div><div class="s">of predicted 1s, share that came back</div></div>
             <div class="kpi"><div class="l"><span class="term" data-t="rec">Recall</span></div><div class="v" id="rec">–</div><div class="s">of actual 1s, share the model found</div></div>
@@ -186,8 +185,8 @@
         <div>
           <div id="hist"></div>
           <div class="legend"><span><i style="background:var(--good)"></i>came back</span><span><i style="background:var(--ink-3)"></i>did not come back</span><span><i style="background:var(--accent)"></i>cut-off</span></div>
-          <div class="msg warn" style="margin-top:1rem">
-            <p style="margin:0"><b>Only 30% came back.</b> A “model” that predicts <em>nobody</em> comes back already has a hit rate of <b>70.4%</b>. The overall hit rate is a poor quality indicator when responses are rare – look at the confusion matrix.</p>
+          <div class="msg warn mt-m">
+            <p class="m-0"><b>Only 30% came back.</b> A “model” that predicts <em>nobody</em> comes back already has a hit rate of <b>70.4%</b>. The overall hit rate is a poor quality indicator when responses are rare – look at the confusion matrix.</p>
           </div>
         </div>
       </div>
@@ -197,7 +196,7 @@
       <div class="card"><h3>False negative</h3><p>Predicted 0, actually 1: we skip someone who would have responded → <b>lost revenue</b>. Avoid these when customer value is high relative to targeting cost.</p></div>
       <div class="card"><h3>False positive</h3><p>Predicted 1, actually 0: we contact someone who won’t respond → <b>wasted targeting cost</b>. Avoid these when targeting is expensive relative to the value.</p></div>
     </div>
-    <p style="margin-top:1rem">Lowering the cut-off gives fewer false negatives but more false positives, and vice versa. But a fixed cut-off ignores the economics – the better way is to put value and cost directly into the selection decision (step 4).</p>
+    <p class="mt-m">Lowering the cut-off gives fewer false negatives but more false positives, and vice versa. But a fixed cut-off ignores the economics – the better way is to put value and cost directly into the selection decision (step 4).</p>
   </div>
 </section>
 
@@ -210,12 +209,12 @@
     <div class="widget w-explore">
       <div class="widget-head"><span class="tag">Explore</span><h3>Which customers should we select? It depends on the goal</h3></div>
       <div class="widget-body">
-        <div class="seg" id="goal" style="margin-bottom:1rem">
+        <div class="seg mb-m" id="goal">
           <button data-v="action" class="on">Goal 1: immediate action</button>
           <button data-v="change">Goal 2: change behaviour</button>
         </div>
         <div class="rank" id="rank"></div>
-        <p id="goalText" style="margin-top:1rem" aria-live="polite"></p>
+        <p id="goalText" class="mt-m" aria-live="polite"></p>
       </div>
     </div>
   </div>
@@ -227,7 +226,7 @@
     <div class="step-head"><span class="big">4</span><div><h2><span class="step-name">Select:</span> Whom should we contact?</h2></div></div>
     <p class="lead">Select by <b>expected net contribution</b>: probability × value if the member comes back, minus the contact cost we pay for everyone we contact.</p>
     <div class="formula"><span class="hl">P</span> × (0.6 × <span class="hl">Ŝ</span> − 25) − contact cost &nbsp;&gt; 0 &nbsp;→ contact</div>
-    <p class="muted" style="font-size:.9rem">P = response probability (Enginius column “Discrete”), Ŝ = predicted spend (column “Continuous”). Careful: “spend_14d (predicted)” is already P × Ŝ – do not multiply by P again.</p>
+    <p class="muted note">P = response probability (Enginius column “Discrete”), Ŝ = predicted spend (column “Continuous”). Careful: “spend_14d (predicted)” is already P × Ŝ – do not multiply by P again.</p>
 
     <div class="widget w-explore">
       <div class="widget-head"><span class="tag">Calculator</span><h3>Expected net contribution of one member</h3></div>
@@ -246,7 +245,7 @@
             <div class="kpi" id="eNetBox"><div class="l">Net contribution (NOK)</div><div class="v" id="eNet">–</div><div class="s" id="eDec"></div></div>
           </div>
           <div id="beChart"></div>
-          <p class="muted" style="font-size:.86rem">Curve: the break-even probability for each predicted spend. Members above the curve are worth contacting.</p>
+          <p class="muted note-s">Curve: the break-even probability for each predicted spend. Members above the curve are worth contacting.</p>
         </div>
       </div>
     </div>
@@ -295,7 +294,7 @@
           <button type="button" class="cell persuade" data-k="persuade" aria-pressed="false"><b>Persuadables</b><span>come back because of the offer</span></button>
           <button type="button" class="cell lost" data-k="lost" aria-pressed="false"><b>Lost causes</b><span>never come back</span></button>
         </div>
-        <p id="matrixText" style="margin-top:.8rem;font-size:.92rem" aria-live="polite"></p>
+        <p id="matrixText" class="note mt-s" aria-live="polite"></p>
       </div>
     </div>
 
@@ -303,7 +302,7 @@
       <div class="widget-head"><span class="tag">Calculator</span><h3>Incremental value: is the letter worth it for this member?</h3></div>
       <div class="widget-body widget-cols">
         <div>
-          <div class="btn-row" style="margin-top:0" role="group" aria-label="Example members">
+          <div class="btn-row mt-0" role="group" aria-label="Example members">
             <button class="btn small" data-inc="ida">Ida</button>
             <button class="btn ghost small" data-inc="jonas">Jonas</button>
           </div>
@@ -314,12 +313,12 @@
         <div>
           <table class="t" id="incTable"></table>
           <div class="msg" id="incMsg" role="status"></div>
-          <p class="muted" style="font-size:.86rem">Incremental = P<sub>offer</sub> × (0.6 Ŝ − 25) − 12 − P<sub>no offer</sub> × 0.6 Ŝ. Our win-back model only predicts P(come back | offer) – to know P without the offer we need a <b>random control group</b> that gets no offer.</p>
+          <p class="muted note-s">Incremental = P<sub>offer</sub> × (0.6 Ŝ − 25) − 12 − P<sub>no offer</sub> × 0.6 Ŝ. Our win-back model only predicts P(come back | offer) – to know P without the offer we need a <b>random control group</b> that gets no offer.</p>
         </div>
       </div>
     </div>
 
-    <div class="steps" style="margin-top:1rem">
+    <div class="steps mt-m">
       <div class="step"><span class="n">1</span><b>Randomize</b><span>Letter, push – or no offer (control group, e.g., 20%)</span></div>
       <div class="step"><span class="n">2</span><b>Record</b><span>Return and spend for everyone, incl. the control group</span></div>
       <div class="step"><span class="n">3</span><b>Compare</b><span>Return rate with minus without offer = average effect</span></div>
@@ -349,7 +348,7 @@
         </ol>
       </div>
     </div>
-    <div class="callout accent" style="margin-top:2rem">
+    <div class="callout accent mt-l">
       <p><b>Next:</b> Session 5 (10.02.) – workshop on the FastEats case (WR 2) in Enginius. Useful Excel functions: <code>SUMIF</code> and <code>COUNTIF</code>. Warm-up: load <code>Kaffebua_winback_lecture_data.xlsx</code> into Enginius and reproduce the numbers on this page. <a href="market-response.html">← Back to Topic 1</a></p>
     </div>
   </div>

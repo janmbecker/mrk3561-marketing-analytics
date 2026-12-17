@@ -4,9 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>1 · Market response models – MRK 3561</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body data-root="../" data-page="market-response">
@@ -35,14 +34,14 @@
         <p>Managers ask the same four questions again and again: <b>which</b> marketing variables drive our sales, <b>what happens if</b> we change price or budget, <b>how much</b> should we spend, and <b>where</b> should we spend it? All four need one thing: an estimate of how the market responds to what we do.</p>
         <p>A <b>market response model</b> links inputs (price, advertising, selling effort, …) to market outcomes (sales, market share, …). A <b>marketing mix model (MMM)</b> is a response model with several marketing-mix variables, usually estimated on aggregated sales data – no tracking of individual users needed.</p>
       </div>
-      <div class="widget w-explore" style="margin-top:0">
+      <div class="widget w-explore mt-0">
         <div class="widget-head"><span class="tag">Explore</span><h3>Shapes of a response function</h3></div>
         <div class="widget-body">
           <div class="seg" id="shape">
             <button data-v="linear" class="on">Linear</button><button data-v="concave">Concave</button><button data-v="s">S-shaped</button>
           </div>
-          <div id="shapeChart" style="margin-top:.6rem"></div>
-          <p id="shapeText" class="muted" style="font-size:.9rem;margin:0"></p>
+          <div id="shapeChart" class="mt-s"></div>
+          <p id="shapeText" class="muted note m-0"></p>
         </div>
       </div>
     </div>
@@ -75,13 +74,13 @@
           <li><b>Not varied:</b> seats, campus location, outdoor seating are what they are.</li>
         </ul>
         <div class="formula">Contribution = (price − 15) × cups − ad budget</div>
-        <p class="muted" style="font-size:.9rem">Each cup costs 15 NOK. Ad budgets in the data are in 1 000 NOK (12.5 = 12 500 NOK). Data: <code>Kaffebua_lecture_data.xlsx</code> on Canvas.</p>
+        <p class="muted note">Each cup costs 15 NOK. Ad budgets in the data are in 1 000 NOK (12.5 = 12 500 NOK). Data: <code>Kaffebua_lecture_data.xlsx</code> on Canvas.</p>
       </div>
-      <div class="widget w-explore" style="margin-top:0">
+      <div class="widget w-explore mt-0">
         <div class="widget-head"><span class="tag">Explore</span><h3>Look at the 120 cafés</h3></div>
         <div class="widget-body">
-          <div class="toggle-row" style="align-items:center">
-            <label style="font-size:.9rem">x-axis
+          <div class="toggle-row items-center">
+            <label class="note">x-axis
               <select id="scX">
                 <option value="price">price (NOK)</option>
                 <option value="ad_total">ad_total (1 000 NOK)</option>
@@ -93,7 +92,7 @@
           </div>
           <div id="scatter"></div>
           <div class="legend"><span><i class="diamond"></i>campus café (◆)</span><span><i class="dot" style="background:var(--espresso)"></i>off campus (●)</span></div>
-          <p id="scNote" class="muted" style="font-size:.88rem;margin:.4rem 0 0"></p>
+          <p id="scNote" class="muted note-s mt-s mb-0"></p>
         </div>
       </div>
     </div>
@@ -133,8 +132,8 @@
       <div class="widget-head"><span class="tag">Regression lab</span><h3>Estimate the model yourself – live on the real data</h3></div>
       <div class="widget-body">
         <p>Tick the predictors and the model re-estimates instantly with <span class="term" data-t="ols">OLS</span>. Try adding the variables you excluded – and see what happens with the ad channels or with last year’s historical data.</p>
-        <div class="toggle-row" style="margin-bottom:.8rem;align-items:center">
-          <span style="font-size:.9rem;font-weight:500">Data:</span>
+        <div class="toggle-row ctl-row">
+          <span class="ctl-label">Data:</span>
           <div class="seg" id="labData"><button data-v="test_2026" class="on">test_2026 (randomized)</button><button data-v="history_2025">history_2025 (managers chose)</button></div>
         </div>
         <div class="checks" id="labVars"></div>
@@ -147,8 +146,8 @@
         </div>
         <div class="msg" id="labMsg" role="status"></div>
         <div class="table-scroll"><table class="t" id="labTable"></table></div>
-        <div class="kpis" id="labKpis" style="margin-top:1rem" aria-live="polite"></div>
-        <p class="muted" style="font-size:.85rem"><span aria-hidden="true">★</span> = predictor significant at 5% (<span class="term" data-t="p">p</span> &lt; 0.05). <span id="labNote">Numbers match Enginius (n = 120).</span></p>
+        <div class="kpis mt-m" id="labKpis" aria-live="polite"></div>
+        <p class="muted note-s"><span aria-hidden="true">★</span> = predictor significant at 5% (<span class="term" data-t="p">p</span> &lt; 0.05). <span id="labNote">Numbers match Enginius (n = 120).</span></p>
       </div>
     </div>
     <details class="reveal">
@@ -162,7 +161,7 @@
 <section class="block" id="explain">
   <div class="wrap">
     <div class="step-head"><span class="big">2</span><div><h2><span class="step-name">Explain:</span> What drives sales, and by how much?</h2></div></div>
-    <h3 class="sub-head" style="border-top:0;padding-top:0;margin-top:1.2rem"><span class="step-name">2a</span> Read the coefficients</h3>
+    <h3 class="sub-head sub-head-first"><span class="step-name">2a</span> Read the coefficients</h3>
     <div class="grid grid-2">
       <div>
         <div class="table-scroll">
@@ -178,13 +177,13 @@
           </tbody>
         </table>
         </div>
-        <p class="muted" style="font-size:.88rem">n = 120, <span class="term" data-t="r2">R²</span> = 0.812. Read a coefficient by its <b>direction</b> (sign), <b>size</b> (change in cups per one-unit increase, holding the others constant) and <b>significance</b>.</p>
+        <p class="muted note-s">n = 120, <span class="term" data-t="r2">R²</span> = 0.812. Read a coefficient by its <b>direction</b> (sign), <b>size</b> (change in cups per one-unit increase, holding the others constant) and <b>significance</b>.</p>
       </div>
-      <div class="widget w-explore" style="margin-top:0">
+      <div class="widget w-explore mt-0">
         <div class="widget-head"><span class="tag">See it</span><h3>“Not significant” ≠ “no effect”</h3></div>
         <div class="widget-body">
           <div id="ciChart"></div>
-          <p style="font-size:.9rem;margin:0">For outdoor seating, the data are compatible with no effect (or even −18 cups) <em>and</em> with +160 cups. We cannot claim it works – but we cannot claim it is useless either. The confidence interval shows this better than the p-value alone.</p>
+          <p class="note m-0">For outdoor seating, the data are compatible with no effect (or even −18 cups) <em>and</em> with +160 cups. We cannot claim it works – but we cannot claim it is useless either. The confidence interval shows this better than the p-value alone.</p>
         </div>
       </div>
     </div>
@@ -201,31 +200,31 @@
     </div>
 
     <h3 class="sub-head"><span class="step-name">2b</span> Compare and trust</h3>
-    <h4 style="margin-top:0">Comparing drivers: realistic changes or elasticities</h4>
+    <h4 class="mt-0">Comparing drivers: realistic changes or elasticities</h4>
     <p>Coefficients are in different units, so compare <b>realistic changes</b> (a 5 NOK price cut ≈ +197 cups; 5 000 NOK more ads ≈ +161 cups; 5 more seats ≈ +141 cups) – or use a unit-free measure, the <b><span class="term" data-t="eps">elasticity</span></b>: the % change in sales for a 1% change in the driver.</p>
     <div class="formula"><math displaystyle="true"><mi>ε</mi><mo>=</mo><mi>b</mi><mo>·</mo><mfrac><mover><mi>x</mi><mo>‾</mo></mover><mover><mi>y</mi><mo>‾</mo></mover></mfrac></math></div>
-    <p class="muted" style="font-size:.88rem;margin-top:-.5rem">In a linear model the elasticity changes along the line – evaluate it at the means or at current levels.</p>
+    <p class="muted note-s pull-up">In a linear model the elasticity changes along the line – evaluate it at the means or at current levels.</p>
 
     <div class="widget w-explore">
       <div class="widget-head"><span class="tag">Calculator</span><h3>Elasticity along the demand line</h3></div>
       <div class="widget-body widget-cols">
         <div>
-          <div class="seg" id="elVar" style="margin-bottom:1rem"><button data-v="price" class="on">Price</button><button data-v="ad">Advertising</button></div>
+          <div class="seg mb-m" id="elVar"><button data-v="price" class="on">Price</button><button data-v="ad">Advertising</button></div>
           <div class="control">
             <label for="elX"><span id="elXLabel">Price (NOK)</span><output for="elX"></output></label>
             <input type="range" id="elX" min="45" max="65" step="0.01" value="55.29">
             <div class="hint">Other drivers held at their sample means. ȳ = 2 220.4 cups at the means.</div>
           </div>
           <button class="btn ghost small" id="elMean">Reset to sample mean</button>
-          <div class="kpis" style="margin-top:1rem" aria-live="polite">
+          <div class="kpis mt-m" aria-live="polite">
             <div class="kpi hl"><div class="l">Elasticity ε</div><div class="v" id="elOut">–</div><div class="s">% change in cups per 1%</div></div>
             <div class="kpi"><div class="l">Predicted sales</div><div class="v" id="elY">–</div><div class="s">cups (six weeks)</div></div>
           </div>
-          <p id="elText" style="font-size:.9rem"></p>
+          <p id="elText" class="note"></p>
         </div>
         <div>
           <div id="elChart"></div>
-          <p class="muted" style="font-size:.85rem">Benchmarks from meta-analyses: average price elasticity −2.62 (Bijmolt et al. 2005), average short-term advertising elasticity 0.12 (Sethuraman et al. 2011).</p>
+          <p class="muted note-s">Benchmarks from meta-analyses: average price elasticity −2.62 (Bijmolt et al. 2005), average short-term advertising elasticity 0.12 (Sethuraman et al. 2011).</p>
         </div>
       </div>
     </div>
@@ -264,7 +263,7 @@
       <div class="widget-head"><span class="tag">Simulator</span><h3>Predict the sales of any café</h3></div>
       <div class="widget-body widget-cols">
         <div>
-          <div class="btn-row" style="margin-top:0">
+          <div class="btn-row mt-0">
             <button class="btn small" data-pp="ex">Lecture example</button>
             <button class="btn ghost small" data-pp="turn">Your-turn café</button>
             <button class="btn ghost small" data-pp="iced">Summer iced latte</button>
@@ -281,7 +280,7 @@
           <table class="t" id="predTable"></table>
           <div class="msg" id="predMsg" role="status"></div>
           <p class="sr-only" id="predLive" aria-live="polite"></p>
-          <p class="muted" style="font-size:.88rem">Keep all decimals until the final answer. Every variable in the model gets a value – including the non-significant outdoor_seating. About 95% of cafés fall within ±2 × 235 cups of their prediction.</p>
+          <p class="muted note-s">Keep all decimals until the final answer. Every variable in the model gets a value – including the non-significant outdoor_seating. About 95% of cafés fall within ±2 × 235 cups of their prediction.</p>
         </div>
       </div>
     </div>
@@ -303,7 +302,7 @@
       <div class="widget-head"><span class="tag">Simulator</span><h3>Cut the price or spend more on ads?</h3></div>
       <div class="widget-body widget-cols">
         <div>
-          <p style="font-size:.9rem;margin-top:0">Typical café: 50 seats, off campus, no outdoor seating. Today’s plan: 55 NOK and 12 500 NOK of local ads.</p>
+          <p class="note mt-0">Typical café: 50 seats, off campus, no outdoor seating. Today’s plan: 55 NOK and 12 500 NOK of local ads.</p>
           <div class="guess" id="dGuess">
             <b id="dGuessQ">Your guess: which option earns the most contribution?</b>
             <div class="btn-row" role="group" aria-labelledby="dGuessQ">
@@ -314,7 +313,7 @@
             <p class="guess-result" id="dGuessRes" role="status"></p>
             <button type="button" class="linkish" id="dGuessReset" data-reset hidden>Guess again</button>
           </div>
-          <div class="btn-row" id="dOpts" style="margin-top:0" hidden>
+          <div class="btn-row mt-0" id="dOpts" hidden>
             <button class="btn ghost small" data-opt="A">A: keep plan</button>
             <button class="btn ghost small" data-opt="B">B: cut price</button>
             <button class="btn ghost small" data-opt="C">C: more ads</button>
@@ -332,29 +331,29 @@
         <div>
           <div id="dChart"></div>
           <div class="legend"><span><i style="background:var(--accent)"></i>contribution at this ad budget</span><span><i style="background:var(--line)"></i>tested price range</span><span id="dLegOpt" hidden><i style="background:var(--good)"></i>optimal price</span></div>
-          <div class="table-scroll"><table class="t" id="optTable" style="margin-top:.8rem"></table></div>
+          <div class="table-scroll"><table class="t mt-s" id="optTable"></table></div>
         </div>
       </div>
     </div>
 
-    <div class="grid grid-3" style="margin-top:1.4rem">
+    <div class="grid grid-3 mt-m">
       <div class="card">
         <h3>Is one more unit worth it?</h3>
         <p>+1 000 NOK of ads → +32.15 cups × margin. At 55 NOK: 32.15 × 40 = <b>1 286 NOK</b> extra contribution for 1 000 NOK cost → the ads pay off.</p>
-        <p class="muted" style="font-size:.88rem">Break-even margin 1 000 / 32.15 = 31.1 NOK, i.e. a price above ≈ 46 NOK. Live value at the simulator price: <b id="margAd">–</b></p>
+        <p class="muted note-s">Break-even margin 1 000 / 32.15 = 31.1 NOK, i.e. a price above ≈ 46 NOK. Live value at the simulator price: <b id="margAd">–</b></p>
       </div>
       <div class="card">
         <h3>The optimal price</h3>
-        <div class="formula" style="font-size:1rem"><math displaystyle="true"><msup><mi>p</mi><mo>*</mo></msup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>·</mo><mo>(</mo><mi>c</mi><mo>−</mo><mfrac><mi>a</mi><mi>b</mi></mfrac><mo>)</mo></math></div>
-        <p style="font-size:.92rem">c = unit cost (15), b = price coefficient (−39.35), a = predicted cups without the price term. Higher baseline demand → higher optimal price. Live: <b id="optLive">–</b></p>
+        <div class="formula"><math displaystyle="true"><msup><mi>p</mi><mo>*</mo></msup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>·</mo><mo>(</mo><mi>c</mi><mo>−</mo><mfrac><mi>a</mi><mi>b</mi></mfrac><mo>)</mo></math></div>
+        <p class="note">c = unit cost (15), b = price coefficient (−39.35), a = predicted cups without the price term. Higher baseline demand → higher optimal price. Live: <b id="optLive">–</b></p>
       </div>
       <div class="card">
         <h3>Wright’s theorem: the ad budget</h3>
-        <div class="formula" style="font-size:1rem"><math displaystyle="true"><msup><mi>A</mi><mo>*</mo></msup><mo>=</mo><mi>ε</mi><mo>·</mo><mi>G</mi></math></div>
-        <p style="font-size:.92rem">Advertising elasticity × gross profit (margin × cups). At 55 NOK: 0.182 × 86 089 ≈ <b>15 640 NOK</b> – spend more than today’s 12 500. Live: <b id="wrightLive">–</b></p>
+        <div class="formula"><math displaystyle="true"><msup><mi>A</mi><mo>*</mo></msup><mo>=</mo><mi>ε</mi><mo>·</mo><mi>G</mi></math></div>
+        <p class="note">Advertising elasticity × gross profit (margin × cups). At 55 NOK: 0.182 × 86 089 ≈ <b>15 640 NOK</b> – spend more than today’s 12 500. Live: <b id="wrightLive">–</b></p>
       </div>
     </div>
-    <p class="muted" style="font-size:.88rem;margin-top:1rem">Caveats: the linear model assumes every extra 1 000 NOK works equally well (in reality returns diminish), the price optimum is only trustworthy inside the tested range, and Wright assumes a constant elasticity – treat it as an approximation.</p>
+    <p class="muted note-s mt-m">Caveats: the linear model assumes every extra 1 000 NOK works equally well (in reality returns diminish), the price optimum is only trustworthy inside the tested range, and Wright assumes a constant elasticity – treat it as an approximation.</p>
   </div>
 </section>
 
@@ -377,7 +376,7 @@
         </ol>
       </div>
     </div>
-    <div class="callout accent" style="margin-top:2rem">
+    <div class="callout accent mt-l">
       <p><b>Next:</b> Session 3 (27.01.) – workshop on the Løypa Sport case (WR 1) in Enginius. Warm-up: load <code>Kaffebua_lecture_data.xlsx</code> into Enginius and reproduce the numbers on this page. Then continue with <a href="predictive-modelling.html">Topic 2 · Predictive modelling →</a></p>
     </div>
   </div>

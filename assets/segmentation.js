@@ -281,7 +281,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const P = softmax(U), best = P.indexOf(Math.max(...P));
     $("#xPred").textContent = NAMES[best];
     $("#xPredS").textContent = `highest probability: ${pct(P[best], 0)}`;
-    $("#xPredBox").style.borderColor = COL[best];
     $("#xBars").innerHTML = P.map((p, k) => `<div class="pbar${k === best ? " on" : ""}"><span>${sw(k)}${k + 1} ${NAMES[k]}</span><div><i style="width:${100 * p}%;background:${COL[k]}"></i></div><b>${pct(p, 0)}</b></div>`).join("");
     const second = P.map((p, k) => [p, k]).sort((a, b) => b[0] - a[0])[1];
     $("#xNote").textContent = P[best] < 0.7 ? `Not a safe call: ${pct(second[0], 0)} ${NAMES[second[1]].toLowerCase()}. Targeting by predicted segment will reach some members of other segments.` : "A clear classification.";
