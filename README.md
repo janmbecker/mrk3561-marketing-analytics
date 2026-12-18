@@ -11,13 +11,14 @@ topics/market-response.html     Topic 1 – regression / market response models
 topics/predictive-modelling.html Topic 2 – logistic regression / customer selection
 topics/segmentation.html        Topic 3 – cluster + discriminant analysis / segmentation
 topics/perceptual-mapping.html  Topic 4 – PCA perceptual map / preference vectors
-topics/clv.html                 Topic 5 – placeholder
+topics/clv.html                 Topic 5 – customer lifetime value / transition matrix
 assets/style.css                shared design
 assets/common.js                header/footer, quizzes, OLS + p-values, SVG charts
 assets/market-response.js       Topic 1 widgets
 assets/predictive-modelling.js  Topic 2 widgets
 assets/segmentation.js          Topic 3 widgets (k-means, live multinomial logit)
 assets/perceptual-mapping.js    Topic 4 widgets (live PCA map, projections, preference vectors)
+assets/clv.js                   Topic 5 widgets (CLV calculator, transition matrix, win-back scenario)
 data/*.js                       Kaffebua lecture data (fictitious) as JS globals
 ```
 

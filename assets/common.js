@@ -115,6 +115,14 @@
     varexp: "Variance explained: the share of the information (variance) in the standardized attribute table that a dimension keeps. The shares of all dimensions add up to 100%.",
     loading: "Loading: the correlation of an attribute with a dimension (−1 to 1). Large absolute loadings (about 0.6 and more) name the dimension.",
     prefvec: "Preference vector: the direction on the map in which a segment’s preference increases (vector model: more is always better). Estimated by regressing preferences on the map coordinates.",
+    clv: "Customer lifetime value: today’s value of all future margins of a customer, accounting for retention and discounting.",
+    cac: "Customer acquisition cost: total acquisition spending / number of new customers won.",
+    ret: "Retention rate: the share of customers who stay from one year to the next (1 − churn rate).",
+    disc: "Discounting: dividing a future cash flow by (1 + i)^t, so that it is expressed in today’s money. i is the discount rate, t the number of years.",
+    roi: "Return on investment: (incremental value − cost) / cost. Only value that would not have come without the activity counts.",
+    roas: "Return on ad spend: revenue from ads / ad spending. Revenue, not margin, and no future value.",
+    trans: "Transition matrix: for each segment, the shares of customers who are in each segment one period later. Rows sum to 100%.",
+    equity: "Customer equity: the value of all customers together (CLV × customers, summed over segments) – the customer base as an asset.",
   };
   let tipN = 0;
   function initTerms(root = document) {

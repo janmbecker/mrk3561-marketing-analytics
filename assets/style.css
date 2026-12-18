@@ -884,3 +884,27 @@ table.t td small { font-weight: 500; font-size: .8em; margin-left: .2em; }
 .sub-head-first { border-top: 0 !important; padding-top: 0 !important; margin-top: 1.2rem !important; }
 .card .formula { font-size: 1rem; }
 p code, li code, td code { overflow-wrap: anywhere; }   /* long file names on phones */
+
+/* ---------- Topic 5: CLV ---------- */
+:root { --v1: #00457f; --v2: #4f9fd6; --v3: #e69f00; --v4: #a7b4c1; --v5: #dfe5eb; }
+table.tm td.ret { background: var(--accent-soft); color: var(--espresso); font-weight: 700; }
+table.tm td.up { background: var(--good-soft); color: var(--good); font-weight: 700; }
+table.tm td.down { background: var(--hl-soft); color: #7a4a00; font-weight: 700; }
+.tm-key { display: inline-block; padding: 0 .4em; border-radius: 4px; margin-right: .3em; font-weight: 600; }
+.tm-key.ret { background: var(--accent-soft); color: var(--espresso); }
+.tm-key.up { background: var(--good-soft); color: var(--good); }
+.tm-key.down { background: var(--hl-soft); color: #7a4a00; }
+.kpi .v.neg { color: var(--bad); }
+td.calc { font-size: .78rem; color: var(--ink-2); }
+.nowrap { white-space: nowrap; }
+#fTable, #bTable { font-size: .88rem; }
+/* Topic 5 in lecture view */
+.lecture #build .widget-cols > div:first-child > p:first-child, .lecture #flow .widget-cols > div:first-child > p:first-child, .lecture #wb .widget-cols > div:first-child > p:first-child { display: none; }
+.lecture #bChart .chart { max-height: 40vh; }
+.lecture #cChart .chart { max-height: 28vh; }
+.lecture #wChart .chart { max-height: 32vh; }
+.lecture #calcw .msg, .lecture #wb .msg { font-size: .85rem; margin-top: .4rem; }
+.lecture #calcw .control, .lecture #wb .control { margin-bottom: .45rem; }
+.lecture #flow .widget-cols .table-scroll, .lecture #build .widget-cols .table-scroll { max-height: none; }
+.lecture #cCtl:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1.2rem; }
+.lecture #cCtl > .btn-row, .lecture #cCtl > .linkish { grid-column: 1 / -1; justify-self: start; }
