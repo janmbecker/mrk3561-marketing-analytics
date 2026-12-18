@@ -49,7 +49,7 @@
     const footer = document.createElement("footer");
     footer.className = "site-footer";
     footer.innerHTML = `<div class="wrap inner">
-      <span>MRK 3561 Marketing Analytics · BI Norwegian Business School · Spring 2027</span>
+      <span>MRK 3561 Marketing Analytics · BI Norwegian Business School</span>
       <span>Kaffebua is a fictitious café chain used as the running example. Slides, data and work requirements are on Canvas.</span>
     </div>`;
     document.body.append(footer);

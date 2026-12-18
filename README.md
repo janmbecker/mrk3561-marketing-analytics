@@ -1,6 +1,6 @@
 # MRK 3561 Marketing Analytics – course website
 
-Interactive companion site for the BI course MRK 3561 Marketing Analytics (spring 2027).
+Interactive companion site for the BI course MRK 3561 Marketing Analytics.
 Plain HTML/CSS/JavaScript – no build step, so it runs directly on GitHub Pages.
 
 ## Structure
